@@ -44,14 +44,14 @@ describe('بازار دست‌دوم دیوار', () => {
     expect(modelFa('Quick manual R-normal')).toBe('کوییک دنده‌ای R');
   });
 
-  it('میانهٔ هر مدل + سال، بدون قیمت‌های پرت، دست‌کم ۳ آگهی', () => {
+  it('صدک ۶۵ هر مدل + سال، بدون پیش‌قسط و قیمت‌های پرت، دست‌کم ۳ آگهی', () => {
     const ad = (price: number, i: number, model = 'Pride 131 SE', year = 1399): DivarCarAd => ({ token: `t${model}${year}${i}`, model, year, km: null, price });
     const rows = divarRows([
       ad(1_000_000_000, 1), ad(1_070_000_000, 2), ad(1_100_000_000, 3), ad(300_000_000, 4), // آخری پرت
       ad(900_000_000, 5, 'Pride 131 SE', 1390), ad(950_000_000, 6, 'Pride 131 SE', 1390) // فقط ۲ آگهی
     ], 123);
     expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ id: 'dv:Pride 131 SE:1399', modelId: 'dv:Pride 131 SE', brand: 'saipa', model: 'پراید 131 SE', year: '1399', market: 1_070_000_000, n: 3, source: 'divar', marketUpdatedAt: 123 });
+    expect(rows[0]).toMatchObject({ id: 'dv:Pride 131 SE:1399', modelId: 'dv:Pride 131 SE', brand: 'saipa', model: 'پراید 131 SE', year: '1399', market: 1_079_000_000, n: 3, source: 'divar', marketUpdatedAt: 123 });
   });
 });
 

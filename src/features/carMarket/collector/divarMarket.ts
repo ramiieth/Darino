@@ -85,17 +85,23 @@ export function parseDivarCars(json: unknown, brand: string): { ads: DivarCarAd[
   return { ads, next: p?.has_next_page && p.data ? p.data : null };
 }
 
-const median = (xs: number[]) => {
+const percentile = (xs: number[], p: number) => {
   const s = [...xs].sort((a, b) => a - b);
-  return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+  if (s.length === 1) return s[0];
+  const idx = Math.min(s.length - 1, Math.max(0, (s.length - 1) * p));
+  const lo = Math.floor(idx);
+  const hi = Math.ceil(idx);
+  return lo === hi ? s[lo] : s[lo] + (s[hi] - s[lo]) * (idx - lo);
 };
 
-/** کمترین آگهی برای یک «مدل + سال» تا میانه معنا داشته باشد */
+/** کمترین آگهی برای یک «مدل + سال» تا برآورد بازار معنا داشته باشد */
 export const MIN_ADS = 3;
 
 /**
- * آگهی‌های پنجرهٔ اخیر → یک ردیف قیمت برای هر «مدل + سال»: میانه پس از حذف قیمت‌های دورتر از ۴۰٪ میانهٔ اولیه
- * (قسطی، تصادفی، قیمت اشتباه). شناسه پایدار dv:مدل:سال تا تغییر هفتگی و ماهانه بین Snapshotها حساب شود.
+ * آگهی‌های پنجرهٔ اخیر → یک ردیف قیمت برای هر «مدل + سال»:
+ * حذف پیش‌قسط، تصادفی و کارکردهای خیلی بالا (زیر ۷۲٪ میانهٔ اولیه) و پرت‌های بالا (بالای ۱۳۵٪)،
+ * سپس صدک ۶۵ (p65) که به قیمت واقعی خودروی سالم در بازار آزاد تهران نزدیک‌تر از میانهٔ خام است.
+ * شناسه پایدار dv:مدل:سال تا تغییر هفتگی و ماهانه بین Snapshotها حساب شود.
  */
 export function divarRows(ads: DivarCarAd[], now: number): CarPriceRow[] {
   const groups = new Map<string, DivarCarAd[]>();
@@ -107,8 +113,8 @@ export function divarRows(ads: DivarCarAd[], now: number): CarPriceRow[] {
   }
   const rows: CarPriceRow[] = [];
   for (const [k, list] of groups) {
-    const m0 = median(list.map((a) => a.price));
-    const clean = list.filter((a) => a.price >= m0 * 0.6 && a.price <= m0 * 1.4);
+    const m0 = percentile(list.map((a) => a.price), 0.5);
+    const clean = list.filter((a) => a.price >= m0 * 0.72 && a.price <= m0 * 1.35);
     if (clean.length < MIN_ADS) continue;
     const [model, year] = k.split('|');
     const brand = DIVAR_DOMESTIC[model.split(' ')[0]] ?? 'iran-khodro';
@@ -119,7 +125,7 @@ export function divarRows(ads: DivarCarAd[], now: number): CarPriceRow[] {
       model: modelFa(model),
       year,
       option: null,
-      market: Math.round(median(clean.map((a) => a.price))),
+      market: Math.round(percentile(clean.map((a) => a.price), 0.65)),
       dealer: null,
       marketUpdatedAt: now,
       srcChangePct: null,

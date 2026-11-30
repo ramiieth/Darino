@@ -70,14 +70,20 @@ export async function warmDivarCars(pages = 3, deadlineMs = 9_000, now = Date.no
   return saved;
 }
 
-/** ردیف‌های دیوار برای Snapshot لحظهٔ ts (آگهی‌های دیده‌شده در ۱۴ روز پیش از آن) */
+/** ردیف‌های دیوار برای Snapshot لحظهٔ ts (اولویت با ۷ روز اخیر برای انعکاس سریع رشد بازار؛ فالبک ۱۴ روز برای مدل‌های کم‌آگهی) */
 export async function divarRowsAt(ts: number): Promise<CarPriceRow[]> {
   if (!(await dbReady())) return [];
   try {
     const ads = (await db()`
-      SELECT token, model, year, km, price FROM "divarCarAds" WHERE "lastSeen" BETWEEN ${ts - WINDOW_MS} AND ${ts}
-    `) as unknown as { token: string; model: string; year: number; km: number | null; price: string | number }[];
-    return divarRows(ads.map((a) => ({ ...a, price: Number(a.price) })), ts);
+      SELECT token, model, year, km, price, "lastSeen" FROM "divarCarAds" WHERE "lastSeen" BETWEEN ${ts - WINDOW_MS} AND ${ts}
+    `) as unknown as { token: string; model: string; year: number; km: number | null; price: string | number; lastSeen: string | number }[];
+    const recentCutoff = ts - 7 * DAY_MS;
+    const recent = ads.filter((a) => Number(a.lastSeen) >= recentCutoff).map((a) => ({ token: a.token, model: a.model, year: a.year, km: a.km, price: Number(a.price) }));
+    const all = ads.map((a) => ({ token: a.token, model: a.model, year: a.year, km: a.km, price: Number(a.price) }));
+    const recentRows = divarRows(recent, ts);
+    const recentIds = new Set(recentRows.map((r) => r.id));
+    const fallbackRows = divarRows(all, ts).filter((r) => !recentIds.has(r.id));
+    return [...recentRows, ...fallbackRows];
   } catch {
     return [];
   }
