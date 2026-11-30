@@ -6,10 +6,9 @@
  */
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, TrendingUp } from 'lucide-react';
+import { ArrowLeft, ChevronDown, TrendingUp } from 'lucide-react';
 import { Surface } from '@/shared/components/ui/GlassCard';
 import { Badge } from '@/shared/components/ui/Badge';
-import { Disclosure } from '@/shared/components/ui/Disclosure';
 import { LogoImage } from '@/shared/components/ui/EntityLogo';
 import { buttonClass } from '@/shared/components/ui/Button';
 import { SegmentedControl } from '@/shared/components/ui/SegmentedControl';
@@ -40,7 +39,19 @@ const RANGES: { value: Range; label: string; title: string }[] = [
 ];
 const rangeTitle = (r: Range) => RANGES.find((x) => x.value === r)!.title;
 const pnlIn = (a: { allTimePnl: number | null; periodPnl: Record<PnlPeriod, number | null> }, r: Range) => (r === 'all' ? a.allTimePnl : a.periodPnl[r]);
-const qty = (n: number | null) => (n === null ? '—' : faNumber(n, { maximumFractionDigits: 6 }));
+const fmtPosSize = (n: number | null) => {
+  if (n === null || !Number.isFinite(n)) return '—';
+  const abs = Math.abs(n);
+  const max = abs >= 100 ? 2 : abs >= 1 ? 3 : 5;
+  return faNumber(n, { maximumFractionDigits: max });
+};
+const fmtPosPrice = (n: number | null) => {
+  if (n === null || !Number.isFinite(n)) return '—';
+  const abs = Math.abs(n);
+  const max = abs >= 1000 ? 1 : abs >= 10 ? 2 : abs >= 1 ? 3 : 5;
+  return faNumber(n, { maximumFractionDigits: max });
+};
+const exactNum = (n: number | null) => (n === null || !Number.isFinite(n) ? undefined : String(n));
 
 function StatusBadge({ a }: { a: PerpVenueAccount }) {
   if (a.status === 'loading') return <Badge>در حال دریافت</Badge>;
@@ -90,30 +101,85 @@ function VenueCard({ a, range }: { a: PerpVenueAccount; range: Range }) {
         <Metric size="sm" label="ارزش حساب" value={<MoneyValue value={a.equity} state={state} />} />
       </MetricGrid>
 
-      <div className="mt-auto border-t border-divider/70 pt-2">
+      <div className="mt-auto space-y-2.5 border-t border-divider/70 pt-3">
         {a.positions.length ? (
-          <Disclosure summary={`${toFaDigits(a.positions.length)} پوزیشن باز`}>
-            <ul className="divide-y divide-divider/70">
-              {a.positions.map((p, i) => (
-                <li key={`${p.symbol}-${i}`} className="flex items-center justify-between gap-3 py-2.5">
-                  <div className="min-w-0">
-                    <MarketAssetIdentity symbol={p.symbol} robinhood={a.venue === 'lighter-robinhood'} />
-                    <p className="mt-1 text-2xs text-muted tabular-nums">
-                      <Badge tone={p.side === 'long' ? 'gain' : 'loss'} className="me-1.5">
-                        {p.side === 'long' ? 'لانگ' : 'شورت'}
-                      </Badge>
-                      {qty(p.size)} @ {qty(p.entry)}
-                      {p.mark !== null && <> · مارک {qty(p.mark)}</>}
-                      {p.liquidation !== null && <> · لیکویید {qty(p.liquidation)}</>}
-                    </p>
-                  </div>
-                  <MoneyValue value={p.pnl} signed tone="auto" className="shrink-0 text-sm font-semibold" />
-                </li>
-              ))}
+          <details className="group/pos overflow-hidden rounded-xl border border-divider/80 bg-surface-2/35 transition-colors">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2.5 text-xs font-bold text-ink transition-colors hover:bg-surface-2/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/35 [&::-webkit-details-marker]:hidden">
+              <span className="flex items-center gap-2">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden />
+                <span>{`${toFaDigits(a.positions.length)} پوزیشن باز`}</span>
+              </span>
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-divider/70 bg-card/90 text-muted transition-colors group-hover/pos:border-accent/35 group-hover/pos:text-accent">
+                <ChevronDown
+                  aria-hidden
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-open/pos:rotate-180"
+                />
+              </span>
+            </summary>
+            <ul className="space-y-2 border-t border-divider/60 p-2.5">
+              {a.positions.map((p, i) => {
+                const isLong = p.side === 'long';
+                const pnlTone =
+                  p.pnl === null || p.pnl === 0
+                    ? 'bg-surface-2/80 border-divider/60'
+                    : p.pnl > 0
+                      ? 'bg-gain/10 border-gain/25'
+                      : 'bg-loss/10 border-loss/25';
+                const stats: { label: string; value: string; title?: string; tone?: string }[] = [
+                  { label: 'حجم', value: fmtPosSize(p.size), title: exactNum(p.size) },
+                  { label: 'قیمت ورود', value: fmtPosPrice(p.entry), title: exactNum(p.entry) }
+                ];
+                if (p.mark !== null) {
+                  stats.push({ label: 'قیمت مارک', value: fmtPosPrice(p.mark), title: exactNum(p.mark) });
+                }
+                if (p.liquidation !== null) {
+                  stats.push({ label: 'لیکویید', value: fmtPosPrice(p.liquidation), title: exactNum(p.liquidation), tone: 'text-negative' });
+                }
+                const gridCols = stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2';
+                return (
+                  <li
+                    key={`${p.symbol}-${i}`}
+                    className={cn(
+                      'rounded-xl border border-divider/80 border-s-[3px] bg-card p-3 shadow-2xs transition-colors',
+                      isLong ? 'border-s-gain' : 'border-s-loss'
+                    )}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <MarketAssetIdentity symbol={p.symbol} robinhood={a.venue === 'lighter-robinhood'} />
+                      </div>
+                      <div className="flex shrink-0 flex-col items-end gap-1.5">
+                        <Badge tone={isLong ? 'gain' : 'loss'} className="text-[11px] font-bold">
+                          {isLong ? 'لانگ' : 'شورت'}
+                        </Badge>
+                        <span className={cn('inline-flex items-center rounded-lg border px-2 py-0.5 text-xs font-bold', pnlTone)}>
+                          <MoneyValue value={p.pnl} signed tone="auto" />
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      className={cn(
+                        'mt-2.5 grid gap-2 rounded-lg border border-divider/55 bg-surface-2/50 px-2.5 py-2',
+                        gridCols
+                      )}
+                    >
+                      {stats.map((st) => (
+                        <div key={st.label} className="min-w-0" title={st.title}>
+                          <p className="truncate text-[10px] font-medium text-muted">{st.label}</p>
+                          <p className={cn('num-ltr mt-0.5 truncate text-xs font-bold tabular-nums text-ink', st.tone)}>
+                            {st.value}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
-          </Disclosure>
+          </details>
         ) : (
-          <p className="py-2 text-xs text-muted">
+          <p className="rounded-xl border border-dashed border-divider/80 bg-surface-2/30 px-3 py-2.5 text-xs text-muted">
             {a.status === 'ready' ? 'پوزیشن بازی وجود ندارد؛ کل سود/زیان این حساب بسته‌شده است.' : ' '}
           </p>
         )}
