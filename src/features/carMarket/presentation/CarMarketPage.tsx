@@ -229,17 +229,17 @@ export function CarMarketPage() {
               />
             </div>
 
-            <div className="no-scrollbar -mx-gutter flex gap-1 overflow-x-auto px-gutter pb-1 md:mx-0 md:px-0" role="group" aria-label="فیلتر برند">
+            <div className="no-scrollbar -mx-gutter flex gap-1.5 overflow-x-auto rounded-2xl border border-divider/70 bg-surface-2/35 px-gutter py-2 md:mx-0 md:px-2" role="group" aria-label="فیلتر برند">
               <button
                 type="button"
                 onClick={() => setBrand(null)}
                 aria-pressed={brand === null}
                 className={cn(
-                  'flex w-[4.5rem] shrink-0 flex-col items-center gap-1.5 rounded-card py-2 text-2xs transition-colors',
-                  brand === null ? 'bg-accent-soft font-semibold text-accent' : 'text-muted hover:bg-surface-2'
+                  'flex w-[4.5rem] shrink-0 flex-col items-center gap-1.5 rounded-xl py-2 text-2xs transition-all',
+                  brand === null ? 'bg-card font-bold text-accent shadow-xs ring-1 ring-accent/35' : 'text-muted hover:bg-card/70'
                 )}
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-card text-xs font-bold shadow-card ring-1 ring-black/5">همه</span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-card text-xs font-extrabold shadow-card ring-1 ring-divider/70">همه</span>
                 همه برندها
               </button>
               {brandStrip.map((b) => (
@@ -250,13 +250,13 @@ export function CarMarketPage() {
                   aria-pressed={brand === b.brand}
                   title={`${b.fa} (${toFaDigits(b.n)} مدل)`}
                   className={cn(
-                    'relative flex w-[4.5rem] shrink-0 flex-col items-center gap-1.5 rounded-card py-2 text-2xs transition-colors',
-                    brand === b.brand ? 'bg-accent-soft font-semibold text-accent' : 'text-muted hover:bg-surface-2'
+                    'relative flex w-[4.5rem] shrink-0 flex-col items-center gap-1.5 rounded-xl py-2 text-2xs transition-all',
+                    brand === b.brand ? 'bg-card font-bold text-accent shadow-xs ring-1 ring-accent/35' : 'text-muted hover:bg-card/70'
                   )}
                 >
                   <CarBrandLogo brand={b.brand} label={b.fa} size={44} className={cn('shadow-card', brand === b.brand && 'ring-2 ring-accent')} />
                   <span className="w-full truncate px-1 text-center">{b.fa}</span>
-                  <span className="absolute end-2 top-1 rounded-full bg-card px-1 text-[0.6rem] leading-4 text-subtle shadow-card">{toFaDigits(b.n)}</span>
+                  <span className="absolute end-1.5 top-1 rounded-full border border-divider/70 bg-card px-1.5 text-[10px] font-bold leading-4 text-subtle shadow-2xs">{toFaDigits(b.n)}</span>
                 </button>
               ))}
             </div>
@@ -291,8 +291,8 @@ export function CarMarketPage() {
           {tab === 'changes' && <ChangesPanel models={models} periodLabel={period.label} availableFrom={availableFrom} onPick={setSelected} />}
           {tab === 'brands' && <BrandsPanel models={filtered} periodLabel={period.label} onPick={pickBrand} />}
 
-          <p className="text-2xs leading-5 text-muted">
-            منبع: car.ir — قیمت بازار و کارخانه (تومان) + میانهٔ آگهی‌های دست‌دوم دیوار، هر روز خودکار ذخیره می‌شود؛ معادل دلاری با نرخ تتر همان روز. مبنای قیمت هر خودرو آخرین سال
+          <p className="rounded-xl border border-divider/60 bg-surface-2/35 px-3.5 py-2.5 text-2xs leading-5 text-muted">
+            منبع: car.ir — قیمت بازار و کارخانه (تومان) + صدک ۶۵ آگهی‌های سالم دیوار تهران (۷ تا ۱۴ روز اخیر، پس از حذف پیش‌قسط و پرت‌ها)، هر روز خودکار ذخیره می‌شود؛ معادل دلاری با نرخ تتر همان روز. مبنای قیمت هر خودرو آخرین سال
             ساخت آن است. سال مدل شمسی = تولید داخل (داخلی یا مونتاژی)، میلادی = وارداتی. «توقف تولید»: آخرین مدل دو سال یا قدیمی‌تر، قیمت بیش از
             ۹۰ روز به‌روز نشده، یا حذف از فهرست car.ir (با آخرین قیمت ثبت‌شده). «در بازار»: هر خودرویی که هنوز قیمت روز دارد، حتی اگر تولیدش
             متوقف شده باشد. قیمت‌ها پیشنهادی بازارند و لزوماً قیمت معامله نیستند.
