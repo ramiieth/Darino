@@ -37,6 +37,11 @@ import { ShopBreakEvenCalculator } from './ShopBreakEvenCalculator';
 import { SalesProfitCalculator } from './SalesProfitCalculator';
 import { InstallmentSalesCalculator } from './InstallmentSalesCalculator';
 import { CreditLedgerCalculator } from './CreditLedgerCalculator';
+import { SnappPayCalculator } from './SnappPayCalculator';
+import { SellerCostingCalculator } from './SellerCostingCalculator';
+import { GoldPricingCalculator } from './GoldPricingCalculator';
+import { ProductPriceUpdateCalculator } from './ProductPriceUpdateCalculator';
+import { ManufacturerCostingCalculator } from './ManufacturerCostingCalculator';
 import { PortfolioBasketDcaCommitteePanel } from './PortfolioBasketDcaCommitteePanel';
 import { Mt5RiskManagerCalculator } from './Mt5RiskManagerCalculator';
 import { DeltaVenuesProvider } from '@/features/calculators/data/deltaMarkets';
@@ -46,7 +51,7 @@ type Group = 'invest' | 'risk' | 'business';
 type DcaMode = 'basket' | 'periodic';
 type ReturnsMode = 'pnl' | 'cagr' | 'xirr';
 type OptionsMode = 'derive' | 'csp';
-type BusinessMode = 'breakeven' | 'sales-profit' | 'installment' | 'credit-ledger';
+type BusinessMode = 'breakeven' | 'sales-profit' | 'installment' | 'credit-ledger' | 'snapp-pay' | 'seller-costing' | 'gold-pricing' | 'product-price-update' | 'manufacturer-costing';
 
 const TABS: { value: CalcTab; label: string; desc: string; icon: typeof ListChecks }[] = [
   { value: 'dca', label: 'خرید پله‌ای (DCA)', desc: 'سبد چندارزی و شبیه‌ساز خرید دوره‌ای', icon: Layers },
@@ -269,7 +274,12 @@ export function CalculatorsPage() {
                     { value: 'breakeven', label: '۱. سنجش بقا و فروش سربه‌سر' },
                     { value: 'sales-profit', label: '۲. سود واقعی فروش و قیمت‌گذاری کالا' },
                     { value: 'installment', label: '۳. فروش قسطی و اعتباری' },
-                    { value: 'credit-ledger', label: '۴. دفتر نسیه و چک' }
+                    { value: 'credit-ledger', label: '۴. دفتر نسیه و چک' },
+                    { value: 'snapp-pay', label: '۵. قیمت‌گذاری اسنپ‌پی' },
+                    { value: 'seller-costing', label: '۶. بهای تمام‌شده و COGS' },
+                    { value: 'gold-pricing', label: '۷. محاسبه قیمت طلا' },
+                    { value: 'product-price-update', label: '۸. به‌روزرسانی قیمت محصولات' },
+                    { value: 'manufacturer-costing', label: '۹. بهای تمام‌شده تولیدکننده' }
                   ]}
                 />
                 <p className="text-[11px] text-muted">
@@ -279,7 +289,17 @@ export function CalculatorsPage() {
                       ? 'گام دوم (پس از برآورد فروش و هزینه): سود واقعی و قیمت پیشنهادی نقد هر کالا چقدر است؟'
                       : businessMode === 'installment'
                         ? 'گام سوم (فروش شرایطی): با تورم و تاخیر تسویه، مبلغ هر قسط و قیمت اسنپ‌پی چقدر باشد؟'
-                        : 'گام چهارم (پس از فروش): پیگیری طلب‌ها، چک‌های سررسیدشده و ضرر خواب پول بر اثر تورم'}
+                        : businessMode === 'credit-ledger'
+                          ? 'گام چهارم (پس از فروش): پیگیری طلب‌ها، چک‌های سررسیدشده و ضرر خواب پول بر اثر تورم'
+                          : businessMode === 'snapp-pay'
+                            ? 'گام پنجم (فهرست چندکالایی اسنپ‌پی): محاسبهٔ قیمت پیشنهادی اسنپ‌پی با احتساب خواب کالا در انبار و تاخیر تسویه'
+                            : businessMode === 'seller-costing'
+                              ? 'گام ششم (فروشنده): محاسبهٔ بهای تمام‌شدهٔ واقعی هر واحد با احتساب برگشتی و حمل، و صورت COGS دوره‌ای'
+                              : businessMode === 'gold-pricing'
+                                ? 'گام هفتم (طلا): محاسبهٔ دقیق قیمت طلای نو (زینتی)، مستعمل و آب‌شده بر اساس نرخ ۱۸ عیار'
+                                : businessMode === 'product-price-update'
+                                  ? 'گام هشتم (به‌روزرسانی قیمت): اعمال ترتیبی تغییرات درصدی و مبلغی بر اساس تاریخ و محاسبهٔ قیمت فروش رندشده'
+                                  : 'گام نهم (تولیدکننده): محاسبهٔ بهای تمام‌شده با فرمول ساخت (BOM)، دستمزد و سرشکن کردن سربار ماهانه کارگاه'}
                 </p>
               </div>
               <div {...hide(businessMode === 'breakeven')}>
@@ -293,6 +313,21 @@ export function CalculatorsPage() {
               </div>
               <div {...hide(businessMode === 'credit-ledger')}>
                 <CreditLedgerCalculator />
+              </div>
+              <div {...hide(businessMode === 'snapp-pay')}>
+                <SnappPayCalculator />
+              </div>
+              <div {...hide(businessMode === 'seller-costing')}>
+                <SellerCostingCalculator />
+              </div>
+              <div {...hide(businessMode === 'gold-pricing')}>
+                <GoldPricingCalculator />
+              </div>
+              <div {...hide(businessMode === 'product-price-update')}>
+                <ProductPriceUpdateCalculator />
+              </div>
+              <div {...hide(businessMode === 'manufacturer-costing')}>
+                <ManufacturerCostingCalculator />
               </div>
             </>
           )}
