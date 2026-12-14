@@ -2,7 +2,7 @@
  * ماشین‌حساب سرمایه‌گذاری — ساختار خلوت، بدون تداخل با «میز معامله» و بدون تکرار:
  *   گروه ۱ (سرمایه‌گذاری و سبد): خرید پله‌ای (DCA) · سود و بازده (PnL / CAGR / XIRR) · تقسیم سرمایه و برنامه
  *   گروه ۲ (ریسک، پرپ و آپشن): پرپ و لیکوییدیشن · مدیریت ریسک فارکس (MT5) · پوشش ریسک (هج) · آپشن و اختیار (Derive / CSP)
- *   گروه ۳ (کسب‌وکار): سربه‌سر کسب‌وکار
+ *   گروه ۳ (کسب‌وکار): سنجش بقا و فروش سربه‌سر · سود واقعی فروش و قیمت‌گذاری کالا · فروش قسطی و اعتباری · دفتر نسیه و چک
  */
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -34,6 +34,9 @@ import { OptionsWizard } from './options/OptionsWizard';
 import { CashSecuredPutCalculator } from './CashSecuredPutCalculator';
 import { PlanWizard } from './plan/PlanWizard';
 import { ShopBreakEvenCalculator } from './ShopBreakEvenCalculator';
+import { SalesProfitCalculator } from './SalesProfitCalculator';
+import { InstallmentSalesCalculator } from './InstallmentSalesCalculator';
+import { CreditLedgerCalculator } from './CreditLedgerCalculator';
 import { PortfolioBasketDcaCommitteePanel } from './PortfolioBasketDcaCommitteePanel';
 import { Mt5RiskManagerCalculator } from './Mt5RiskManagerCalculator';
 import { DeltaVenuesProvider } from '@/features/calculators/data/deltaMarkets';
@@ -43,6 +46,7 @@ type Group = 'invest' | 'risk' | 'business';
 type DcaMode = 'basket' | 'periodic';
 type ReturnsMode = 'pnl' | 'cagr' | 'xirr';
 type OptionsMode = 'derive' | 'csp';
+type BusinessMode = 'breakeven' | 'sales-profit' | 'installment' | 'credit-ledger';
 
 const TABS: { value: CalcTab; label: string; desc: string; icon: typeof ListChecks }[] = [
   { value: 'dca', label: 'خرید پله‌ای (DCA)', desc: 'سبد چندارزی و شبیه‌ساز خرید دوره‌ای', icon: Layers },
@@ -52,7 +56,7 @@ const TABS: { value: CalcTab; label: string; desc: string; icon: typeof ListChec
   { value: 'mt5-risk', label: 'ریسک فارکس (MT5)', desc: 'حجم لات، حد ضرر و قوانین پراپ', icon: ShieldHalf },
   { value: 'hedge', label: 'پوشش ریسک (هج)', desc: 'محافظت از افت ارزش دارایی با پرپ', icon: Scale },
   { value: 'options', label: 'آپشن و اختیار', desc: 'اختیار معامله Derive و فروش پوت (CSP)', icon: ListChecks },
-  { value: 'shop', label: 'سربه‌سر کسب‌وکار', desc: 'فروش لازم برای پوشش هزینه‌های ثابت', icon: Store }
+  { value: 'shop', label: 'کسب‌وکار و قیمت‌گذاری', desc: 'سربه‌سر بقا، سود واقعی، فروش قسطی و دفتر نسیه و چک', icon: Store }
 ];
 
 const GROUPS: { value: Group; label: string; icon: typeof Layers; tabs: CalcTab[] }[] = [
@@ -69,6 +73,7 @@ export function CalculatorsPage() {
   const [dcaMode, setDcaMode] = useState<DcaMode>('basket');
   const [returnsMode, setReturnsMode] = useState<ReturnsMode>('pnl');
   const [optionsMode, setOptionsMode] = useState<OptionsMode>('derive');
+  const [businessMode, setBusinessMode] = useState<BusinessMode>('breakeven');
 
   const [opened, setOpened] = useState<Partial<Record<CalcTab, true>>>({ dca: true });
   if (!opened[tab]) setOpened((o) => ({ ...o, [tab]: true }));
@@ -250,8 +255,48 @@ export function CalculatorsPage() {
           )}
         </div>
 
-        {/* تب ۸: سربه‌سر کسب‌وکار */}
-        <div {...panel('shop')}>{opened.shop && <ShopBreakEvenCalculator />}</div>
+        {/* تب ۸: کسب‌وکار (۱: سربه‌سر بقا | ۲: سود واقعی و قیمت‌گذاری | ۳: فروش قسطی و اعتباری | ۴: دفتر نسیه و چک) */}
+        <div {...panel('shop')} className={cn(tab !== 'shop' && 'hidden', 'space-y-4')}>
+          {opened.shop && (
+            <>
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                <SegmentedControl<BusinessMode>
+                  label="گام‌های تحلیل کسب‌وکار"
+                  size="sm"
+                  value={businessMode}
+                  onChange={setBusinessMode}
+                  options={[
+                    { value: 'breakeven', label: '۱. سنجش بقا و فروش سربه‌سر' },
+                    { value: 'sales-profit', label: '۲. سود واقعی فروش و قیمت‌گذاری کالا' },
+                    { value: 'installment', label: '۳. فروش قسطی و اعتباری' },
+                    { value: 'credit-ledger', label: '۴. دفتر نسیه و چک' }
+                  ]}
+                />
+                <p className="text-[11px] text-muted">
+                  {businessMode === 'breakeven'
+                    ? 'گام اول (پیش از راه‌اندازی): چقدر بفروشم تا فقط هزینه‌ها پوشش داده شود؟'
+                    : businessMode === 'sales-profit'
+                      ? 'گام دوم (پس از برآورد فروش و هزینه): سود واقعی و قیمت پیشنهادی نقد هر کالا چقدر است؟'
+                      : businessMode === 'installment'
+                        ? 'گام سوم (فروش شرایطی): با تورم و تاخیر تسویه، مبلغ هر قسط و قیمت اسنپ‌پی چقدر باشد؟'
+                        : 'گام چهارم (پس از فروش): پیگیری طلب‌ها، چک‌های سررسیدشده و ضرر خواب پول بر اثر تورم'}
+                </p>
+              </div>
+              <div {...hide(businessMode === 'breakeven')}>
+                <ShopBreakEvenCalculator />
+              </div>
+              <div {...hide(businessMode === 'sales-profit')}>
+                <SalesProfitCalculator />
+              </div>
+              <div {...hide(businessMode === 'installment')}>
+                <InstallmentSalesCalculator />
+              </div>
+              <div {...hide(businessMode === 'credit-ledger')}>
+                <CreditLedgerCalculator />
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </Page>
   );
