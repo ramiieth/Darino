@@ -26,6 +26,7 @@ export * from './fundingPlanner';
 export * from './shopBreakEven';
 export * from './salesProfit';
 export * from './installmentSales';
+export * from './creditLedger';
 export * from './assetPerformanceComparison';
 export * from './walletDcaAverageSimulator';
 export * from './portfolioBasketDcaCommittee';
