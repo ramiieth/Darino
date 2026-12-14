@@ -2,7 +2,7 @@
  * ماشین‌حساب سرمایه‌گذاری — ساختار خلوت، بدون تداخل با «میز معامله» و بدون تکرار:
  *   گروه ۱ (سرمایه‌گذاری و سبد): خرید پله‌ای (DCA) · سود و بازده (PnL / CAGR / XIRR) · تقسیم سرمایه و برنامه
  *   گروه ۲ (ریسک، پرپ و آپشن): پرپ و لیکوییدیشن · مدیریت ریسک فارکس (MT5) · پوشش ریسک (هج) · آپشن و اختیار (Derive / CSP)
- *   گروه ۳ (کسب‌وکار): سنجش بقا و فروش سربه‌سر · سود واقعی فروش و قیمت‌گذاری کالا
+ *   گروه ۳ (کسب‌وکار): سنجش بقا و فروش سربه‌سر · سود واقعی فروش و قیمت‌گذاری کالا · فروش قسطی و اعتباری
  */
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -35,6 +35,7 @@ import { CashSecuredPutCalculator } from './CashSecuredPutCalculator';
 import { PlanWizard } from './plan/PlanWizard';
 import { ShopBreakEvenCalculator } from './ShopBreakEvenCalculator';
 import { SalesProfitCalculator } from './SalesProfitCalculator';
+import { InstallmentSalesCalculator } from './InstallmentSalesCalculator';
 import { PortfolioBasketDcaCommitteePanel } from './PortfolioBasketDcaCommitteePanel';
 import { Mt5RiskManagerCalculator } from './Mt5RiskManagerCalculator';
 import { DeltaVenuesProvider } from '@/features/calculators/data/deltaMarkets';
@@ -44,7 +45,7 @@ type Group = 'invest' | 'risk' | 'business';
 type DcaMode = 'basket' | 'periodic';
 type ReturnsMode = 'pnl' | 'cagr' | 'xirr';
 type OptionsMode = 'derive' | 'csp';
-type BusinessMode = 'breakeven' | 'sales-profit';
+type BusinessMode = 'breakeven' | 'sales-profit' | 'installment';
 
 const TABS: { value: CalcTab; label: string; desc: string; icon: typeof ListChecks }[] = [
   { value: 'dca', label: 'خرید پله‌ای (DCA)', desc: 'سبد چندارزی و شبیه‌ساز خرید دوره‌ای', icon: Layers },
@@ -54,7 +55,7 @@ const TABS: { value: CalcTab; label: string; desc: string; icon: typeof ListChec
   { value: 'mt5-risk', label: 'ریسک فارکس (MT5)', desc: 'حجم لات، حد ضرر و قوانین پراپ', icon: ShieldHalf },
   { value: 'hedge', label: 'پوشش ریسک (هج)', desc: 'محافظت از افت ارزش دارایی با پرپ', icon: Scale },
   { value: 'options', label: 'آپشن و اختیار', desc: 'اختیار معامله Derive و فروش پوت (CSP)', icon: ListChecks },
-  { value: 'shop', label: 'کسب‌وکار و قیمت‌گذاری', desc: 'سنجش بقای سربه‌سر، سود واقعی فروش و قیمت‌گذاری کالا', icon: Store }
+  { value: 'shop', label: 'کسب‌وکار و قیمت‌گذاری', desc: 'سربه‌سر بقا، سود واقعی، قیمت‌گذاری و فروش قسطی', icon: Store }
 ];
 
 const GROUPS: { value: Group; label: string; icon: typeof Layers; tabs: CalcTab[] }[] = [
@@ -253,7 +254,7 @@ export function CalculatorsPage() {
           )}
         </div>
 
-        {/* تب ۸: کسب‌وکار (مرحله ۱: سربه‌سر بقا | مرحله ۲: سود واقعی و قیمت‌گذاری) */}
+        {/* تب ۸: کسب‌وکار (۱: سربه‌سر بقا | ۲: سود واقعی و قیمت‌گذاری | ۳: فروش قسطی و اعتباری) */}
         <div {...panel('shop')} className={cn(tab !== 'shop' && 'hidden', 'space-y-4')}>
           {opened.shop && (
             <>
@@ -265,13 +266,16 @@ export function CalculatorsPage() {
                   onChange={setBusinessMode}
                   options={[
                     { value: 'breakeven', label: '۱. سنجش بقا و فروش سربه‌سر' },
-                    { value: 'sales-profit', label: '۲. سود واقعی فروش و قیمت‌گذاری کالا' }
+                    { value: 'sales-profit', label: '۲. سود واقعی فروش و قیمت‌گذاری کالا' },
+                    { value: 'installment', label: '۳. فروش قسطی و اعتباری' }
                   ]}
                 />
                 <p className="text-[11px] text-muted">
                   {businessMode === 'breakeven'
                     ? 'گام اول (پیش از راه‌اندازی): چقدر بفروشم تا فقط هزینه‌ها پوشش داده شود؟'
-                    : 'گام دوم (پس از برآورد فروش و هزینه): سود واقعی و قیمت پیشنهادی هر کالا چقدر است؟'}
+                    : businessMode === 'sales-profit'
+                      ? 'گام دوم (پس از برآورد فروش و هزینه): سود واقعی و قیمت پیشنهادی نقد هر کالا چقدر است؟'
+                      : 'گام سوم (فروش شرایطی): با تورم و تاخیر تسویه، مبلغ هر قسط و قیمت اسنپ‌پی چقدر باشد؟'}
                 </p>
               </div>
               <div {...hide(businessMode === 'breakeven')}>
@@ -279,6 +283,9 @@ export function CalculatorsPage() {
               </div>
               <div {...hide(businessMode === 'sales-profit')}>
                 <SalesProfitCalculator />
+              </div>
+              <div {...hide(businessMode === 'installment')}>
+                <InstallmentSalesCalculator />
               </div>
             </>
           )}
