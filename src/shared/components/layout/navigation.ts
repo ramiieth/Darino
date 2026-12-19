@@ -14,7 +14,7 @@
  *   تنظیمات و اتصال‌ها wallets, alerts and security (setup, not daily destinations)
  * Pages inside one section share a SectionTabs bar; old URLs keep working.
  */
-import { ArrowLeftRight, BarChart3, Bell, BookOpenCheck, Boxes, Calculator, CandlestickChart, Car, Coins, FlaskConical, Home, Landmark, LayoutDashboard, LineChart, Palette, Percent, ShieldCheck, ShoppingBag, Sparkles, Telescope, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, BarChart3, Bell, BookOpenCheck, Boxes, Calculator, CandlestickChart, Car, Coins, FlaskConical, Home, Landmark, LayoutDashboard, LineChart, Palette, Percent, Scale, ShieldCheck, ShoppingBag, Sparkles, Telescope, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
 
 export interface NavItem {
   id: string;
@@ -130,6 +130,14 @@ export const NAV_GROUPS: NavGroup[] = [
         title: 'Founder Lab | آزمایشگاه ایده کسب‌وکار',
         description: 'اعتبارسنجی ۱۱ مرحله‌ای ایده کسب‌وکار، پنل مشتریان فرضی، Van Westendorp و تحلیل مالی CFO',
         icon: FlaskConical
+      },
+      {
+        id: 'tax-guide',
+        to: '/tax-guide',
+        label: 'درآمد یا غیردرآمد؟',
+        title: 'مرجع تشخیص درآمد و غیردرآمد',
+        description: 'تشخیص سریع سود ترید، رمزارز، طلا و سهام در مقایسه با حقوق ثابت، بیمه و قوانین ۱۴۰۴–۱۴۰۵',
+        icon: Scale
       }
     ]
   },
