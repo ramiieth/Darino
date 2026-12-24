@@ -301,7 +301,7 @@ export function SellerCostingCalculator() {
       {/* فرم افزودن کالا */}
       {showAddForm && (
         <Surface className="space-y-3 border-accent/35 bg-accent/[0.03] p-4">
-          <p className="text-xs font-extrabold text-ink">ثبت سفارش/کالای جدید برای محاسبهٔ بهای تمام‌شده</p>
+          <p className="text-xs font-extrabold text-ink">ثبت سفارش یا کالای جدید</p>
           <form onSubmit={handleAddProduct} className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Field label="نام کالا *">
@@ -426,7 +426,7 @@ export function SellerCostingCalculator() {
             value={
               <span className="num-ltr text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.totalProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.totalProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
             }
-            sub="اختلاف ارزش فروش و بهای تمام‌شده"
+            sub="اختلاف ارزش فروش و هزینه واقعی"
           />
         </MetricGrid>
       </ResultHero>
@@ -437,12 +437,12 @@ export function SellerCostingCalculator() {
         </Notice>
       )}
 
-      {/* جدول بخش ۱: بهای تمام‌شده هر واحد */}
+      {/* جدول بخش ۱: هزینه واقعی هر واحد */}
       <Surface className="space-y-3 p-4 md:p-5">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
             <PackageCheck className="h-4 w-4 text-accent" aria-hidden />
-            جدول بهای تمام‌شدهٔ هر واحد کالا ({toFaDigits(filteredRows.length)})
+            جدول هزینه واقعی هر واحد کالا (بهای تمام‌شده) ({toFaDigits(filteredRows.length)})
           </h3>
           <div className="relative sm:w-64">
             <Search
@@ -487,7 +487,7 @@ export function SellerCostingCalculator() {
                   ) : (
                     <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-[11px]">
                       <div>
-                        <p className="text-muted">بهای تمام‌شده هر واحد</p>
+                        <p className="text-muted">هزینه واقعی هر واحد</p>
                         <p className="font-bold text-ink">{tomanExact(row.roundedUnitCost)}</p>
                       </div>
                       <div>
@@ -527,7 +527,7 @@ export function SellerCostingCalculator() {
                     <th className="py-2 pe-3">کالا و تعداد</th>
                     <th className="py-2 pe-3">قیمت خرید واحد</th>
                     <th className="py-2 pe-3">حمل + جانبی − تخفیف</th>
-                    <th className="py-2 pe-3">بهای تمام‌شده واحد</th>
+                    <th className="py-2 pe-3">هزینه واقعی واحد</th>
                     <th className="py-2 pe-3">سود دلخواه</th>
                     <th className="py-2 pe-3">حداقل قیمت فروش</th>
                     <th className="py-2 pe-3">سود هر واحد</th>
@@ -591,7 +591,7 @@ export function SellerCostingCalculator() {
         )}
       </Surface>
 
-      {/* بخش دوم: بهای تمام‌شده کالای فروش‌رفته در یک دوره (COGS) */}
+      {/* بخش دوم: هزینه کل کالاهای فروخته‌شده در یک دوره (COGS) */}
       <Surface className="space-y-4 border-divider/85 p-4 md:p-5">
         <div>
           <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
@@ -688,7 +688,7 @@ export function SellerCostingCalculator() {
             sub="موجودی اول دوره + خرید خالص"
           />
           <Metric
-            label="بهای تمام‌شده کالای فروش‌رفته (COGS)"
+            label="هزینه کالاهای فروخته‌شده (COGS)"
             value={
               <span className={cn('num-ltr font-extrabold', periodCogs.cogs < 0 ? 'text-negative' : 'text-accent')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.cogs).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.cogs).endsWith(' تومان') && <span>تومان</span>}</span></span>
             }

@@ -392,7 +392,7 @@ export function SalesProfitCalculator() {
               <FaPctInput value={taxRatePct} onChange={setTaxRatePct} />
             </Field>
           )}
-          <Field label="سود دلخواه (روی قیمت تمام‌شده)">
+          <Field label="سود دلخواه (روی هزینه واقعی)">
             <FaPctInput value={targetProfitPct} onChange={setTargetProfitPct} />
           </Field>
           <Field label="رند قیمت فروش به">
@@ -415,7 +415,7 @@ export function SalesProfitCalculator() {
         <div className="space-y-1.5">
           <p className="text-xs font-semibold text-muted">چطور اجاره و هزینه‌های ثابت روی کالاها پخش شود؟</p>
           <SegmentedControl<FixedCostAllocationMode>
-            label="روش سرشکن هزینه ثابت"
+            label="روش تقسیم هزینه ثابت"
             size="sm"
             fill
             value={allocationMode}
@@ -542,7 +542,7 @@ export function SalesProfitCalculator() {
               سود واقعی و قیمت پیشنهادی هر کالا
             </h3>
             <p className="mt-0.5 text-xs text-muted">
-              قیمت خرید و فروش هر کالا را وارد کنید تا قیمت هزینه واقعی کالا، سود خالص و قیمت پیشنهادی رندشده محاسبه شود.
+              قیمت خرید و فروش هر کالا را وارد کنید تا هزینه واقعی هر کالا، سود خالص و قیمت پیشنهادی رندشده محاسبه شود.
             </p>
           </div>
           <Button size="sm" variant="outline" icon={<PackagePlus className="h-3.5 w-3.5" />} onClick={addProduct}>
@@ -578,14 +578,14 @@ export function SalesProfitCalculator() {
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
-                <Field label="قیمت خرید">
+                <Field label="قیمت خرید (تومان)">
                   <FaTomanInput
                     value={row.purchasePrice}
                     onChange={(v) => updateProduct(row.id, { purchasePrice: v })}
                     suffix=""
                   />
                 </Field>
-                <Field label="قیمت فروش فعلی">
+                <Field label="قیمت فروش فعلی (تومان)">
                   <FaTomanInput
                     value={row.sellingPrice}
                     onChange={(v) => updateProduct(row.id, { sellingPrice: v })}
@@ -636,8 +636,8 @@ export function SalesProfitCalculator() {
                 <th className="py-2 pe-2">#</th>
                 <th className="py-2 pe-2">نام کالا</th>
                 <th className="py-2 pe-2">خرید (تومان)</th>
-                <th className="py-2 pe-2">فروش فعلی</th>
-                <th className="py-2 pe-2">تمام‌شده</th>
+                <th className="py-2 pe-2">فروش فعلی (تومان)</th>
+                <th className="py-2 pe-2">هزینه واقعی</th>
                 <th className="py-2 pe-2">سود واقعی</th>
                 <th className="py-2 pe-2">وضعیت</th>
                 <th className="py-2 pe-2">قیمت پیشنهادی</th>
@@ -725,7 +725,7 @@ export function SalesProfitCalculator() {
       <p className="flex items-center gap-1.5 text-xs text-muted">
         <Store className="h-3.5 w-3.5" aria-hidden />
         <TrendingUp className="h-3.5 w-3.5" aria-hidden />
-        تمام اعداد این ماشین‌حساب با دقت فارسی محاسبه شده‌اند؛ برای سنجش رهن و تورم دلار از تب «سنجش بقا و فروش سربه‌سر» استفاده کنید.
+        تمام اعداد این ماشین‌حساب با دقت فارسی محاسبه شده‌اند؛ برای سنجش رهن و تورم دلار از تب «۱. فروش سربه‌سر و بقا» استفاده کنید.
       </p>
     </CalcShell>
   );
