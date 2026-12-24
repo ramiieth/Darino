@@ -1,7 +1,7 @@
 /**
  * ماشین‌حساب «به‌روزرسانی قیمت محصولات» — گام هشتم در گروه کسب‌وکار.
  * - ثبت لیست کالاها با قیمت خرید اولیه، تاریخ خرید شمسی و درصد سود اختصاصی (یا سود عمومی)
- * - ثبت رویدادهای افزایش/کاهش قیمت (درصدی یا مبلغ ثابت به تومان) برای «همه کالاها» یا کالای خاص
+ * - ثبت تغییر قیمتهای افزایش/کاهش قیمت (درصدی یا مبلغ ثابت به تومان) برای «همه کالاها» یا کالای خاص
  * - بازپخش ترتیبی رویدادها بر اساس تاریخ شمسی (رفع باگ (I+S)*EXP(T) اکسل)، رند رو به بالای قیمت فروش
  * - تمام ارقام با اعداد فارسی (toFaDigits) + ذخیرهٔ خودکار در localStorage + چیدمان PWA موبایل و دسکتاپ
  */
@@ -275,7 +275,7 @@ export function ProductPriceUpdateCalculator() {
             </Button>
             <Button type="button" variant="outline" size="sm" onClick={() => setShowAddRuleForm((v) => !v)}>
               <CalendarClock className="h-3.5 w-3.5" aria-hidden />
-              {showAddRuleForm ? 'بستن فرم رویداد' : 'ثبت تغییر قیمت'}
+              {showAddRuleForm ? 'بستن فرم تغییر قیمت' : 'ثبت تغییر قیمت'}
             </Button>
             <Button type="button" variant="primary" size="sm" onClick={() => setShowAddProductForm((v) => !v)}>
               <Plus className="h-3.5 w-3.5" aria-hidden />
@@ -323,7 +323,7 @@ export function ProductPriceUpdateCalculator() {
         </div>
       </Surface>
 
-      {/* فرم افزودن رویداد تغییر قیمت */}
+      {/* فرم افزودن تغییر قیمت */}
       {showAddRuleForm && (
         <Surface className="space-y-3 border-accent/35 bg-accent/[0.03] p-4">
           <p className="text-xs font-extrabold text-ink">ثبت تغییر قیمت جدید</p>
@@ -386,7 +386,7 @@ export function ProductPriceUpdateCalculator() {
                 انصراف
               </Button>
               <Button type="submit" variant="primary" size="sm">
-                ثبت رویداد
+                ثبت تغییر قیمت
               </Button>
             </div>
           </form>
@@ -458,7 +458,7 @@ export function ProductPriceUpdateCalculator() {
           <>
             برای <span className="font-bold text-ink">{toFaDigits(summary.validProductCount)} کالا</span> (
             <span className="font-bold text-ink">{toFaDigits(summary.updatedProductCount)} کالای به‌روزشده</span> با{' '}
-            <span className="font-bold text-ink">{toFaDigits(summary.validRuleCount)} رویداد معتبر</span>)
+            <span className="font-bold text-ink">{toFaDigits(summary.validRuleCount)} تغییر قیمت معتبر</span>)
           </>
         }
       >
@@ -496,7 +496,7 @@ export function ProductPriceUpdateCalculator() {
         <Notice tone="warn">
           {summary.invalidRuleCount > 0 && (
             <span>
-              {toFaDigits(summary.invalidRuleCount)} رویداد تغییر قیمت به دلیل تاریخ نامعتبر یا درصد غیرمجاز اعمال نشد.{' '}
+              {toFaDigits(summary.invalidRuleCount)} تغییر قیمت به دلیل تاریخ نامعتبر یا درصد غیرمجاز اعمال نشد.{' '}
             </span>
           )}
           {summary.invalidProductCount > 0 && (
@@ -505,7 +505,7 @@ export function ProductPriceUpdateCalculator() {
         </Notice>
       )}
 
-      {/* جدول ۱: رویدادهای تغییر قیمت */}
+      {/* جدول ۱: تغییرات قیمت */}
       <Surface className="space-y-3 p-4 md:p-5">
         <div className="flex items-center justify-between">
           <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
@@ -516,7 +516,7 @@ export function ProductPriceUpdateCalculator() {
         </div>
 
         {rules.length === 0 ? (
-          <Notice tone="info">رویدادی ثبت نشده است. قیمت خرید امروز همان قیمت خرید اولیه خواهد بود.</Notice>
+          <Notice tone="info">تغییر قیمتی ثبت نشده است. قیمت خرید امروز همان قیمت خرید اولیه خواهد بود.</Notice>
         ) : (
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
             {rules.map((rule) => {
@@ -567,7 +567,7 @@ export function ProductPriceUpdateCalculator() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    title="حذف رویداد"
+                    title="حذف تغییر قیمت"
                     onClick={() => handleDeleteRule(rule.id)}
                   >
                     <Trash2 className="h-3.5 w-3.5 text-negative" aria-hidden />
@@ -632,7 +632,7 @@ export function ProductPriceUpdateCalculator() {
                         <p className="font-bold text-ink">{tomanExact(row.todayBuyPrice)}</p>
                       </div>
                       <div>
-                        <p className="text-muted">تغییر خرید ({toFaDigits(row.appliedRulesCount)} رویداد)</p>
+                        <p className="text-muted">تغییر خرید ({toFaDigits(row.appliedRulesCount)} تغییر)</p>
                         <bdi dir="ltr" className="num-ltr font-semibold text-warn">
                           {faPctSigned(row.buyPriceDeltaPercent, 2)}
                         </bdi>
@@ -681,7 +681,7 @@ export function ProductPriceUpdateCalculator() {
                           تاریخ خرید: {toFaDigits(row.purchaseDate)}
                           {row.appliedRulesCount > 0 && (
                             <span className="ms-2 text-accent">
-                              · {toFaDigits(row.appliedRulesCount)} رویداد اعمال‌شده
+                              · {toFaDigits(row.appliedRulesCount)} تغییر اعمال‌شده
                             </span>
                           )}
                         </p>

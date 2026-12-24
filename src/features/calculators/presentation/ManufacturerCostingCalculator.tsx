@@ -357,7 +357,7 @@ export function ManufacturerCostingCalculator() {
           <div className="space-y-1.5">
             <p className="text-[11px] font-bold text-muted">هزینه‌های ثابت ماهانه (سربار) چطور بین محصولات تقسیم شود؟</p>
             <SegmentedControl<OverheadAllocationMode>
-              label="روش تقسیم سربار"
+              label="روش تقسیم هزینه‌های ثابت"
               size="sm"
               value={allocationMode}
               onChange={setAllocationMode}
@@ -410,7 +410,7 @@ export function ManufacturerCostingCalculator() {
           <Metric
             label="هزینه ثابت ماهانه (سربار)"
             value={tomanExact(result.totalMonthlyOverhead)}
-            sub={`سربار تخصیص‌یافته دقیق: ${tomanExact(result.allocatedOverheadExact)}`}
+            sub={`هزینه ثابت تقسیم‌شده دقیق: ${tomanExact(result.allocatedOverheadExact)}`}
           />
           <Metric
             label="هزینه مستقیم کل تولید ماهانه"
@@ -420,7 +420,7 @@ export function ManufacturerCostingCalculator() {
           <Metric
             label="بهای تمام‌شده کل ماهانه"
             value={tomanExact(result.totalMonthlyCost)}
-            sub="هزینه مستقیم + سربار تخصیص‌یافته"
+            sub="هزینه مستقیم + سهم هزینه ثابت"
           />
           <Metric
             label="دقت تقسیم هزینه‌های ثابت"
@@ -559,7 +559,7 @@ export function ManufacturerCostingCalculator() {
               هزینه‌های ثابت ماهانه ({tomanExact(result.totalMonthlyOverhead)})
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
-              {showOverheadSection ? 'بستن لیست' : 'مشاهده و ویرایش سربار'}
+              {showOverheadSection ? 'بستن لیست' : 'مشاهده و ویرایش هزینه‌های ثابت'}
               {showOverheadSection ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </span>
           </button>
@@ -870,7 +870,7 @@ export function ManufacturerCostingCalculator() {
                         sub={`مواد: ${tomanExact(resProd.materialsCost)}`}
                       />
                       <Metric
-                        label="سهم سربار هر واحد"
+                        label="سهم هزینه ثابت هر عدد (سربار)"
                         value={tomanExact(resProd.roundedOverheadPerUnit)}
                         sub={`سهم ماهانه: ${tomanExact(resProd.monthlyAllocatedOverhead)}`}
                       />
@@ -917,7 +917,7 @@ export function ManufacturerCostingCalculator() {
                     <p className="font-semibold text-ink">{tomanExact(p.directUnitCost)}</p>
                   </div>
                   <div>
-                    <p className="text-muted">سهم سربار</p>
+                    <p className="text-muted">سهم هزینه ثابت</p>
                     <p className="font-semibold text-ink">{tomanExact(p.roundedOverheadPerUnit)}</p>
                   </div>
                   <div>
@@ -945,7 +945,7 @@ export function ManufacturerCostingCalculator() {
                   <th className="py-2 pe-3">محصول</th>
                   <th className="py-2 pe-3">تیراژ ماهانه</th>
                   <th className="py-2 pe-3">هزینه مستقیم</th>
-                  <th className="py-2 pe-3">سهم سربار واحد</th>
+                  <th className="py-2 pe-3">سهم هزینه ثابت</th>
                   <th className="py-2 pe-3">بهای تمام‌شده واحد</th>
                   <th className="py-2 pe-3">قیمت فروش پیشنهادی</th>
                   <th className="py-2 pe-3">سود واحد / Margin</th>
