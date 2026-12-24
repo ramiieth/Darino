@@ -392,7 +392,7 @@ export function ManufacturerCostingCalculator() {
           <span className={cn(
               'num-ltr',
               result.totalMonthlyProfit >= 0 ? 'text-positive' : 'text-negative'
-            )}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(result.totalMonthlyProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(result.totalMonthlyProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+            )}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(result.totalMonthlyProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(result.totalMonthlyProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
         }
         sub={
           <>
@@ -882,7 +882,7 @@ export function ManufacturerCostingCalculator() {
                       <Metric
                         label="سود هر عدد و حاشیه سود فروش (Margin)"
                         value={
-                          <span className="num-ltr text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(resProd.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(resProd.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                          <span className="num-ltr text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(resProd.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(resProd.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                         }
                         sub={`حاشیه سود فروش (Margin): ${faPct(resProd.grossMarginPercent, 1)}`}
                       />
@@ -930,7 +930,7 @@ export function ManufacturerCostingCalculator() {
                   </div>
                   <div className="col-span-2 flex items-center justify-between border-t border-divider/50 pt-1.5">
                     <span className="text-muted">سود خالص ماهانه:</span>
-                    <span className={cn('num-ltr font-extrabold', p.monthlyProfit >= 0 ? 'text-positive' : 'text-negative')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.monthlyProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.monthlyProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                    <span className={cn('num-ltr font-extrabold', p.monthlyProfit >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.monthlyProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.monthlyProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                   </div>
                 </div>
               </li>
@@ -962,11 +962,11 @@ export function ManufacturerCostingCalculator() {
                     <td className="py-2.5 pe-3 font-bold text-ink">{tomanExact(p.roundedTotalUnitCost)}</td>
                     <td className="py-2.5 pe-3 font-extrabold text-accent">{tomanExact(p.sellingPrice)}</td>
                     <td className="py-2.5 pe-3">
-                      <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                      <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       <span className="ms-1 text-[11px] text-muted">({faPct(p.grossMarginPercent, 1)})</span>
                     </td>
                     <td className="py-2.5">
-                      <span className={cn('num-ltr font-extrabold', p.monthlyProfit >= 0 ? 'text-positive' : 'text-negative')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.monthlyProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.monthlyProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                      <span className={cn('num-ltr font-extrabold', p.monthlyProfit >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.monthlyProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.monthlyProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                     </td>
                   </tr>
                 ))}

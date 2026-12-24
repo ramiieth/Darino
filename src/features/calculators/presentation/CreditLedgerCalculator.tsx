@@ -483,7 +483,7 @@ export function CreditLedgerCalculator() {
           <Metric
             label="ضرر افت ارزش پول تا امروز"
             value={
-              <span className="num-ltr text-negative"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(result.totalInflationLossSoFar).replace(/ تومان$/, '')}</bdi>{tomanExact(result.totalInflationLossSoFar).endsWith(' تومان') && <span>تومان</span>}</span></span>
+              <span className="num-ltr text-negative"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(result.totalInflationLossSoFar).replace(/ تومان$/, '')}</bdi>{tomanExact(result.totalInflationLossSoFar).endsWith(' تومان') && <span>تومان</span>}</span></span>
             }
             sub={`اگر تا سررسید بماند: ${fmtTomanAmount(result.totalProjectedInflationLoss)}`}
           />
