@@ -288,7 +288,7 @@ export function SalesProfitCalculator() {
           <Field label="تعداد سفارش ماه">
             <FaTomanInput value={orders} onChange={setOrders} suffix="عدد" />
           </Field>
-          <Field label="تورم جایگزینی جنس" hint="اختیاری · ۰ = قیمت خرید قدیم">
+          <Field label="تورم خرید بعدی جنس" hint="اختیاری · ۰ = همان قیمت قدیم">
             <FaPctInput value={inflationPct} onChange={setInflationPct} />
           </Field>
         </div>
@@ -413,7 +413,7 @@ export function SalesProfitCalculator() {
           />
         )}
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold text-muted">روش سرشکن اجاره و هزینه‌های ثابت روی هر کالا</p>
+          <p className="text-xs font-semibold text-muted">چطور اجاره و هزینه‌های ثابت روی کالاها پخش شود؟</p>
           <SegmentedControl<FixedCostAllocationMode>
             label="روش سرشکن هزینه ثابت"
             size="sm"
@@ -446,9 +446,7 @@ export function SalesProfitCalculator() {
       <ResultHero
         label={`سود خالص ${isPreLaunch ? 'برآوردی ماه' : 'این ماه'}${taxEnabled === 'yes' ? ' (بعد از مالیات)' : ''}`}
         value={
-          <bdi dir="ltr" className={cn('num-ltr', netPositive ? 'text-positive' : 'text-negative')}>
-            {tomanSigned(summary.netProfit)}
-          </bdi>
+          <span className={cn('num-ltr', netPositive ? 'text-positive' : 'text-negative')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.netProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
         }
         sub={
           <>
@@ -457,7 +455,7 @@ export function SalesProfitCalculator() {
               {faPct(summary.netMarginOnSalesPercent, 2, true)}
             </bdi>
             {' · '}
-            بازده روی کل هزینه‌ها:{' '}
+            سود نسبت به کل هزینه‌ها:{' '}
             <bdi dir="ltr" className="num-ltr font-bold text-ink">
               {faPct(summary.returnOnCostPercent, 2, true)}
             </bdi>
@@ -480,7 +478,7 @@ export function SalesProfitCalculator() {
             sub="میانگین سبد فعلی با تمام هزینه‌ها"
           />
           <Metric
-            label="فروش سربه‌سر ماهانه (سود صفر)"
+            label="حداقل فروش ماهانه (بدون سود و ضرر)"
             value={fmtTomanAmount(summary.monthlyBreakEvenSales)}
             sub={`سهم هزینهٔ ثابت: ${faPct(summary.fixedSharePer100Tomans, 1)} از فروش`}
           />
@@ -491,7 +489,7 @@ export function SalesProfitCalculator() {
       <Surface className="space-y-3 p-4 md:p-5">
         <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
           <Receipt className="h-4 w-4 text-accent" aria-hidden />
-          کالبدشکافی درآمد، هزینه‌ها و مالیات ماه
+          جمع‌بندی فروش، هزینه‌ها و مالیات ماه
         </h3>
         <KeyValueList
           dense
@@ -513,9 +511,7 @@ export function SalesProfitCalculator() {
             {
               label: 'سود قبل از مالیات',
               value: (
-                <bdi dir="ltr" className={cn('num-ltr', summary.preTaxProfit >= 0 ? 'text-positive' : 'text-negative')}>
-                  {tomanSigned(summary.preTaxProfit)}
-                </bdi>
+                <span className={cn('num-ltr', summary.preTaxProfit >= 0 ? 'text-positive' : 'text-negative')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.preTaxProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.preTaxProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
               )
             },
             ...(taxEnabled === 'yes'
@@ -524,9 +520,7 @@ export function SalesProfitCalculator() {
             {
               label: 'سود خالص نهایی',
               value: (
-                <bdi dir="ltr" className={cn('num-ltr', netPositive ? 'text-positive' : 'text-negative')}>
-                  {tomanSigned(summary.netProfit)}
-                </bdi>
+                <span className={cn('num-ltr', netPositive ? 'text-positive' : 'text-negative')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.netProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
               ),
               emphasis: true
             }
@@ -548,7 +542,7 @@ export function SalesProfitCalculator() {
               سود واقعی و قیمت پیشنهادی هر کالا
             </h3>
             <p className="mt-0.5 text-xs text-muted">
-              قیمت خرید و فروش هر کالا را وارد کنید تا قیمت تمام‌شدهٔ واقعی، سود خالص و قیمت پیشنهادی رندشده محاسبه شود.
+              قیمت خرید و فروش هر کالا را وارد کنید تا قیمت هزینه واقعی کالا، سود خالص و قیمت پیشنهادی رندشده محاسبه شود.
             </p>
           </div>
           <Button size="sm" variant="outline" icon={<PackagePlus className="h-3.5 w-3.5" />} onClick={addProduct}>
@@ -604,13 +598,13 @@ export function SalesProfitCalculator() {
               {res && (
                 <div className="grid grid-cols-2 gap-2 rounded-lg border border-divider/70 bg-card p-2.5 text-xs">
                   <div className="min-w-0">
-                    <p className="text-[10px] text-muted">تمام‌شدهٔ واقعی</p>
+                    <p className="text-[10px] text-muted">هزینه واقعی کالا</p>
                     <p className="mt-0.5 break-words font-bold text-ink">{tomanExact(res.totalCost)}</p>
                   </div>
                   <div className="min-w-0">
                     <p className="text-[10px] text-muted">سود واقعی هر فروش</p>
                     <p className={cn('mt-0.5 break-words font-bold', (res.netProfit ?? 0) >= 0 ? 'text-positive' : 'text-negative')}>
-                      <bdi dir="ltr" className="num-ltr">{tomanSigned(res.netProfit)}</bdi>
+                      <span className="num-ltr"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(res.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(res.netProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                     </p>
                   </div>
                   <div className="min-w-0">
@@ -682,9 +676,7 @@ export function SalesProfitCalculator() {
                   </td>
                   <td className="whitespace-nowrap py-2.5 pe-2 font-bold">
                     {res && res.netProfit !== null ? (
-                      <bdi dir="ltr" className={cn('num-ltr', res.netProfit >= 0 ? 'text-positive' : 'text-negative')}>
-                        {tomanSigned(res.netProfit)}
-                      </bdi>
+                      <span className={cn('num-ltr', res.netProfit >= 0 ? 'text-positive' : 'text-negative')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(res.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(res.netProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                     ) : (
                       '—'
                     )}

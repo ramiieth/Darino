@@ -178,7 +178,7 @@ export function InstallmentSalesCalculator() {
         </p>
       </div>
       <Badge tone="neutral" className="self-start sm:self-center">
-        تبدیل مرکب تورم + کبیسه دقیق
+        حساب دقیق تورم و سال کبیسه
       </Badge>
     </Surface>
   );
@@ -238,15 +238,15 @@ export function InstallmentSalesCalculator() {
         </div>
       </div>
 
-      {/* ۲. تنظیمات پیشرفته تنزیل و رند کردن */}
+      {/* ۲. تنظیمات بیشتر (فاصله قسط اول، درصد احتیاط، رند کردن) */}
       <div className="border-t border-divider/70 pt-3">
-        <Disclosure summary="تنظیمات پیشرفته (فاصله اولین قسط، ریسک نکول، رند کردن)">
+        <Disclosure summary="تنظیمات بیشتر (فاصله قسط اول، درصد احتیاط، رند کردن)">
           <div className="space-y-3 pt-1">
             <div className="grid grid-cols-2 gap-3">
               <Field label="فاصله تا اولین قسط" hint="۱ = یک ماه بعد، ۰ = هم‌زمان">
                 <FaTomanInput value={delayMonths} onChange={setDelayMonths} suffix="ماه" />
               </Field>
-              <Field label="ریسک نکول / هزینهٔ مالی اضافه" hint="درصد سالانه">
+              <Field label="درصد احتیاط (بدحسابی / هزینه مالی)" hint="درصد سالانه">
                 <FaPctInput value={extraRiskPct} onChange={setExtraRiskPct} />
               </Field>
             </div>
@@ -275,7 +275,7 @@ export function InstallmentSalesCalculator() {
       <div className="space-y-3 border-t border-divider/70 pt-4">
         <p className="flex items-center gap-1.5 text-xs font-extrabold text-ink">
           <CreditCard className="h-3.5 w-3.5 text-accent" aria-hidden />
-          ۲. اسنپ‌پی و فروش اعتباری (BNPL)
+          ۲. فروش با اسنپ‌پی و پلتفرم‌های اعتباری
         </p>
         <div className="grid grid-cols-2 gap-3">
           <Field label="کارمزد پلتفرم">
@@ -327,23 +327,21 @@ export function InstallmentSalesCalculator() {
             value={<bdi dir="ltr" className="num-ltr text-accent">{faPct(plan.markupOverCashPercent, 1)}</bdi>}
             sub={
               plan.effectiveMonthlyIrrPercent !== null
-                ? `معادل ${faPct(plan.effectiveMonthlyIrrPercent, 2)} ماهانه روی مانده`
+                ? `بهره واقعی: ${faPct(plan.effectiveMonthlyIrrPercent, 2)} ماهانه روی مانده بدهی`
                 : undefined
             }
           />
           <Metric
             label="سود واقعی (به پول امروز)"
             value={
-              <bdi dir="ltr" className={cn('num-ltr', realProfitPositive ? 'text-positive' : 'text-negative')}>
-                {tomanSigned(plan.realProfitToday)}
-              </bdi>
+              <span className={cn('num-ltr', realProfitPositive ? 'text-positive' : 'text-negative')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(plan.realProfitToday).replace(/ تومان$/, '')}</bdi>{tomanSigned(plan.realProfitToday).endsWith(' تومان') && <span>تومان</span>}</span></span>
             }
             sub={`بازده واقعی: ${faPct(plan.realProfitOnCostPercent, 1, true)} روی خرید`}
           />
           <Metric
-            label="نرخ تنزیل ماهانه"
+            label="افت ماهانه ارزش پول (تنزیل)"
             value={<bdi dir="ltr" className="num-ltr">{faPct(plan.monthlyDiscountRatePercent, 2)}</bdi>}
-            sub={`سالانهٔ مؤثر: ${faPct(plan.effectiveAnnualDiscountPercent, 1)}`}
+            sub={`معادل سالانه: ${faPct(plan.effectiveAnnualDiscountPercent, 1)}`}
           />
         </MetricGrid>
       </ResultHero>
@@ -371,12 +369,7 @@ export function InstallmentSalesCalculator() {
             {
               label: 'سود یا ضرر واقعی به پول امروز',
               value: (
-                <bdi
-                  dir="ltr"
-                  className={cn('num-ltr font-bold', plan.zeroInterestRealProfitToday >= 0 ? 'text-positive' : 'text-negative')}
-                >
-                  {tomanSigned(plan.zeroInterestRealProfitToday)}
-                </bdi>
+                <span className={cn('num-ltr font-bold', plan.zeroInterestRealProfitToday >= 0 ? 'text-positive' : 'text-negative')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(plan.zeroInterestRealProfitToday).replace(/ تومان$/, '')}</bdi>{tomanSigned(plan.zeroInterestRealProfitToday).endsWith(' تومان') && <span>تومان</span>}</span></span>
               ),
               emphasis: true
             }

@@ -130,7 +130,7 @@ export function ShopBreakEvenCalculator() {
         <TomanInput value={opex} onChange={setOpex} />
       </Field>
       <div>
-        <Field label="نرخ دلار سال بعد / هدف" labelAside={<ApplyLiveButton rate={live.rate} onApply={(r) => setTargetRate(fmtRate(r))} />}>
+        <Field label="نرخ دلار پایان سال (پیش‌بینی)" labelAside={<ApplyLiveButton rate={live.rate} onApply={(r) => setTargetRate(fmtRate(r))} />}>
           <TomanInput value={targetRate} onChange={setTargetRate} />
         </Field>
         <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="سناریوهای تورمی">
@@ -146,20 +146,20 @@ export function ShopBreakEvenCalculator() {
         </div>
         {result && <p className="mt-1.5 text-xs text-muted">رشد دلار نسبت به روز خرید: <span className="font-semibold text-ink">{faPct(result.fxGrowthPercent)}</span></p>}
       </div>
-      <Field label="حاشیهٔ سود ناخالص فروش (قبل از اجاره)">
+      <Field label="چند درصد سود روی فروش می‌کشی؟ (قبل از اجاره)">
         <Input dir="ltr" inputMode="decimal" value={margin} onChange={(e) => setMargin(e.target.value)} suffix="٪" />
       </Field>
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-muted">مدل خرید کالا از بنکدار</p>
+        <p className="text-xs font-semibold text-muted">کالا را چطور می‌خری؟ (نقد یا چکی)</p>
         <SegmentedControl<CreditRatio> label="مدل خرید کالا" fill size="sm" value={credit} onChange={setCredit} options={CREDIT_OPTIONS.map(({ value, label }) => ({ value, label }))} />
         <p className="text-xs text-muted">{CREDIT_OPTIONS.find((o) => o.value === credit)!.hint}</p>
         {credit !== '0' && (
-          <Field label="بهرهٔ سالانهٔ خرید چکی (تفاوت نقد و چک)">
+          <Field label="تفاوت سالانهٔ قیمت نقد و چک">
             <Input dir="ltr" inputMode="decimal" value={creditCost} onChange={(e) => setCreditCost(e.target.value)} suffix="٪" />
           </Field>
         )}
       </div>
-      <Field label="فروش واقعی فعلی در ماه (تست بحران)">
+      <Field label="فروش واقعی فعلی در ماه (برای سنجش خطر)">
         <TomanInput value={actualSales} onChange={setActualSales} />
       </Field>
     </>
@@ -191,7 +191,7 @@ export function ShopBreakEvenCalculator() {
       </ResultCard>
 
       {/* کارت ۲ */}
-      <ResultCard icon={<Landmark aria-hidden />} title="کالبدشکافی زیان پول پیش و اثر خرید چکی">
+      <ResultCard icon={<Landmark aria-hidden />} title="ضرر افت ارزش پول پیش و کمک خرید چکی">
         <MetricGrid cols={3}>
           <Metric label="ارزش دلاری پیش در روز قرارداد" value={fmtUSD(r.depositUSD)} />
           <Metric label="ارزش دلاری پیش در پایان دوره" value={fmtUSD(r.depositEndUSD)} />
@@ -201,16 +201,16 @@ export function ShopBreakEvenCalculator() {
           dense
           rows={[
             { label: `بدهی چکی در گردش (${creditLabel})`, value: toman(r.creditDebtTomans) },
-            { label: 'سود خالص تورمی چک', hint: 'رشد دلار منهای بهرهٔ بنکدار', value: faPct(r.netCreditShieldRate * 100) },
-            { label: 'جبران‌شده با خرید چکی', value: <span className="text-positive">{toman(r.creditShieldTomans)}</span> },
-            { label: 'کسری باقی‌مانده روی دوش فروش', value: <span className="text-negative">{toman(r.uncoveredDepositLossTomans)}</span>, emphasis: true }
+            { label: 'سود خالص خرید چکی', hint: 'رشد دلار منهای کارمزد بنکدار', value: faPct(r.netCreditShieldRate * 100) },
+            { label: 'مقدار جبران‌شده با خرید چکی', value: <span className="text-positive">{toman(r.creditShieldTomans)}</span> },
+            { label: 'مقدار باقی‌مانده که فروش باید جبران کند', value: <span className="text-negative">{toman(r.uncoveredDepositLossTomans)}</span>, emphasis: true }
           ]}
         />
-        {credit !== '0' && r.netCreditShieldRate === 0 && <Notice tone="warn">بهرهٔ چکی بنکدار از رشد دلار بیشتر است؛ خرید چکی در این سناریو هیچ سپر تورمی ندارد.</Notice>}
+        {credit !== '0' && r.netCreditShieldRate === 0 && <Notice tone="warn">کارمزد چکی بنکدار از رشد دلار بیشتر است؛ بنابراین خرید چکی در این حالت کمکی به جبران تورم نمی‌کند.</Notice>}
       </ResultCard>
 
       {/* کارت ۳ */}
-      <ResultCard icon={<TrendingUp aria-hidden />} title="خط قرمز سود و فروش — چقدر بفروشم تا از دلار عقب نمانم؟">
+      <ResultCard icon={<TrendingUp aria-hidden />} title="حداقل فروش لازم — چقدر بفروشم تا ضرر نکنم؟">
         <MetricGrid cols={2}>
           <Metric size="lg" label="حداقل فروش ماهانه" value={toman(r.breakEvenMonthlySales)} />
           <Metric size="lg" label="فروش روزانهٔ لازم" value={toman(r.breakEvenDailySales)} />
@@ -224,11 +224,11 @@ export function ShopBreakEvenCalculator() {
             { label: 'دفعات گردش کالا در سال', hint: 'فروش سالانه ÷ ارزش جایگزینی جنس', value: r.requiredAnnualTurnover === null ? '—' : `${toFaDigits(r.requiredAnnualTurnover.toFixed(2))} بار` }
           ]}
         />
-        {r.breakEvenMonthlySales === null && <Notice tone="warn">حاشیهٔ سود باید بیشتر از صفر باشد.</Notice>}
+        {r.breakEvenMonthlySales === null && <Notice tone="warn">درصد سود روی فروش باید بیشتر از صفر باشد.</Notice>}
       </ResultCard>
 
       {/* کارت ۴ */}
-      <ResultCard icon={<Siren aria-hidden />} title="تست بحران — فروش ضعیف و ریسک برگشت چک‌ها" tone={s.meetsBreakEven ? undefined : 'danger'}>
+      <ResultCard icon={<Siren aria-hidden />} title="بررسی خطر — اگر فروش کم باشد چه می‌شود؟" tone={s.meetsBreakEven ? undefined : 'danger'}>
         <MetricGrid cols={2}>
           <Metric label="فروش واقعی ماهانه" value={toman(numOr(actualSales))} sub={`سود ناخالص: ${toman(s.actualMonthlyGrossProfit)}`} />
           <Metric label="فروش سربه‌سر" value={toman(r.breakEvenMonthlySales)} sub={`سود لازم: ${toman(r.requiredMonthlyGrossProfit)}`} />
@@ -256,7 +256,7 @@ export function ShopBreakEvenCalculator() {
             )}
             {s.chequeRisk && (
               <p>
-                ۳. <span className="font-bold">قیچی نقدینگی:</span> <span className="font-bold">{toman(r.creditDebtTomans)}</span> چک صیادی در گردش دارید و فروش به خط قرمز نمی‌رسد. سررسید
+                ۳. <span className="font-bold">خطر برگشت چک:</span> <span className="font-bold">{toman(r.creditDebtTomans)}</span> چک صیادی در گردش دارید و فروش به خط قرمز نمی‌رسد. سررسید
                 چک‌ها با فروش ضعیف یعنی خطر برگشت خوردن چک و اجبار به حراج جنس زیر قیمت جایگزینی ({toman(r.replacementCostTomans)})؛ هر حراجی قفسه را کوچک‌تر می‌کند.
               </p>
             )}

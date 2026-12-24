@@ -249,7 +249,7 @@ export function SnappPayCalculator() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
-              قیمت‌گذاری اسنپ‌پی (با احتساب کارمزد، خواب انبار و تاخیر تسویه)
+              قیمت‌گذاری اسنپ‌پی (با حساب کارمزد، ماندن در انبار و تأخیر واریز)
             </p>
             <p className="mt-0.5 text-xs leading-5 text-muted">
               قیمت پیشنهادی اسنپ‌پی را طوری حساب می‌کند که هم کارمزد صنفی اسنپ‌پی، هم خواب کالا در انبار و هم تاخیر واریز وجه پوشش داده شود.
@@ -295,7 +295,7 @@ export function SnappPayCalculator() {
               suffix="روز"
             />
           </Field>
-          <Field label="دوره خرید مجدد انبار">
+          <Field label="هر چند روز بار جدید می‌آوری؟">
             <Input
               dir="ltr"
               inputMode="numeric"
@@ -432,19 +432,19 @@ export function SnappPayCalculator() {
       >
         <MetricGrid cols={4}>
           <Metric
-            label="تورم ماهانهٔ معادل"
+            label="تورم ماهانه"
             value={<bdi dir="ltr" className="num-ltr">{faPct(result.monthlyInflationPercent, 2)}</bdi>}
             sub={`از تورم سالانهٔ ${faPct(numOr(annualInflationPct), 0)}`}
           />
           <Metric
-            label="میانگین خواب کالا در انبار"
+            label="میانگین ماندن کالا در انبار"
             value={`${toFaDigits(result.roundedDefaultHoldingDays)} روز`}
-            sub={`دقیق: ${toFaDigits(result.defaultHoldingDays.toFixed(1))} روز · گردش: ${
+            sub={`دقیق: ${toFaDigits(result.defaultHoldingDays.toFixed(1))} روز · فروش مجدد: ${
               result.inventoryTurnoverPerMonth !== null ? toFaDigits(result.inventoryTurnoverPerMonth.toFixed(2)) : '—'
             } بار/ماه`}
           />
           <Metric
-            label="مدت تسویه اسنپ‌پی"
+            label="زمان واریز پول از اسنپ‌پی"
             value={`${toFaDigits(result.settlementMonths.toFixed(2))} ماه`}
             sub={`معادل ${toFaDigits(numOr(settlementDelayDays))} روز`}
           />
@@ -517,7 +517,7 @@ export function SnappPayCalculator() {
                         <p className="font-bold text-ink">{tomanExact(row.ordinaryCashPrice)}</p>
                       </div>
                       <div>
-                        <p className="text-muted">نقد با حساب تورم انبار</p>
+                        <p className="text-muted">قیمت نقد (با تورم انبار)</p>
                         <p className="font-bold text-ink">{tomanExact(row.inflationAdjustedCashPrice)}</p>
                       </div>
                       <div className="col-span-2 rounded-lg bg-accent/10 p-2">
@@ -531,21 +531,14 @@ export function SnappPayCalculator() {
                       </div>
                       <div>
                         <p className="text-muted">فروش با نقد در اسنپ‌پی</p>
-                        <bdi
-                          dir="ltr"
-                          className={cn(
+                        <span className={cn(
                             'num-ltr font-bold',
                             row.realProfitIfSoldAtOrdinaryCash >= 0 ? 'text-positive' : 'text-negative'
-                          )}
-                        >
-                          {tomanSigned(row.realProfitIfSoldAtOrdinaryCash)}
-                        </bdi>
+                          )}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       </div>
                       <div>
                         <p className="text-muted">سود واقعی با قیمت پیشنهادی</p>
-                        <bdi dir="ltr" className="num-ltr font-bold text-positive">
-                          {tomanSigned(row.realProfitAtSuggestedPrice)}
-                        </bdi>
+                        <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitAtSuggestedPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitAtSuggestedPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       </div>
                     </div>
                   )}
@@ -560,7 +553,7 @@ export function SnappPayCalculator() {
                   <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
                     <th className="py-2 pe-3">کالا و مشخصات</th>
                     <th className="py-2 pe-3">قیمت نقد معمولی</th>
-                    <th className="py-2 pe-3">نقد با تورم انبار</th>
+                    <th className="py-2 pe-3">نقد (با تورم انبار)</th>
                     <th className="py-2 pe-3">قیمت پیشنهادی اسنپ‌پی</th>
                     <th className="py-2 pe-3">سود واقعی با قیمت نقد</th>
                     <th className="py-2 pe-3">سود واقعی با قیمت پیشنهادی</th>
@@ -596,20 +589,13 @@ export function SnappPayCalculator() {
                             </span>
                           </td>
                           <td className="py-2.5 pe-3">
-                            <bdi
-                              dir="ltr"
-                              className={cn(
+                            <span className={cn(
                                 'num-ltr font-bold',
                                 row.realProfitIfSoldAtOrdinaryCash >= 0 ? 'text-positive' : 'text-negative'
-                              )}
-                            >
-                              {tomanSigned(row.realProfitIfSoldAtOrdinaryCash)}
-                            </bdi>
+                              )}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).endsWith(' تومان') && <span>تومان</span>}</span></span>
                           </td>
                           <td className="py-2.5 pe-3">
-                            <bdi dir="ltr" className="num-ltr font-bold text-positive">
-                              {tomanSigned(row.realProfitAtSuggestedPrice)}
-                            </bdi>
+                            <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitAtSuggestedPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitAtSuggestedPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
                           </td>
                           <td className="py-2.5 pe-3">
                             <Badge tone="neutral">

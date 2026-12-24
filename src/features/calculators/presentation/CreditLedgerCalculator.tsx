@@ -267,9 +267,9 @@ export function CreditLedgerCalculator() {
       <Surface className="space-y-3 border-divider/85 p-3.5 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <p className="text-xs font-extrabold text-ink sm:text-sm">دفتر نسیه، چک صیادی و محاسبهٔ ضرر خواب پول</p>
+            <p className="text-xs font-extrabold text-ink sm:text-sm">دفتر نسیه، چک و ضرر خواب پول</p>
             <p className="mt-0.5 text-xs leading-5 text-muted">
-              پیگیری سررسید فاکتورهای نسیه و چک، اولویت‌بندی تماس‌های امروز و محاسبهٔ کاهش قدرت خرید طلب‌ها بر اثر تورم.
+              پیگیری سررسید نسیه‌ها و چک‌ها، فهرست تماس‌های امروز و حساب کردن افت ارزش پول طلب‌ها بر اثر تورم.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -299,7 +299,7 @@ export function CreditLedgerCalculator() {
               suffix="٪"
             />
           </Field>
-          <Field label="تاریخ مبنا (امروز)" hint="فرمت: ۱۴۰۵/۰۸/۱۹">
+          <Field label="تاریخ امروز (برای حساب تأخیر)" hint="مثلاً ۱۴۰۵/۰۸/۱۹">
             <Input
               dir="ltr"
               value={referenceDate}
@@ -481,13 +481,11 @@ export function CreditLedgerCalculator() {
             sub={`مبلغ: ${fmtTomanAmount(result.bouncedAmount)}`}
           />
           <Metric
-            label="ضرر خواب پول تا امروز"
+            label="ضرر افت ارزش پول تا امروز"
             value={
-              <bdi dir="ltr" className="num-ltr text-negative">
-                {tomanExact(result.totalInflationLossSoFar)}
-              </bdi>
+              <span className="num-ltr text-negative"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(result.totalInflationLossSoFar).replace(/ تومان$/, '')}</bdi>{tomanExact(result.totalInflationLossSoFar).endsWith(' تومان') && <span>تومان</span>}</span></span>
             }
-            sub={`تا سررسیدهای آتی: ${fmtTomanAmount(result.totalProjectedInflationLoss)}`}
+            sub={`اگر تا سررسید بماند: ${fmtTomanAmount(result.totalProjectedInflationLoss)}`}
           />
         </MetricGrid>
       </ResultHero>
