@@ -405,7 +405,7 @@ export function SellerCostingCalculator() {
           </>
         }
       >
-        <MetricGrid cols={4}>
+        <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <Metric
             label="جمع خرید خالص (بدون هزینه‌ها)"
             value={tomanExact(summary.totalNetPurchaseCost)}

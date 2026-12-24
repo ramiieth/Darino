@@ -192,7 +192,7 @@ export function ShopBreakEvenCalculator() {
 
       {/* کارت ۲ */}
       <ResultCard icon={<Landmark aria-hidden />} title="ضرر افت ارزش پول پیش و کمک خرید چکی">
-        <MetricGrid cols={3}>
+        <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
           <Metric label="ارزش دلاری پیش در روز قرارداد" value={fmtUSD(r.depositUSD)} />
           <Metric label="ارزش دلاری پیش در پایان دوره" value={fmtUSD(r.depositEndUSD)} />
           <Metric label="زیان مستقیم" value={<span className="text-negative">{fmtUSD(r.depositLossUSD)}</span>} sub={toman(r.depositLossTomans)} />
@@ -211,7 +211,7 @@ export function ShopBreakEvenCalculator() {
 
       {/* کارت ۳ */}
       <ResultCard icon={<TrendingUp aria-hidden />} title="حداقل فروش لازم — چقدر بفروشم تا ضرر نکنم؟">
-        <MetricGrid cols={2}>
+        <MetricGrid cols={2} className="grid-cols-1 sm:grid-cols-2">
           <Metric size="lg" label="حداقل فروش ماهانه" value={toman(r.breakEvenMonthlySales)} />
           <Metric size="lg" label="فروش روزانهٔ لازم" value={toman(r.breakEvenDailySales)} />
           <Metric label="سود ناخالص ماهانهٔ لازم" value={toman(r.requiredMonthlyGrossProfit)} sub="قبل از کسر اجاره و هزینه‌ها" />
@@ -229,7 +229,7 @@ export function ShopBreakEvenCalculator() {
 
       {/* کارت ۴ */}
       <ResultCard icon={<Siren aria-hidden />} title="بررسی خطر — اگر فروش کم باشد چه می‌شود؟" tone={s.meetsBreakEven ? undefined : 'danger'}>
-        <MetricGrid cols={2}>
+        <MetricGrid cols={2} className="grid-cols-1 sm:grid-cols-2">
           <Metric label="فروش واقعی ماهانه" value={toman(numOr(actualSales))} sub={`سود ناخالص: ${toman(s.actualMonthlyGrossProfit)}`} />
           <Metric label="فروش سربه‌سر" value={toman(r.breakEvenMonthlySales)} sub={`سود لازم: ${toman(r.requiredMonthlyGrossProfit)}`} />
         </MetricGrid>
