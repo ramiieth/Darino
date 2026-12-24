@@ -430,7 +430,7 @@ export function SnappPayCalculator() {
           </>
         }
       >
-        <MetricGrid cols={4}>
+        <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <Metric
             label="تورم ماهانه"
             value={<bdi dir="ltr" className="num-ltr">{faPct(result.monthlyInflationPercent, 2)}</bdi>}
@@ -534,11 +534,11 @@ export function SnappPayCalculator() {
                         <span className={cn(
                             'num-ltr font-bold',
                             row.realProfitIfSoldAtOrdinaryCash >= 0 ? 'text-positive' : 'text-negative'
-                          )}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                          )}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
                       </div>
                       <div>
                         <p className="text-muted">سود واقعی با قیمت پیشنهادی</p>
-                        <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitAtSuggestedPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitAtSuggestedPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                        <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitAtSuggestedPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitAtSuggestedPrice).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
                       </div>
                     </div>
                   )}
@@ -592,10 +592,10 @@ export function SnappPayCalculator() {
                             <span className={cn(
                                 'num-ltr font-bold',
                                 row.realProfitIfSoldAtOrdinaryCash >= 0 ? 'text-positive' : 'text-negative'
-                              )}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                              )}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitIfSoldAtOrdinaryCash).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
                           </td>
                           <td className="py-2.5 pe-3">
-                            <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitAtSuggestedPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitAtSuggestedPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                            <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.realProfitAtSuggestedPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.realProfitAtSuggestedPrice).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
                           </td>
                           <td className="py-2.5 pe-3">
                             <Badge tone="neutral">

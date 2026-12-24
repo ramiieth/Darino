@@ -109,9 +109,9 @@ function statusBadge(row: EvaluatedLedgerRow) {
         </Badge>
       );
     case 'overpaid':
-      return <Badge tone="warn">بیش‌ازحد پرداخت شده</Badge>;
+      return <Badge tone="warn" className="max-w-full whitespace-normal">بیش‌ازحد پرداخت شده</Badge>;
     default:
-      return <Badge tone="loss">تاریخ/مبلغ نامعتبر</Badge>;
+      return <Badge tone="loss" className="max-w-full whitespace-normal">تاریخ/مبلغ نامعتبر</Badge>;
   }
 }
 
@@ -456,7 +456,7 @@ export function CreditLedgerCalculator() {
           </>
         }
       >
-        <MetricGrid cols={4}>
+        <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <Metric
             label="پیگیری امروز"
             value={`${toFaDigits(result.dueTodayCount)} فاکتور`}
@@ -483,7 +483,7 @@ export function CreditLedgerCalculator() {
           <Metric
             label="ضرر افت ارزش پول تا امروز"
             value={
-              <span className="num-ltr text-negative"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(result.totalInflationLossSoFar).replace(/ تومان$/, '')}</bdi>{tomanExact(result.totalInflationLossSoFar).endsWith(' تومان') && <span>تومان</span>}</span></span>
+              <span className="num-ltr text-negative"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(result.totalInflationLossSoFar).replace(/ تومان$/, '')}</bdi>{tomanExact(result.totalInflationLossSoFar).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
             }
             sub={`اگر تا سررسید بماند: ${fmtTomanAmount(result.totalProjectedInflationLoss)}`}
           />
