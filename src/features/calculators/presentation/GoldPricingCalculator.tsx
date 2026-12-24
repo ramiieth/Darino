@@ -436,7 +436,7 @@ export function GoldPricingCalculator() {
             value={<span className="text-accent">{tomanExact(newGoldRes.finalTotal)}</span>}
             sub={<>قیمت تمام‌شدهٔ هر گرم: <span className="font-bold text-ink">{tomanExact(newGoldRes.effectivePerGram)}</span></>}
           >
-            <MetricGrid cols={4}>
+            <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
               <Metric label="قیمت خام طلا" value={tomanExact(newGoldRes.rawGoldPrice)} />
               <Metric
                 label="اجرت ساخت"
@@ -550,7 +550,7 @@ export function GoldPricingCalculator() {
                 </div>
                 <span className="shrink-0 text-base font-extrabold text-accent">{tomanExact(usedGoldRes.finalTotal)}</span>
               </div>
-              <MetricGrid cols={3}>
+              <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
                 <Metric label="ارزش خام طلا" value={tomanExact(usedGoldRes.rawGoldValue)} sub={`مبنای ۱۸: ${tomanExact(usedGoldRes.basePrice18k)}`} />
                 <Metric
                   label={usedSide === 'sell' ? 'سود فروش' : 'کسر خرید'}
@@ -656,7 +656,7 @@ export function GoldPricingCalculator() {
                 </div>
                 <span className="shrink-0 text-base font-extrabold text-accent">{tomanExact(meltedGoldRes.finalTotal)}</span>
               </div>
-              <MetricGrid cols={3}>
+              <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
                 <Metric label="ارزش خام طلا" value={tomanExact(meltedGoldRes.rawGoldValue)} sub={`مبنای ۱۸: ${tomanExact(meltedGoldRes.basePrice18k)}`} />
                 <Metric
                   label={meltedSide === 'sell' ? 'کارمزد فروش' : 'کسر خرید'}

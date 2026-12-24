@@ -406,7 +406,7 @@ export function ManufacturerCostingCalculator() {
           </>
         }
       >
-        <MetricGrid cols={4}>
+        <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <Metric
             label="هزینه ثابت ماهانه (سربار)"
             value={tomanExact(result.totalMonthlyOverhead)}
@@ -469,23 +469,23 @@ export function ManufacturerCostingCalculator() {
                 {materials.map((mat) => (
                   <div
                     key={mat.id}
-                    className="grid grid-cols-12 items-center gap-2 rounded-xl border border-divider/70 bg-surface-2/30 p-2 text-xs"
+                    className="grid grid-cols-1 items-center gap-2 rounded-xl border border-divider/70 bg-surface-2/30 p-2.5 text-xs sm:grid-cols-12 sm:p-2"
                   >
-                    <div className="col-span-5">
+                    <div className="sm:col-span-5">
                       <Input
                         value={mat.name}
                         aria-label="نام ماده اولیه"
                         onChange={(e) => handleUpdateMaterial(mat.id, { name: e.target.value })}
                       />
                     </div>
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                       <Input
                         value={mat.unit}
                         aria-label="واحد"
                         onChange={(e) => handleUpdateMaterial(mat.id, { unit: e.target.value })}
                       />
                     </div>
-                    <div className="col-span-4">
+                    <div className="sm:col-span-4">
                       <Input
                         dir="ltr"
                         inputMode="numeric"
@@ -495,7 +495,7 @@ export function ManufacturerCostingCalculator() {
                         suffix="تومان"
                       />
                     </div>
-                    <div className="col-span-1 flex justify-end">
+                    <div className="flex justify-end sm:col-span-1">
                       <Button
                         type="button"
                         variant="outline"
@@ -510,8 +510,8 @@ export function ManufacturerCostingCalculator() {
                 ))}
               </div>
 
-              <form onSubmit={handleAddMaterial} className="grid grid-cols-12 items-end gap-2 border-t border-divider/60 pt-2.5">
-                <div className="col-span-5">
+              <form onSubmit={handleAddMaterial} className="grid grid-cols-1 items-end gap-2 border-t border-divider/60 pt-2.5 sm:grid-cols-12">
+                <div className="sm:col-span-5">
                   <Field label="ماده جدید">
                     <Input
                       value={newMatName}
@@ -521,12 +521,12 @@ export function ManufacturerCostingCalculator() {
                     />
                   </Field>
                 </div>
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <Field label="واحد">
                     <Input value={newMatUnit} onChange={(e) => setNewMatUnit(e.target.value)} />
                   </Field>
                 </div>
-                <div className="col-span-3">
+                <div className="sm:col-span-3">
                   <Field label="قیمت واحد">
                     <Input
                       dir="ltr"
@@ -537,7 +537,7 @@ export function ManufacturerCostingCalculator() {
                     />
                   </Field>
                 </div>
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <Button type="submit" variant="primary" size="sm" className="w-full">
                     <Plus className="h-3.5 w-3.5" aria-hidden />
                   </Button>
@@ -570,16 +570,16 @@ export function ManufacturerCostingCalculator() {
                 {overheadItems.map((ovh) => (
                   <div
                     key={ovh.id}
-                    className="grid grid-cols-12 items-center gap-2 rounded-xl border border-divider/70 bg-surface-2/30 p-2 text-xs"
+                    className="grid grid-cols-1 items-center gap-2 rounded-xl border border-divider/70 bg-surface-2/30 p-2.5 text-xs sm:grid-cols-12 sm:p-2"
                   >
-                    <div className="col-span-6">
+                    <div className="sm:col-span-6">
                       <Input
                         value={ovh.name}
                         aria-label="عنوان هزینه ماهانه"
                         onChange={(e) => handleUpdateOverhead(ovh.id, { name: e.target.value })}
                       />
                     </div>
-                    <div className="col-span-5">
+                    <div className="sm:col-span-5">
                       <Input
                         dir="ltr"
                         inputMode="numeric"
@@ -589,7 +589,7 @@ export function ManufacturerCostingCalculator() {
                         suffix="تومان"
                       />
                     </div>
-                    <div className="col-span-1 flex justify-end">
+                    <div className="flex justify-end sm:col-span-1">
                       <Button
                         type="button"
                         variant="outline"
@@ -604,8 +604,8 @@ export function ManufacturerCostingCalculator() {
                 ))}
               </div>
 
-              <form onSubmit={handleAddOverhead} className="grid grid-cols-12 items-end gap-2 border-t border-divider/60 pt-2.5">
-                <div className="col-span-6">
+              <form onSubmit={handleAddOverhead} className="grid grid-cols-1 items-end gap-2 border-t border-divider/60 pt-2.5 sm:grid-cols-12">
+                <div className="sm:col-span-6">
                   <Field label="عنوان هزینه جدید">
                     <Input
                       value={newOvhName}
@@ -615,7 +615,7 @@ export function ManufacturerCostingCalculator() {
                     />
                   </Field>
                 </div>
-                <div className="col-span-4">
+                <div className="sm:col-span-4">
                   <Field label="مبلغ ماهانه">
                     <Input
                       dir="ltr"
@@ -626,7 +626,7 @@ export function ManufacturerCostingCalculator() {
                     />
                   </Field>
                 </div>
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <Button type="submit" variant="primary" size="sm" className="w-full">
                     <Plus className="h-3.5 w-3.5" aria-hidden />
                   </Button>
@@ -803,9 +803,9 @@ export function ManufacturerCostingCalculator() {
                           return (
                             <div
                               key={line.id}
-                              className="grid grid-cols-12 items-center gap-2 rounded-xl border border-divider/60 bg-surface-2/30 p-2 text-xs"
+                              className="grid grid-cols-1 items-center gap-2 rounded-xl border border-divider/60 bg-surface-2/30 p-2.5 text-xs sm:grid-cols-12 sm:p-2"
                             >
-                              <div className="col-span-5 sm:col-span-5">
+                              <div className="sm:col-span-5">
                                 <select
                                   aria-label="انتخاب ماده اولیه"
                                   value={line.materialName}
@@ -824,7 +824,7 @@ export function ManufacturerCostingCalculator() {
                                   ))}
                                 </select>
                               </div>
-                              <div className="col-span-3 sm:col-span-3">
+                              <div className="sm:col-span-3">
                                 <Input
                                   dir="ltr"
                                   inputMode="decimal"
@@ -836,7 +836,7 @@ export function ManufacturerCostingCalculator() {
                                   suffix={lineRes?.unit ?? ''}
                                 />
                               </div>
-                              <div className="col-span-3 text-left font-bold text-ink">
+                              <div className="flex items-center justify-between text-start font-bold text-ink sm:col-span-3 sm:justify-end sm:text-left">
                                 {lineRes?.found ? (
                                   tomanExact(lineRes.lineCost)
                                 ) : (
@@ -863,7 +863,7 @@ export function ManufacturerCostingCalculator() {
                     </div>
 
                     {/* خروجی‌های دقیق محصول */}
-                    <MetricGrid cols={4}>
+                    <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
                       <Metric
                         label="هزینه مستقیم هر واحد"
                         value={tomanExact(resProd.directUnitCost)}

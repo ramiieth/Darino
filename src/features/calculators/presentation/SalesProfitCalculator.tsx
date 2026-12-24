@@ -462,7 +462,7 @@ export function SalesProfitCalculator() {
           </>
         }
       >
-        <MetricGrid cols={3}>
+        <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
           <Metric
             label="درصد فعلی روی خرید"
             value={<bdi dir="ltr" className="num-ltr">{faPct(summary.currentMarkupPercent, 1)}</bdi>}

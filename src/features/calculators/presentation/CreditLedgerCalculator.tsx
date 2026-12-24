@@ -109,9 +109,9 @@ function statusBadge(row: EvaluatedLedgerRow) {
         </Badge>
       );
     case 'overpaid':
-      return <Badge tone="warn">بیش‌ازحد پرداخت شده</Badge>;
+      return <Badge tone="warn" className="max-w-full whitespace-normal">بیش‌ازحد پرداخت شده</Badge>;
     default:
-      return <Badge tone="loss">تاریخ/مبلغ نامعتبر</Badge>;
+      return <Badge tone="loss" className="max-w-full whitespace-normal">تاریخ/مبلغ نامعتبر</Badge>;
   }
 }
 
@@ -456,7 +456,7 @@ export function CreditLedgerCalculator() {
           </>
         }
       >
-        <MetricGrid cols={4}>
+        <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <Metric
             label="پیگیری امروز"
             value={`${toFaDigits(result.dueTodayCount)} فاکتور`}

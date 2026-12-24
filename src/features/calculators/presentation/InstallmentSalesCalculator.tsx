@@ -316,7 +316,7 @@ export function InstallmentSalesCalculator() {
           </>
         }
       >
-        <MetricGrid cols={4}>
+        <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <Metric
             label="جمع کل دریافتی"
             value={fmtTomanAmount(plan.totalNominalReceived)}
@@ -394,7 +394,7 @@ export function InstallmentSalesCalculator() {
               کارمزد {faPct(numOr(bnplFeePct), 1)} · تسویه {toFaDigits(numOr(bnplDelayDays))} روزه
             </Badge>
           </div>
-          <MetricGrid cols={3}>
+          <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
             <Metric
               label="قیمتی که باید ثبت کنی"
               value={<span className="text-accent">{tomanExact(bnpl.suggestedListingPrice)}</span>}
