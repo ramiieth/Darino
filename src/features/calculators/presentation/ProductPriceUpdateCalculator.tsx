@@ -485,7 +485,7 @@ export function ProductPriceUpdateCalculator() {
           <Metric
             label="جمع سود خالص هر دور فروش"
             value={
-              <span className="num-ltr text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.totalProfitValue).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.totalProfitValue).endsWith(' تومان') && <span>تومان</span>}</span></span>
+              <span className="num-ltr text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.totalProfitValue).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.totalProfitValue).endsWith(' تومان') && <span>تومان</span>}</span></span>
             }
             sub="اختلاف قیمت فروش و خرید امروز"
           />
@@ -549,7 +549,7 @@ export function ProductPriceUpdateCalculator() {
                         </bdi>
                       )}
                       {rule.fixedChange !== 0 && (
-                        <span className="num-ltr text-ink"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(rule.fixedChange).replace(/ تومان$/, '')}</bdi>{tomanSigned(rule.fixedChange).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                        <span className="num-ltr text-ink"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(rule.fixedChange).replace(/ تومان$/, '')}</bdi>{tomanSigned(rule.fixedChange).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       )}
                       {rule.percentChange === 0 && rule.fixedChange === 0 && (
                         <span className="text-muted">بدون تغییر</span>
@@ -649,7 +649,7 @@ export function ProductPriceUpdateCalculator() {
                       </div>
                       <div className="col-span-2 flex items-center justify-between">
                         <span className="text-muted">سود هر واحد:</span>
-                        <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                        <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       </div>
                     </div>
                   )}
@@ -712,7 +712,7 @@ export function ProductPriceUpdateCalculator() {
                             </bdi>
                             {row.buyPriceDelta !== 0 && (
                               <p className="mt-0.5 text-[11px] text-muted">
-                                <span className="num-ltr"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.buyPriceDelta).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.buyPriceDelta).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                                <span className="num-ltr"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.buyPriceDelta).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.buyPriceDelta).endsWith(' تومان') && <span>تومان</span>}</span></span>
                               </p>
                             )}
                           </td>
@@ -733,7 +733,7 @@ export function ProductPriceUpdateCalculator() {
                             </span>
                           </td>
                           <td className="py-2.5 pe-3">
-                            <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                            <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                           </td>
                         </>
                       )}

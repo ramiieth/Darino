@@ -424,7 +424,7 @@ export function SellerCostingCalculator() {
           <Metric
             label="سود کل پیش‌بینی‌شده"
             value={
-              <span className="num-ltr text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.totalProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.totalProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
+              <span className="num-ltr text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.totalProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.totalProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
             }
             sub="اختلاف ارزش فروش و هزینه واقعی"
           />
@@ -507,11 +507,11 @@ export function SellerCostingCalculator() {
                       </div>
                       <div>
                         <p className="text-muted">سود هر واحد</p>
-                        <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                        <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       </div>
                       <div>
                         <p className="text-muted">سود کل سفارش</p>
-                        <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.totalProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.totalProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                        <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.totalProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.totalProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       </div>
                     </div>
                   )}
@@ -567,7 +567,7 @@ export function SellerCostingCalculator() {
                             </span>
                           </td>
                           <td className="py-2.5 pe-3">
-                            <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                            <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
                           </td>
                         </>
                       )}
@@ -679,18 +679,18 @@ export function SellerCostingCalculator() {
         <MetricGrid cols={periodCogs.grossProfit !== null ? 4 : 3}>
           <Metric
             label="خرید خالص دوره"
-            value={<span className="num-ltr"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.netPurchases).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.netPurchases).endsWith(' تومان') && <span>تومان</span>}</span></span>}
+            value={<span className="num-ltr"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.netPurchases).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.netPurchases).endsWith(' تومان') && <span>تومان</span>}</span></span>}
             sub="خرید + حمل − برگشت − تخفیف"
           />
           <Metric
             label="کالای آماده برای فروش"
-            value={<span className="num-ltr"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.goodsAvailableForSale).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.goodsAvailableForSale).endsWith(' تومان') && <span>تومان</span>}</span></span>}
+            value={<span className="num-ltr"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.goodsAvailableForSale).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.goodsAvailableForSale).endsWith(' تومان') && <span>تومان</span>}</span></span>}
             sub="موجودی اول دوره + خرید خالص"
           />
           <Metric
             label="هزینه کالاهای فروخته‌شده (COGS)"
             value={
-              <span className={cn('num-ltr font-extrabold', periodCogs.cogs < 0 ? 'text-negative' : 'text-accent')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.cogs).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.cogs).endsWith(' تومان') && <span>تومان</span>}</span></span>
+              <span className={cn('num-ltr font-extrabold', periodCogs.cogs < 0 ? 'text-negative' : 'text-accent')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.cogs).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.cogs).endsWith(' تومان') && <span>تومان</span>}</span></span>
             }
             sub="آماده برای فروش − موجودی پایان دوره"
           />
@@ -701,7 +701,7 @@ export function SellerCostingCalculator() {
                 <span className={cn(
                     'num-ltr font-extrabold',
                     periodCogs.grossProfit >= 0 ? 'text-positive' : 'text-negative'
-                  )}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(periodCogs.grossProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(periodCogs.grossProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                  )}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(periodCogs.grossProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(periodCogs.grossProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
               }
               sub={`حاشیه سود ناخالص: ${faPct(periodCogs.grossMarginPercent, 1)}`}
             />
