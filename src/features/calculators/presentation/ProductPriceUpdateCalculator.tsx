@@ -262,10 +262,10 @@ export function ProductPriceUpdateCalculator() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
-              به‌روزرسانی قیمت محصولات (اعمال ترتیبی تغییرات درصدی و مبلغی بر اساس تاریخ)
+              به‌روزرسانی قیمت محصولات (به ترتیب تاریخ)
             </p>
             <p className="mt-0.5 text-xs leading-5 text-muted">
-              تغییرات قیمت عمومی («همه کالاها») یا اختصاصی هر کالا را به ترتیب تاریخ شمسی روی قیمت خرید اعمال می‌کند و قیمت فروش رندشده را محاسبه می‌نماید.
+              تغییرات قیمت عمومی («همه کالاها») یا تک‌کالا را به ترتیب تاریخ روی قیمت خرید اعمال می‌کند و قیمت فروش رندشده را نشان می‌دهد.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -309,15 +309,15 @@ export function ProductPriceUpdateCalculator() {
               <option value={1}>بدون رند کردن</option>
             </select>
           </Field>
-          <Field label="قاعدهٔ هم‌زمانی با تاریخ خرید">
+          <Field label="تغییر هم‌روز خرید حساب شود؟">
             <select
               aria-label="قاعده تاریخ خرید"
               value={includeSameDayUpdates ? 'inclusive' : 'after'}
               onChange={(e) => setIncludeSameDayUpdates(e.target.value === 'inclusive')}
               className="h-10 w-full rounded-xl border border-divider bg-surface-2/60 px-3 text-xs font-semibold text-ink outline-none transition focus:border-accent"
             >
-              <option value="inclusive">شامل تغییرات هم‌روز خرید (≥)</option>
-              <option value="after">فقط تغییرات بعد از روز خرید (&gt;)</option>
+              <option value="inclusive">بله، همان روز هم اعمال شود</option>
+              <option value="after">خیر، فقط از فردای خرید</option>
             </select>
           </Field>
         </div>
@@ -326,7 +326,7 @@ export function ProductPriceUpdateCalculator() {
       {/* فرم افزودن رویداد تغییر قیمت */}
       {showAddRuleForm && (
         <Surface className="space-y-3 border-accent/35 bg-accent/[0.03] p-4">
-          <p className="text-xs font-extrabold text-ink">ثبت رویداد تغییر قیمت جدید (درصدی یا مبلغی)</p>
+          <p className="text-xs font-extrabold text-ink">ثبت تغییر قیمت جدید</p>
           <form onSubmit={handleAddRule} className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <Field label="تاریخ شمسی *">
@@ -452,7 +452,7 @@ export function ProductPriceUpdateCalculator() {
 
       {/* خلاصه KPI */}
       <ResultHero
-        label="جمع ارزش خرید به‌روزشدهٔ سبد کالاها"
+        label="جمع قیمت خرید امروز همه کالاها"
         value={<span className="text-accent">{tomanExact(summary.totalTodayBuyValue)}</span>}
         sub={
           <>
@@ -485,9 +485,7 @@ export function ProductPriceUpdateCalculator() {
           <Metric
             label="جمع سود خالص هر دور فروش"
             value={
-              <bdi dir="ltr" className="num-ltr text-positive">
-                {tomanSigned(summary.totalProfitValue)}
-              </bdi>
+              <span className="num-ltr text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.totalProfitValue).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.totalProfitValue).endsWith(' تومان') && <span>تومان</span>}</span></span>
             }
             sub="اختلاف قیمت فروش و خرید امروز"
           />
@@ -512,7 +510,7 @@ export function ProductPriceUpdateCalculator() {
         <div className="flex items-center justify-between">
           <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
             <CalendarClock className="h-4 w-4 text-accent" aria-hidden />
-            رویدادهای افزایش / تغییر قیمت ({toFaDigits(rules.length)})
+            تغییرات ثبت‌شده قیمت ({toFaDigits(rules.length)})
           </h3>
           <Badge tone="neutral">ترتیب زمانی خودکار</Badge>
         </div>
@@ -551,9 +549,7 @@ export function ProductPriceUpdateCalculator() {
                         </bdi>
                       )}
                       {rule.fixedChange !== 0 && (
-                        <bdi dir="ltr" className="num-ltr text-ink">
-                          {tomanSigned(rule.fixedChange)}
-                        </bdi>
+                        <span className="num-ltr text-ink"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(rule.fixedChange).replace(/ تومان$/, '')}</bdi>{tomanSigned(rule.fixedChange).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       )}
                       {rule.percentChange === 0 && rule.fixedChange === 0 && (
                         <span className="text-muted">بدون تغییر</span>
@@ -653,9 +649,7 @@ export function ProductPriceUpdateCalculator() {
                       </div>
                       <div className="col-span-2 flex items-center justify-between">
                         <span className="text-muted">سود هر واحد:</span>
-                        <bdi dir="ltr" className="num-ltr font-bold text-positive">
-                          {tomanSigned(row.unitProfit)}
-                        </bdi>
+                        <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       </div>
                     </div>
                   )}
@@ -718,9 +712,7 @@ export function ProductPriceUpdateCalculator() {
                             </bdi>
                             {row.buyPriceDelta !== 0 && (
                               <p className="mt-0.5 text-[11px] text-muted">
-                                <bdi dir="ltr" className="num-ltr">
-                                  {tomanSigned(row.buyPriceDelta)}
-                                </bdi>
+                                <span className="num-ltr"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.buyPriceDelta).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.buyPriceDelta).endsWith(' تومان') && <span>تومان</span>}</span></span>
                               </p>
                             )}
                           </td>
@@ -741,9 +733,7 @@ export function ProductPriceUpdateCalculator() {
                             </span>
                           </td>
                           <td className="py-2.5 pe-3">
-                            <bdi dir="ltr" className="num-ltr font-bold text-positive">
-                              {tomanSigned(row.unitProfit)}
-                            </bdi>
+                            <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                           </td>
                         </>
                       )}

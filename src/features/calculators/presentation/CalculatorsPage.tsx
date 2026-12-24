@@ -264,42 +264,44 @@ export function CalculatorsPage() {
         <div {...panel('shop')} className={cn(tab !== 'shop' && 'hidden', 'space-y-4')}>
           {opened.shop && (
             <>
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                <SegmentedControl<BusinessMode>
-                  label="گام‌های تحلیل کسب‌وکار"
-                  size="sm"
-                  value={businessMode}
-                  onChange={setBusinessMode}
-                  options={[
-                    { value: 'breakeven', label: '۱. سنجش بقا و فروش سربه‌سر' },
-                    { value: 'sales-profit', label: '۲. سود واقعی فروش و قیمت‌گذاری کالا' },
-                    { value: 'installment', label: '۳. فروش قسطی و اعتباری' },
-                    { value: 'credit-ledger', label: '۴. دفتر نسیه و چک' },
-                    { value: 'snapp-pay', label: '۵. قیمت‌گذاری اسنپ‌پی' },
-                    { value: 'seller-costing', label: '۶. بهای تمام‌شده و COGS' },
-                    { value: 'gold-pricing', label: '۷. محاسبه قیمت طلا' },
-                    { value: 'product-price-update', label: '۸. به‌روزرسانی قیمت محصولات' },
-                    { value: 'manufacturer-costing', label: '۹. بهای تمام‌شده تولیدکننده' }
-                  ]}
-                />
-                <p className="text-[11px] text-muted">
+              <div className="space-y-2">
+                <div className="overflow-x-auto pb-1 no-scrollbar">
+                  <SegmentedControl<BusinessMode>
+                    label="گام‌های تحلیل کسب‌وکار"
+                    size="sm"
+                    value={businessMode}
+                    onChange={setBusinessMode}
+                    options={[
+                      { value: 'breakeven', label: '۱. فروش سربه‌سر و بقا' },
+                      { value: 'sales-profit', label: '۲. سود واقعی و قیمت‌گذاری' },
+                      { value: 'installment', label: '۳. فروش قسطی و اعتباری' },
+                      { value: 'credit-ledger', label: '۴. دفتر نسیه و چک' },
+                      { value: 'snapp-pay', label: '۵. قیمت اسنپ‌پی' },
+                      { value: 'seller-costing', label: '۶. بهای تمام‌شده فروشنده' },
+                      { value: 'gold-pricing', label: '۷. محاسبه قیمت طلا' },
+                      { value: 'product-price-update', label: '۸. به‌روزرسانی قیمت' },
+                      { value: 'manufacturer-costing', label: '۹. بهای تمام‌شده تولید' }
+                    ]}
+                  />
+                </div>
+                <p className="text-xs leading-5 text-muted">
                   {businessMode === 'breakeven'
-                    ? 'گام اول (پیش از راه‌اندازی): چقدر بفروشم تا فقط هزینه‌ها پوشش داده شود؟'
+                    ? 'قبل از شروع کار: چقدر باید بفروشم تا فقط هزینه‌ها و افت ارزش پول پیش جبران شود؟'
                     : businessMode === 'sales-profit'
-                      ? 'گام دوم (پس از برآورد فروش و هزینه): سود واقعی و قیمت پیشنهادی نقد هر کالا چقدر است؟'
+                      ? 'بعد از برآورد فروش و هزینه‌ها: سود واقعی ماهانه و قیمت نقدی پیشنهادی هر کالا چقدر باشد؟'
                       : businessMode === 'installment'
-                        ? 'گام سوم (فروش شرایطی): با تورم و تاخیر تسویه، مبلغ هر قسط و قیمت اسنپ‌پی چقدر باشد؟'
+                        ? 'برای فروش قسطی: با حساب تورم و تأخیر واریز، مبلغ هر قسط و قیمت اعتباری چقدر شود؟'
                         : businessMode === 'credit-ledger'
-                          ? 'گام چهارم (پس از فروش): پیگیری طلب‌ها، چک‌های سررسیدشده و ضرر خواب پول بر اثر تورم'
+                          ? 'بعد از فروش نسیه: پیگیری طلب‌ها، چک‌های سررسیدشده و ضرر افت ارزش پول در زمان انتظار.'
                           : businessMode === 'snapp-pay'
-                            ? 'گام پنجم (فهرست چندکالایی اسنپ‌پی): محاسبهٔ قیمت پیشنهادی اسنپ‌پی با احتساب خواب کالا در انبار و تاخیر تسویه'
+                            ? 'برای فروش با اسنپ‌پی: قیمت پیشنهادی هر کالا با حساب کارمزد، مدت ماندن در انبار و تأخیر تسویه.'
                             : businessMode === 'seller-costing'
-                              ? 'گام ششم (فروشنده): محاسبهٔ بهای تمام‌شدهٔ واقعی هر واحد با احتساب برگشتی و حمل، و صورت COGS دوره‌ای'
+                              ? 'برای فروشنده: هزینه واقعی هر عدد کالا (با حمل و برگشتی) و هزینه کل کالاهای فروخته‌شده (COGS).'
                               : businessMode === 'gold-pricing'
-                                ? 'گام هفتم (طلا): محاسبهٔ دقیق قیمت طلای نو (زینتی)، مستعمل و آب‌شده بر اساس نرخ ۱۸ عیار'
+                                ? 'برای طلافروشی و خرید طلا: محاسبه دقیق قیمت طلای نو، دست‌دوم و آب‌شده بر اساس نرخ ۱۸ عیار.'
                                 : businessMode === 'product-price-update'
-                                  ? 'گام هشتم (به‌روزرسانی قیمت): اعمال ترتیبی تغییرات درصدی و مبلغی بر اساس تاریخ و محاسبهٔ قیمت فروش رندشده'
-                                  : 'گام نهم (تولیدکننده): محاسبهٔ بهای تمام‌شده با فرمول ساخت (BOM)، دستمزد و سرشکن کردن سربار ماهانه کارگاه'}
+                                  ? 'برای تغییر لیست قیمت: اعمال تغییرات درصدی و مبلغی به ترتیب تاریخ روی قیمت خرید و قیمت فروش.'
+                                  : 'برای تولیدکننده: محاسبه هزینه ساخت هر محصول (BOM)، دستمزد و سهم هزینه‌های ثابت کارگاه (سربار).'}
                 </p>
               </div>
               <div {...hide(businessMode === 'breakeven')}>

@@ -326,10 +326,10 @@ export function ManufacturerCostingCalculator() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
-              بهای تمام‌شدهٔ تولیدکننده (مواد اولیه + دستمزد + سربار کارگاه)
+              بهای تمام‌شده تولیدکننده (مواد اولیه + دستمزد + هزینه‌های ثابت کارگاه)
             </p>
             <p className="mt-0.5 text-xs leading-5 text-muted">
-              فرمول ساخت (BOM) هر محصول را بسازید، هزینه‌های ثابت ماهانه را وارد کنید و سهم سربار دقیق هر واحد و قیمت فروش پیشنهادی را ببینید.
+              مواد لازم برای ساخت هر محصول (BOM) و هزینه‌های ثابت ماهانه کارگاه را وارد کنید تا هزینه واقعی هر عدد و قیمت فروش پیشنهادی حساب شود.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -355,7 +355,7 @@ export function ManufacturerCostingCalculator() {
         {/* روش تقسیم سربار */}
         <div className="flex flex-col gap-3 border-t border-divider/60 pt-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-1.5">
-            <p className="text-[11px] font-bold text-muted">روش تقسیم هزینه‌های ثابت ماهانه (سربار) روی محصولات:</p>
+            <p className="text-[11px] font-bold text-muted">هزینه‌های ثابت ماهانه (سربار) چطور بین محصولات تقسیم شود؟</p>
             <SegmentedControl<OverheadAllocationMode>
               label="روش تقسیم سربار"
               size="sm"
@@ -364,7 +364,7 @@ export function ManufacturerCostingCalculator() {
               options={[
                 { value: 'direct_cost_ratio', label: 'به نسبت هزینه مستقیم (پیشنهادی)' },
                 { value: 'equal_per_unit', label: 'مساوی برای هر عدد' },
-                { value: 'estimated_total_units', label: 'حالت تخمینی (تیراژ کل کارگاه)' }
+                { value: 'estimated_total_units', label: 'بر اساس تیراژ کل تخمینی کارگاه' }
               ]}
             />
           </div>
@@ -389,15 +389,10 @@ export function ManufacturerCostingCalculator() {
       <ResultHero
         label="سود خالص ماهانهٔ کل کارگاه (در قیمت پیشنهادی)"
         value={
-          <bdi
-            dir="ltr"
-            className={cn(
+          <span className={cn(
               'num-ltr',
               result.totalMonthlyProfit >= 0 ? 'text-positive' : 'text-negative'
-            )}
-          >
-            {tomanSigned(result.totalMonthlyProfit)}
-          </bdi>
+            )}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(result.totalMonthlyProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(result.totalMonthlyProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
         }
         sub={
           <>
@@ -428,17 +423,17 @@ export function ManufacturerCostingCalculator() {
             sub="هزینه مستقیم + سربار تخصیص‌یافته"
           />
           <Metric
-            label="دقت تقسیم سربار"
+            label="دقت تقسیم هزینه‌های ثابت"
             value={
               result.excelRoundingDrift !== 0 ? (
                 <Badge tone="brand">
-                  بدون رانش ({toFaDigits(Math.abs(result.excelRoundingDrift).toLocaleString('en-US'))} تومان ذخیره دقیق)
+                  دقیق (اختلاف رند اصلاح شد: {toFaDigits(Math.abs(result.excelRoundingDrift).toLocaleString('en-US'))} تومان)
                 </Badge>
               ) : (
                 <Badge tone="gain">دقیق ۱۰۰٪</Badge>
               )
             }
-            sub="در محاسبه با decimal.js خطای رند جمع نمی‌شود"
+            sub="محاسبه دقیق بدون خطای رند کردن"
           />
         </MetricGrid>
       </ResultHero>
@@ -497,7 +492,7 @@ export function ManufacturerCostingCalculator() {
                         aria-label="قیمت واحد"
                         value={groupFaDigits(String(mat.unitPrice))}
                         onChange={(e) => handleUpdateMaterial(mat.id, { unitPrice: numOr(e.target.value) })}
-                        suffix="ت"
+                        suffix="تومان"
                       />
                     </div>
                     <div className="col-span-1 flex justify-end">
@@ -747,7 +742,7 @@ export function ManufacturerCostingCalculator() {
                           inputMode="numeric"
                           value={groupFaDigits(String(prod.laborCost))}
                           onChange={(e) => handleUpdateProduct(prod.id, { laborCost: numOr(e.target.value) })}
-                          suffix="ت"
+                          suffix="تومان"
                         />
                       </Field>
                       <Field label="بسته‌بندی (واحد)">
@@ -756,7 +751,7 @@ export function ManufacturerCostingCalculator() {
                           inputMode="numeric"
                           value={groupFaDigits(String(prod.packagingCost))}
                           onChange={(e) => handleUpdateProduct(prod.id, { packagingCost: numOr(e.target.value) })}
-                          suffix="ت"
+                          suffix="تومان"
                         />
                       </Field>
                       <Field label="سایر هزینه‌های مستقیم">
@@ -765,7 +760,7 @@ export function ManufacturerCostingCalculator() {
                           inputMode="numeric"
                           value={groupFaDigits(String(prod.otherDirectCost))}
                           onChange={(e) => handleUpdateProduct(prod.id, { otherDirectCost: numOr(e.target.value) })}
-                          suffix="ت"
+                          suffix="تومان"
                         />
                       </Field>
                       <Field label="تیراژ تولید ماهانه">
@@ -777,7 +772,7 @@ export function ManufacturerCostingCalculator() {
                           suffix="عدد"
                         />
                       </Field>
-                      <Field label="درصد سود دلخواه (Markup)">
+                      <Field label="درصد سود روی هزینه (Markup)">
                         <Input
                           dir="ltr"
                           inputMode="decimal"
@@ -882,16 +877,14 @@ export function ManufacturerCostingCalculator() {
                       <Metric
                         label="بهای تمام‌شده کل هر واحد"
                         value={tomanExact(resProd.roundedTotalUnitCost)}
-                        sub={`Markup واقعی: ${faPct(resProd.actualMarkupPercent, 1)}`}
+                        sub={`سود واقعی روی هزینه (Markup): ${faPct(resProd.actualMarkupPercent, 1)}`}
                       />
                       <Metric
-                        label="سود هر واحد / حاشیه سود (Margin)"
+                        label="سود هر عدد و حاشیه سود فروش (Margin)"
                         value={
-                          <bdi dir="ltr" className="num-ltr text-positive">
-                            {tomanSigned(resProd.unitProfit)}
-                          </bdi>
+                          <span className="num-ltr text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(resProd.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(resProd.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                         }
-                        sub={`حاشیه سود روی فروش: ${faPct(resProd.grossMarginPercent, 1)}`}
+                        sub={`حاشیه سود فروش (Margin): ${faPct(resProd.grossMarginPercent, 1)}`}
                       />
                     </MetricGrid>
                   </div>
@@ -937,12 +930,7 @@ export function ManufacturerCostingCalculator() {
                   </div>
                   <div className="col-span-2 flex items-center justify-between border-t border-divider/50 pt-1.5">
                     <span className="text-muted">سود خالص ماهانه:</span>
-                    <bdi
-                      dir="ltr"
-                      className={cn('num-ltr font-extrabold', p.monthlyProfit >= 0 ? 'text-positive' : 'text-negative')}
-                    >
-                      {tomanSigned(p.monthlyProfit)}
-                    </bdi>
+                    <span className={cn('num-ltr font-extrabold', p.monthlyProfit >= 0 ? 'text-positive' : 'text-negative')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.monthlyProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.monthlyProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                   </div>
                 </div>
               </li>
@@ -974,18 +962,11 @@ export function ManufacturerCostingCalculator() {
                     <td className="py-2.5 pe-3 font-bold text-ink">{tomanExact(p.roundedTotalUnitCost)}</td>
                     <td className="py-2.5 pe-3 font-extrabold text-accent">{tomanExact(p.sellingPrice)}</td>
                     <td className="py-2.5 pe-3">
-                      <bdi dir="ltr" className="num-ltr font-bold text-positive">
-                        {tomanSigned(p.unitProfit)}
-                      </bdi>
+                      <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.unitProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       <span className="ms-1 text-[11px] text-muted">({faPct(p.grossMarginPercent, 1)})</span>
                     </td>
                     <td className="py-2.5">
-                      <bdi
-                        dir="ltr"
-                        className={cn('num-ltr font-extrabold', p.monthlyProfit >= 0 ? 'text-positive' : 'text-negative')}
-                      >
-                        {tomanSigned(p.monthlyProfit)}
-                      </bdi>
+                      <span className={cn('num-ltr font-extrabold', p.monthlyProfit >= 0 ? 'text-positive' : 'text-negative')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.monthlyProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.monthlyProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
                     </td>
                   </tr>
                 ))}

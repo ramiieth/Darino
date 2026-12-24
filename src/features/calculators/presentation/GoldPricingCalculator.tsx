@@ -300,7 +300,7 @@ export function GoldPricingCalculator() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
-              نرخ لحظه‌ای مبنای طلای ۱۸ عیار (عیار ۷۵۰)
+              قیمت روز هر گرم طلای ۱۸ عیار
             </p>
             <p className="mt-0.5 text-xs leading-5 text-muted">
               قیمت فروش و خرید هر گرم طلای ۱۸ عیار را جدا وارد کنید؛ مالیات ارزش افزوده طبق قانون فقط روی اجرت و سود فروش محاسبه می‌شود و وزن‌های زیر یک گرم (سوت) هم پشتیبانی می‌شوند.
@@ -511,7 +511,7 @@ export function GoldPricingCalculator() {
                 onChange={(e) => setUsedKarat(groupFaDecimal(e.target.value))}
               />
             </Field>
-            <Field label={usedSide === 'sell' ? 'درصد سود فروش' : 'درصد کسر خرید'}>
+            <Field label={usedSide === 'sell' ? 'درصد سود فروش' : 'درصد کسر هنگام خرید'}>
               <Input
                 dir="ltr"
                 inputMode="decimal"
@@ -617,7 +617,7 @@ export function GoldPricingCalculator() {
                 onChange={(e) => setMeltedKarat(groupFaDecimal(e.target.value))}
               />
             </Field>
-            <Field label={meltedSide === 'sell' ? 'درصد کارمزد فروش' : 'درصد کسر خرید'}>
+            <Field label={meltedSide === 'sell' ? 'درصد کارمزد فروش' : 'درصد کسر هنگام خرید'}>
               <Input
                 dir="ltr"
                 inputMode="decimal"

@@ -1,7 +1,7 @@
 /**
  * ماشین‌حساب «بهای تمام‌شدهٔ واقعی کالا و COGS فروشنده» — گام ششم در گروه کسب‌وکار.
  * - بخش ۱: محاسبهٔ بهای تمام‌شدهٔ هر واحد کالا (با احتساب تعداد برگشتی، هزینه حمل، سایر هزینه‌ها و تخفیف خرید) و حداقل قیمت فروش رندشده
- * - بخش ۲: صورت بهای تمام‌شدهٔ کالای فروش‌رفته در یک دوره (COGS)
+ * - بخش ۲: صورت هزینه کل کالاهای فروخته‌شده در یک ماه یا سال (COGS)
  * - تمام ارقام با اعداد فارسی (toFaDigits) + ذخیرهٔ خودکار در localStorage + چیدمان PWA موبایل و دسکتاپ
  */
 import { useEffect, useMemo, useState } from 'react';
@@ -267,10 +267,10 @@ export function SellerCostingCalculator() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
-              بهای تمام‌شدهٔ کالا و COGS فروشنده (قیمت خرید + حمل + جانبی − برگشتی و تخفیف)
+              بهای تمام‌شده کالا و هزینه کالای فروخته‌شده (COGS)
             </p>
             <p className="mt-0.5 text-xs leading-5 text-muted">
-              بهای تمام‌شدهٔ واقعی هر واحد از کالاهای باقی‌مانده (پس از کسر برگشتی و سرشکن شدن هزینه حمل و جانبی) و حداقل قیمت فروش رندشده را حساب می‌کند.
+              هزینه واقعی هر عدد کالا (پس از کسر برگشتی و پخش کردن هزینه حمل و جانبی) و حداقل قیمت فروش رندشده را حساب می‌کند.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -394,7 +394,7 @@ export function SellerCostingCalculator() {
 
       {/* خلاصه KPI بخش ۱ */}
       <ResultHero
-        label="جمع کل بهای تمام‌شدهٔ سبد سفارش‌ها"
+        label="جمع هزینه واقعی همه سفارش‌ها"
         value={<span className="text-accent">{tomanExact(summary.totalLandedCost)}</span>}
         sub={
           <>
@@ -424,9 +424,7 @@ export function SellerCostingCalculator() {
           <Metric
             label="سود کل پیش‌بینی‌شده"
             value={
-              <bdi dir="ltr" className="num-ltr text-positive">
-                {tomanSigned(summary.totalProfitAtMinPrice)}
-              </bdi>
+              <span className="num-ltr text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.totalProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.totalProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
             }
             sub="اختلاف ارزش فروش و بهای تمام‌شده"
           />
@@ -509,15 +507,11 @@ export function SellerCostingCalculator() {
                       </div>
                       <div>
                         <p className="text-muted">سود هر واحد</p>
-                        <bdi dir="ltr" className="num-ltr font-bold text-positive">
-                          {tomanSigned(row.unitProfitAtMinPrice)}
-                        </bdi>
+                        <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       </div>
                       <div>
                         <p className="text-muted">سود کل سفارش</p>
-                        <bdi dir="ltr" className="num-ltr font-bold text-positive">
-                          {tomanSigned(row.totalProfitAtMinPrice)}
-                        </bdi>
+                        <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.totalProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.totalProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
                       </div>
                     </div>
                   )}
@@ -573,9 +567,7 @@ export function SellerCostingCalculator() {
                             </span>
                           </td>
                           <td className="py-2.5 pe-3">
-                            <bdi dir="ltr" className="num-ltr font-bold text-positive">
-                              {tomanSigned(row.unitProfitAtMinPrice)}
-                            </bdi>
+                            <span className="num-ltr font-bold text-positive"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfitAtMinPrice).endsWith(' تومان') && <span>تومان</span>}</span></span>
                           </td>
                         </>
                       )}
@@ -604,10 +596,10 @@ export function SellerCostingCalculator() {
         <div>
           <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
             <Calculator className="h-4 w-4 text-accent" aria-hidden />
-            بهای تمام‌شدهٔ کالای فروش‌رفته در یک دوره (COGS)
+            هزینه کل کالاهای فروخته‌شده در یک ماه یا سال (COGS)
           </h3>
           <p className="mt-0.5 text-xs text-muted">
-            برای محاسبهٔ بهای تمام‌شدهٔ کل کالاهایی که طی یک ماه یا سال فروخته‌اید (مطابق بخش دوم فایل اکسل).
+            موجودی اول دوره + خرید خالص − موجودی پایان دوره = هزینه کل کالاهای فروخته‌شده در دوره.
           </p>
         </div>
 
@@ -687,20 +679,18 @@ export function SellerCostingCalculator() {
         <MetricGrid cols={periodCogs.grossProfit !== null ? 4 : 3}>
           <Metric
             label="خرید خالص دوره"
-            value={<bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.netPurchases)}</bdi>}
+            value={<span className="num-ltr"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.netPurchases).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.netPurchases).endsWith(' تومان') && <span>تومان</span>}</span></span>}
             sub="خرید + حمل − برگشت − تخفیف"
           />
           <Metric
             label="کالای آماده برای فروش"
-            value={<bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.goodsAvailableForSale)}</bdi>}
+            value={<span className="num-ltr"><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.goodsAvailableForSale).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.goodsAvailableForSale).endsWith(' تومان') && <span>تومان</span>}</span></span>}
             sub="موجودی اول دوره + خرید خالص"
           />
           <Metric
             label="بهای تمام‌شده کالای فروش‌رفته (COGS)"
             value={
-              <bdi dir="ltr" className={cn('num-ltr font-extrabold', periodCogs.cogs < 0 ? 'text-negative' : 'text-accent')}>
-                {tomanExact(periodCogs.cogs)}
-              </bdi>
+              <span className={cn('num-ltr font-extrabold', periodCogs.cogs < 0 ? 'text-negative' : 'text-accent')}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.cogs).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.cogs).endsWith(' تومان') && <span>تومان</span>}</span></span>
             }
             sub="آماده برای فروش − موجودی پایان دوره"
           />
@@ -708,15 +698,10 @@ export function SellerCostingCalculator() {
             <Metric
               label="سود ناخالص دوره"
               value={
-                <bdi
-                  dir="ltr"
-                  className={cn(
+                <span className={cn(
                     'num-ltr font-extrabold',
                     periodCogs.grossProfit >= 0 ? 'text-positive' : 'text-negative'
-                  )}
-                >
-                  {tomanSigned(periodCogs.grossProfit)}
-                </bdi>
+                  )}><span className="inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(periodCogs.grossProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(periodCogs.grossProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
               }
               sub={`حاشیه سود ناخالص: ${faPct(periodCogs.grossMarginPercent, 1)}`}
             />
