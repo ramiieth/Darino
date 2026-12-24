@@ -334,7 +334,7 @@ export function InstallmentSalesCalculator() {
           <Metric
             label="سود واقعی (به پول امروز)"
             value={
-              <span className={cn('num-ltr', realProfitPositive ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(plan.realProfitToday).replace(/ تومان$/, '')}</bdi>{tomanSigned(plan.realProfitToday).endsWith(' تومان') && <span>تومان</span>}</span></span>
+              <span className={cn('num-ltr', realProfitPositive ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(plan.realProfitToday).replace(/ تومان$/, '')}</bdi>{tomanSigned(plan.realProfitToday).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
             }
             sub={`بازده واقعی: ${faPct(plan.realProfitOnCostPercent, 1, true)} روی خرید`}
           />
@@ -369,7 +369,7 @@ export function InstallmentSalesCalculator() {
             {
               label: 'سود یا ضرر واقعی به پول امروز',
               value: (
-                <span className={cn('num-ltr font-bold', plan.zeroInterestRealProfitToday >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(plan.zeroInterestRealProfitToday).replace(/ تومان$/, '')}</bdi>{tomanSigned(plan.zeroInterestRealProfitToday).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                <span className={cn('num-ltr font-bold', plan.zeroInterestRealProfitToday >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(plan.zeroInterestRealProfitToday).replace(/ تومان$/, '')}</bdi>{tomanSigned(plan.zeroInterestRealProfitToday).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
               ),
               emphasis: true
             }

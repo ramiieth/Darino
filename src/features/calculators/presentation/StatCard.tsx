@@ -60,7 +60,7 @@ export function ResultHero({
   children?: ReactNode;
 }) {
   return (
-    <Surface variant="focal" className="relative overflow-hidden p-5 md:p-6">
+    <Surface variant="focal" className="relative overflow-hidden p-4 sm:p-5 md:p-6">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-l from-accent via-gain/65 to-transparent"
@@ -72,7 +72,7 @@ export function ResultHero({
       <div className="relative flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-muted md:text-sm">{label}</p>
-          <div className="mt-1.5 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">{value}</div>
+          <div className="mt-1.5 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl md:text-4xl">{value}</div>
           {sub && <div className="mt-1.5 text-xs leading-6 text-muted md:text-sm">{sub}</div>}
         </div>
         {aside}

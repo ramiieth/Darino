@@ -269,12 +269,12 @@ export function Metric({
 }) {
   const valueCls =
     size === 'hero'
-      ? 'text-3xl font-extrabold tracking-tight md:text-4xl'
+      ? 'text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl'
       : size === 'lg'
-        ? 'text-2xl font-extrabold tracking-tight'
+        ? 'text-base font-extrabold tracking-tight sm:text-2xl'
         : size === 'md'
-          ? 'text-lg font-bold'
-          : 'text-sm font-semibold';
+          ? 'text-[13px] font-bold leading-snug sm:text-lg'
+          : 'text-xs font-semibold sm:text-sm';
   return (
     <div
       className={cn(
@@ -284,12 +284,12 @@ export function Metric({
         className
       )}
     >
-      <p className={cn('flex items-center gap-1.5 text-xs font-semibold text-muted', align === 'center' && 'justify-center', align === 'end' && 'justify-end')}>
+      <p className={cn('flex items-center gap-1.5 text-[11px] font-semibold text-muted sm:text-xs', align === 'center' && 'justify-center', align === 'end' && 'justify-end')}>
         {icon && <span className="text-subtle [&_svg]:h-3.5 [&_svg]:w-3.5">{icon}</span>}
         {label}
       </p>
-      <div className={cn('mt-1 text-ink', valueCls)}>{value}</div>
-      {sub && <div className="mt-0.5 text-xs text-muted">{sub}</div>}
+      <div className={cn('mt-1 max-w-full text-ink [overflow-wrap:anywhere]', valueCls)}>{value}</div>
+      {sub && <div className="mt-0.5 text-[11px] leading-relaxed text-muted sm:text-xs">{sub}</div>}
     </div>
   );
 }
@@ -310,7 +310,7 @@ export function MetricGrid({
   return (
     <div
       className={cn(
-        'grid grid-cols-2 gap-x-6 gap-y-5',
+        'grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-6 sm:gap-y-5',
         cols === 3 && 'sm:grid-cols-3',
         cols === 4 && 'sm:grid-cols-4',
         className
@@ -342,11 +342,11 @@ export function KeyValueList({
             r.emphasis && 'font-semibold'
           )}
         >
-          <dt className={cn('min-w-0 text-sm', r.emphasis ? 'text-ink' : 'text-muted')}>
+          <dt className={cn('min-w-0 text-[13px] sm:text-sm', r.emphasis ? 'text-ink' : 'text-muted')}>
             {r.label}
             {r.hint && <span className="block text-xs text-subtle">{r.hint}</span>}
           </dt>
-          <dd className={cn('min-w-0 max-w-[65%] text-end text-sm [overflow-wrap:anywhere]', r.emphasis ? 'text-base font-bold text-ink' : 'font-semibold text-ink')}>
+          <dd className={cn('min-w-0 shrink-0 max-w-[65%] text-end text-[13px] sm:text-sm', r.emphasis ? 'text-sm font-bold text-ink sm:text-base' : 'font-semibold text-ink')}>
             {r.value}
           </dd>
         </div>

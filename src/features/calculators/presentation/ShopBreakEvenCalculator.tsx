@@ -203,7 +203,7 @@ export function ShopBreakEvenCalculator() {
             { label: `بدهی چکی در گردش (${creditLabel})`, value: toman(r.creditDebtTomans) },
             { label: 'سود خالص خرید چکی', hint: 'رشد دلار منهای کارمزد چکی', value: faPct(r.netCreditShieldRate * 100) },
             { label: 'مقدار جبران‌شده با خرید چکی', value: <span className="text-positive">{toman(r.creditShieldTomans)}</span> },
-            { label: 'مقدار باقی‌مانده که فروش باید جبران کند', value: <span className="text-negative">{toman(r.uncoveredDepositLossTomans)}</span>, emphasis: true }
+            { label: 'ماندهٔ جبران‌نشده (سهم فروش)', value: <span className="whitespace-nowrap text-negative">{toman(r.uncoveredDepositLossTomans)}</span>, emphasis: true }
           ]}
         />
         {credit !== '0' && r.netCreditShieldRate === 0 && <Notice tone="warn">کارمزد خرید چکی از رشد دلار بیشتر است؛ بنابراین خرید چکی در این حالت کمکی به جبران تورم نمی‌کند.</Notice>}

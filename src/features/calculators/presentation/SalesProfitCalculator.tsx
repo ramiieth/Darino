@@ -446,7 +446,7 @@ export function SalesProfitCalculator() {
       <ResultHero
         label={`سود خالص ${isPreLaunch ? 'برآوردی ماه' : 'این ماه'}${taxEnabled === 'yes' ? ' (بعد از مالیات)' : ''}`}
         value={
-          <span className={cn('num-ltr', netPositive ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.netProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+          <span className={cn('num-ltr', netPositive ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.netProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
         }
         sub={
           <>
@@ -511,7 +511,7 @@ export function SalesProfitCalculator() {
             {
               label: 'سود قبل از مالیات',
               value: (
-                <span className={cn('num-ltr', summary.preTaxProfit >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.preTaxProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.preTaxProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                <span className={cn('num-ltr', summary.preTaxProfit >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.preTaxProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.preTaxProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
               )
             },
             ...(taxEnabled === 'yes'
@@ -520,7 +520,7 @@ export function SalesProfitCalculator() {
             {
               label: 'سود خالص نهایی',
               value: (
-                <span className={cn('num-ltr', netPositive ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.netProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                <span className={cn('num-ltr', netPositive ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.netProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
               ),
               emphasis: true
             }
@@ -604,7 +604,7 @@ export function SalesProfitCalculator() {
                   <div className="min-w-0">
                     <p className="text-[10px] text-muted">سود واقعی هر فروش</p>
                     <p className={cn('mt-0.5 break-words font-bold', (res.netProfit ?? 0) >= 0 ? 'text-positive' : 'text-negative')}>
-                      <span className="num-ltr"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(res.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(res.netProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                      <span className="num-ltr"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(res.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(res.netProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
                     </p>
                   </div>
                   <div className="min-w-0">
@@ -676,7 +676,7 @@ export function SalesProfitCalculator() {
                   </td>
                   <td className="whitespace-nowrap py-2.5 pe-2 font-bold">
                     {res && res.netProfit !== null ? (
-                      <span className={cn('num-ltr', res.netProfit >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(res.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(res.netProfit).endsWith(' تومان') && <span>تومان</span>}</span></span>
+                      <span className={cn('num-ltr', res.netProfit >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(res.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(res.netProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
                     ) : (
                       '—'
                     )}
