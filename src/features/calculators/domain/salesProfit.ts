@@ -87,6 +87,14 @@ export interface SalesProfitSummary {
   percentModelDenominator: number;
   /** پلهٔ رندسازی معتبر (≥ ۱) */
   roundingStep: number;
+  /** آیا تعداد سفارش صفر یا خالی است؟ */
+  ordersMissing: boolean;
+  /** هشدار تخصیص هزینه ثابت در حالت نبود تعداد سفارش */
+  fixedCostAllocationWarning: string | null;
+  /** معادل حاشیه سود ناخالص روی فروش برای نرخ مارکاپ فعلی (٪) */
+  currentGrossMarginPercent: number | null;
+  /** سهم هزینه متغیر هر سفارش از فروش (۰..۱) */
+  perOrderVariableShare: number;
 }
 
 export interface ProductPricingInput {
@@ -184,12 +192,22 @@ export function calcSalesProfitSummary(input: SalesProfitInput): SalesProfitSumm
     }
   }
 
-  // فروش ماهانهٔ سربه‌سر (سود صفر) با حفظ ترکیب فعلی COGS و هزینه‌های درصدی
+  // فروش ماهانهٔ سربه‌سر (سود صفر): هزینه بسته‌بندی/ارسال هر سفارش یک هزینه متغیر است و در مخرج (حاشیه مشارکت) لحاظ می‌شود.
   const cogsShare = effectiveCogs.div(revenue);
-  const contributionRatio = D(1).minus(cogsShare).minus(varRate);
+  const perOrderShare = totalPerOrder.div(revenue);
+  const contributionRatio = D(1).minus(cogsShare).minus(varRate).minus(perOrderShare);
   const monthlyBreakEvenSales = contributionRatio.gt(0)
-    ? round12(fixed.plus(totalPerOrder).div(contributionRatio))
+    ? round12(fixed.div(contributionRatio))
     : null;
+
+  const ordersMissing = orders.lte(0);
+  const fixedCostAllocationWarning =
+    ordersMissing && input.allocationMode === 'per_order'
+      ? 'تعداد سفارش ماه صفر یا خالی است؛ برای تخصیص دقیق هزینه ثابت هر سفارش، تعداد سفارش را وارد کنید یا آگاهانه روش «درصدی از قیمت فروش» را انتخاب کنید.'
+      : null;
+
+  const currentGrossMargin =
+    revenue.gt(0) ? revenue.minus(effectiveCogs).div(revenue).times(100) : null;
 
   const stepNum = Math.max(1, Math.round(input.priceRoundingStep || 1));
 
@@ -216,7 +234,11 @@ export function calcSalesProfitSummary(input: SalesProfitInput): SalesProfitSumm
     preTaxTargetRate: round12(preTaxTargetRate),
     targetMultiplier: round12(targetMult),
     percentModelDenominator: round12(percentDenom),
-    roundingStep: stepNum
+    roundingStep: stepNum,
+    ordersMissing,
+    fixedCostAllocationWarning,
+    currentGrossMarginPercent: currentGrossMargin ? round12(currentGrossMargin) : null,
+    perOrderVariableShare: round12(perOrderShare)
   };
 }
 
@@ -272,12 +294,10 @@ export function calcProductPricing(
   if (sellNum !== null) {
     const sell = D(sellNum);
     const preTax = sell.minus(totalCost);
-    const afterTax =
-      input.taxEnabled && input.targetProfitBasis === 'after_tax'
-        ? preTax.minus(D(summary.effectiveTaxRate).times(max0(preTax)))
-        : input.taxEnabled
-          ? preTax.minus(D(summary.effectiveTaxRate).times(max0(preTax)))
-          : preTax;
+    // سود نمایش‌داده‌شده در جدول تک‌کالا همیشه پس از کسر مالیات (در صورت فعال بودن) محاسبه می‌شود.
+    const afterTax = input.taxEnabled
+      ? preTax.minus(D(summary.effectiveTaxRate).times(max0(preTax)))
+      : preTax;
     netProfit = round12(afterTax);
     profitOnCost = totalCost.gt(0) ? round12(afterTax.div(totalCost).times(100)) : null;
     profitOnSales = sell.gt(0) ? round12(afterTax.div(sell).times(100)) : null;

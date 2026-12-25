@@ -137,7 +137,19 @@ function loadInitialState(): PersistedState {
   }
 }
 
-export function CreditLedgerCalculator() {
+export interface CreditLedgerIncomingInstallment {
+  id: string;
+  description: string;
+  invoiceAmount: number;
+  paidAmount: number;
+  followUpDate?: string;
+}
+
+export function CreditLedgerCalculator({
+  incomingInstallment
+}: {
+  incomingInstallment?: CreditLedgerIncomingInstallment | null;
+} = {}) {
   const initial = useMemo(() => loadInitialState(), []);
   const [annualInflationPct, setAnnualInflationPct] = useState(initial.annualInflationPct);
   const [referenceDate, setReferenceDate] = useState(initial.referenceDate);
@@ -163,6 +175,25 @@ export function CreditLedgerCalculator() {
   // ویرایش سریع پرداخت جزئی
   const [editingPaidId, setEditingPaidId] = useState<string | null>(null);
   const [editingPaidValue, setEditingPaidValue] = useState('');
+  const [appliedIncomingId, setAppliedIncomingId] = useState<string | null>(null);
+
+  if (incomingInstallment && incomingInstallment.id !== appliedIncomingId) {
+    setAppliedIncomingId(incomingInstallment.id);
+    setItems((prev) => [
+      {
+        id: `inst-${incomingInstallment.id}`,
+        customerName: 'مشتری قسطی (پیش‌نویس)',
+        phone: '',
+        description: incomingInstallment.description,
+        paymentMethod: 'credit',
+        invoiceAmount: Math.round(incomingInstallment.invoiceAmount),
+        paidAmount: Math.round(incomingInstallment.paidAmount),
+        saleDate: toEnDigits(referenceDate) || getTodayJalaliString(),
+        followUpDate: incomingInstallment.followUpDate || toEnDigits(referenceDate) || getTodayJalaliString()
+      },
+      ...prev
+    ]);
+  }
 
   useEffect(() => {
     try {
@@ -481,11 +512,11 @@ export function CreditLedgerCalculator() {
             sub={`مبلغ: ${fmtTomanAmount(result.bouncedAmount)}`}
           />
           <Metric
-            label="ضرر افت ارزش پول تا امروز"
+            label="هزینه جایگزینی اضافی تا امروز"
             value={
-              <span className="num-ltr text-negative"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(result.totalInflationLossSoFar).replace(/ تومان$/, '')}</bdi>{tomanExact(result.totalInflationLossSoFar).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+              <span className="num-ltr text-negative"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(result.totalReplacementCostExtraSoFar).replace(/ تومان$/, '')}</bdi>{tomanExact(result.totalReplacementCostExtraSoFar).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
             }
-            sub={`اگر تا سررسید بماند: ${fmtTomanAmount(result.totalProjectedInflationLoss)}`}
+            sub={`کاهش قدرت خرید فعلی: ${fmtTomanAmount(result.totalPurchasingPowerLossSoFar)}`}
           />
         </MetricGrid>
       </ResultHero>

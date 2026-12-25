@@ -24,6 +24,8 @@ export interface SellerCostingProductInput {
   purchaseDiscount: number;
   /** درصد سود دلخواه (مثلاً 30 برای 30%) */
   desiredProfitPercent: number;
+  /** قیمت جایگزینی فعلی هر واحد (اختیاری؛ در صورت ورود، بر تخمین تاریخی اولویت دارد) */
+  replacementUnitCost?: number | null;
 }
 
 export interface SellerCostingProductRow {
@@ -55,6 +57,10 @@ export interface SellerCostingProductRow {
   totalRevenueAtMinPrice: number;
   /** سود کل سفارش در حداقل قیمت پیشنهادی */
   totalProfitAtMinPrice: number;
+  /** قیمت جایگزینی واردشده توسط کاربر (در صورت وجود) */
+  replacementUnitCost: number | null;
+  /** مبنای فعال برای پیشنهاد قیمت فروش */
+  costBasisUsed: 'historical' | 'replacement';
 }
 
 export interface SellerCostingSummary {
@@ -203,7 +209,9 @@ function invalidRow(item: SellerCostingProductInput, netQty: number, errorReason
     unitProfitAtMinPrice: 0,
     actualMarkupPercent: 0,
     totalRevenueAtMinPrice: 0,
-    totalProfitAtMinPrice: 0
+    totalProfitAtMinPrice: 0,
+    replacementUnitCost: item.replacementUnitCost ?? null,
+    costBasisUsed: 'historical'
   };
 }
 
@@ -283,10 +291,16 @@ export function evaluateSellerCostingProducts(
 
     const exactUnitCost = totalLanded.div(dNetQty);
     const roundedUnitCost = exactUnitCost.toDecimalPlaces(0, Decimal.ROUND_HALF_UP);
-    const exactSelling = exactUnitCost.mul(new Decimal(1).plus(dProfitRatio));
+    const hasReplacement =
+      item.replacementUnitCost !== null &&
+      item.replacementUnitCost !== undefined &&
+      Number.isFinite(item.replacementUnitCost) &&
+      item.replacementUnitCost > 0;
+    const pricingBasis = hasReplacement ? new Decimal(item.replacementUnitCost!) : exactUnitCost;
+    const exactSelling = pricingBasis.mul(new Decimal(1).plus(dProfitRatio));
     const minSellingPrice = ceilToStep(exactSelling, safeRoundStep);
-    const unitProfit = minSellingPrice.minus(exactUnitCost);
-    const actualMarkupPct = minSellingPrice.div(exactUnitCost).minus(1).mul(100);
+    const unitProfit = minSellingPrice.minus(pricingBasis);
+    const actualMarkupPct = minSellingPrice.div(pricingBasis).minus(1).mul(100);
     const totalRevenue = minSellingPrice.mul(dNetQty);
     const totalProfit = totalRevenue.minus(totalLanded);
 
@@ -319,7 +333,9 @@ export function evaluateSellerCostingProducts(
       unitProfitAtMinPrice: unitProfit.toNumber(),
       actualMarkupPercent: actualMarkupPct.toNumber(),
       totalRevenueAtMinPrice: totalRevenue.toNumber(),
-      totalProfitAtMinPrice: totalProfit.toNumber()
+      totalProfitAtMinPrice: totalProfit.toNumber(),
+      replacementUnitCost: hasReplacement ? item.replacementUnitCost! : null,
+      costBasisUsed: hasReplacement ? 'replacement' : 'historical'
     };
   });
 

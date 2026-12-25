@@ -31,6 +31,10 @@ export interface InstallmentSalesInput {
   annualInflationPercent: number;
   /** ریسک نکول یا هزینهٔ تامین مالی اضافه (درصد سالانه، پیش‌فرض 0) */
   extraRiskAnnualPercent?: number;
+  /** احتمال نکول سالانه (درصد 0..100، اختیاری) */
+  defaultProbabilityPercent?: number;
+  /** نرخ بازیابی مطالبات نکول‌شده (درصد 0..100، اختیاری) */
+  recoveryRatePercent?: number;
   /** فاصله تا اولین قسط از زمان فروش (ماه، پیش‌فرض 1) */
   firstInstallmentDelayMonths?: number;
   /** تاریخ شمسی اختیاری اولین قسط به فرمت YYYY/MM/DD */
@@ -63,6 +67,8 @@ export interface InstallmentSalesResult {
   realPresentValue: number;
   realProfitToday: number;
   realProfitOnCostPercent: number;
+  /** زیان اعتباری مورد انتظار سالانه بر اساس احتمال نکول × (۱ − نرخ بازیابی) */
+  expectedCreditLossAnnualPercent: number;
   effectiveMonthlyIrrPercent: number | null;
   zeroInterestMonthlyInstallment: number;
   zeroInterestPresentValue: number;
@@ -207,7 +213,11 @@ export function calcInstallmentPlan(input: InstallmentSalesInput): InstallmentSa
 
   const inf = D(Math.max(0, input.annualInflationPercent)).div(100);
   const extraRisk = D(Math.max(0, input.extraRiskAnnualPercent ?? 0)).div(100);
-  const effectiveAnnual = D(1).plus(inf).mul(D(1).plus(extraRisk)).minus(1);
+  const pd = D(Math.min(100, Math.max(0, input.defaultProbabilityPercent ?? 0))).div(100);
+  const recovery = D(Math.min(100, Math.max(0, input.recoveryRatePercent ?? 0))).div(100);
+  const expectedCreditLoss = pd.mul(D(1).minus(recovery));
+  const totalRisk = extraRisk.plus(expectedCreditLoss);
+  const effectiveAnnual = D(1).plus(inf).mul(D(1).plus(totalRisk)).minus(1);
 
   const monthlyRate = effectiveAnnual.gt(0)
     ? D(Math.pow(D(1).plus(effectiveAnnual).toNumber(), 1 / 12) - 1)
@@ -279,6 +289,7 @@ export function calcInstallmentPlan(input: InstallmentSalesInput): InstallmentSa
     realPresentValue: round12(realPV),
     realProfitToday: round12(realProfitToday),
     realProfitOnCostPercent: round12(realProfitOnCostPct),
+    expectedCreditLossAnnualPercent: round12(expectedCreditLoss.mul(100)),
     effectiveMonthlyIrrPercent: irrMonthlyPct,
     zeroInterestMonthlyInstallment: round12(zeroInterestInstallment),
     zeroInterestPresentValue: round12(zeroInterestPV),

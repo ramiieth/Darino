@@ -128,7 +128,27 @@ function FaPctInput({
   );
 }
 
-export function SalesProfitCalculator() {
+export interface SalesProfitIncomingProduct {
+  id: string;
+  name: string;
+  unitCost: number;
+  suggestedPrice?: number;
+}
+
+export interface SalesProfitToBreakEvenPayload {
+  monthlyFixedCosts: number;
+  grossMarginPercent: number;
+  monthlyRevenue: number;
+  averageOrderValue: number;
+}
+
+export function SalesProfitCalculator({
+  incomingProduct,
+  onSendToBreakEven
+}: {
+  incomingProduct?: SalesProfitIncomingProduct | null;
+  onSendToBreakEven?: (payload: SalesProfitToBreakEvenPayload) => void;
+} = {}) {
   const [stage, setStage] = useState<PlanningStage>('pre_launch');
 
   // فروش و خرید ماهانه
@@ -166,6 +186,22 @@ export function SalesProfitCalculator() {
 
   // جدول کالاها
   const [products, setProducts] = useState<EditableProductRow[]>(INITIAL_PRODUCTS);
+  const [appliedProductKey, setAppliedProductKey] = useState<string | null>(null);
+
+  if (incomingProduct && incomingProduct.id !== appliedProductKey) {
+    setAppliedProductKey(incomingProduct.id);
+    setProducts((prev) => [
+      {
+        id: `in-${incomingProduct.id}`,
+        name: incomingProduct.name,
+        purchasePrice: groupFaDigits(String(Math.round(incomingProduct.unitCost))),
+        sellingPrice: incomingProduct.suggestedPrice
+          ? groupFaDigits(String(Math.round(incomingProduct.suggestedPrice)))
+          : ''
+      },
+      ...prev
+    ]);
+  }
 
   const monthlyFixedCosts =
     numOr(rent) +
@@ -319,7 +355,7 @@ export function SalesProfitCalculator() {
             <Field label="آب، برق و گاز">
               <FaTomanInput value={utilities} onChange={setUtilities} />
             </Field>
-            <Field label="حمل و نقل بار">
+            <Field label="حمل بار ورودی (خرید عمده)" hint="جدا از ارسال به مشتری">
               <FaTomanInput value={freight} onChange={setFreight} />
             </Field>
             <Field label="اینترنت و تلفن">
@@ -344,7 +380,7 @@ export function SalesProfitCalculator() {
           <Field label="بسته‌بندی هر سفارش">
             <FaTomanInput value={packaging} onChange={setPackaging} />
           </Field>
-          <Field label="ارسال (اگر با شماست)">
+          <Field label="ارسال به مشتری (خروجی)">
             <FaTomanInput value={shipping} onChange={setShipping} />
           </Field>
           <Field label="کارمزد درگاه / کارتخوان">
@@ -464,9 +500,9 @@ export function SalesProfitCalculator() {
       >
         <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
           <Metric
-            label="درصد فعلی روی خرید"
+            label="درصد فعلی روی خرید (مارکاپ)"
             value={<bdi dir="ltr" className="num-ltr">{faPct(summary.currentMarkupPercent, 1)}</bdi>}
-            sub="میانگین کشیدن روی قیمت خرید"
+            sub={`معادل حاشیه سود ناخالص روی فروش: ${faPct(summary.currentGrossMarginPercent, 1)}`}
           />
           <Metric
             label={`برای ${faPct(numOr(targetProfitPct), 0)} سود روی خرید بکش`}
@@ -485,6 +521,28 @@ export function SalesProfitCalculator() {
         </MetricGrid>
       </ResultHero>
 
+      {summary.fixedCostAllocationWarning && (
+        <Notice tone="warn">{summary.fixedCostAllocationWarning}</Notice>
+      )}
+      {onSendToBreakEven && (
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() =>
+              onSendToBreakEven({
+                monthlyFixedCosts: summary.monthlyFixedCosts,
+                grossMarginPercent: summary.currentGrossMarginPercent ?? 0,
+                monthlyRevenue: numOr(revenue),
+                averageOrderValue: numOr(orders) > 0 ? numOr(revenue) / numOr(orders) : 0
+              })
+            }
+          >
+            ارسال مفروضات به «۱. فروش سربه‌سر و بقا»
+          </Button>
+        </div>
+      )}
       {/* کالبدشکافی سود و هزینه‌های ماه */}
       <Surface className="space-y-3 p-4 md:p-5">
         <h3 className="flex items-center gap-2 text-sm font-bold text-ink">

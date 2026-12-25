@@ -269,12 +269,12 @@ export function Metric({
 }) {
   const valueCls =
     size === 'hero'
-      ? 'text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl'
+      ? 'text-lg font-extrabold tracking-tight sm:text-2xl md:text-3xl'
       : size === 'lg'
-        ? 'text-base font-extrabold tracking-tight sm:text-2xl'
+        ? 'text-[13px] font-extrabold tracking-tight sm:text-xl'
         : size === 'md'
-          ? 'text-[13px] font-bold leading-snug sm:text-lg'
-          : 'text-xs font-semibold sm:text-sm';
+          ? 'text-[12px] font-bold leading-snug sm:text-base'
+          : 'text-[11px] font-semibold sm:text-xs';
   return (
     <div
       className={cn(
@@ -284,19 +284,19 @@ export function Metric({
         className
       )}
     >
-      <p className={cn('flex items-center gap-1.5 text-[11px] font-semibold text-muted sm:text-xs', align === 'center' && 'justify-center', align === 'end' && 'justify-end')}>
+      <p className={cn('flex items-center gap-1.5 text-[10px] font-semibold text-muted sm:text-xs', align === 'center' && 'justify-center', align === 'end' && 'justify-end')}>
         {icon && <span className="text-subtle [&_svg]:h-3.5 [&_svg]:w-3.5">{icon}</span>}
         {label}
       </p>
       <div className={cn('mt-1 max-w-full text-ink [overflow-wrap:anywhere]', valueCls)}>{value}</div>
-      {sub && <div className="mt-0.5 text-[11px] leading-relaxed text-muted sm:text-xs">{sub}</div>}
+      {sub && <div className="mt-0.5 text-[10px] leading-relaxed text-muted sm:text-xs">{sub}</div>}
     </div>
   );
 }
 
 /**
  * MetricGrid — metrics separated by hairlines, not boxes.
- * `cols` = columns at ≥ sm (always 2 on phones).
+ * `cols` = columns at ≥ sm (always 1 on narrow phones for clean Toman display).
  */
 export function MetricGrid({
   children,
@@ -310,9 +310,9 @@ export function MetricGrid({
   return (
     <div
       className={cn(
-        'grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-6 sm:gap-y-5',
+        'grid grid-cols-1 gap-x-3 gap-y-3 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-4',
         cols === 3 && 'sm:grid-cols-3',
-        cols === 4 && 'sm:grid-cols-4',
+        cols === 4 && 'sm:grid-cols-2 lg:grid-cols-4',
         className
       )}
     >
@@ -337,16 +337,16 @@ export function KeyValueList({
         <div
           key={i}
           className={cn(
-            'flex items-baseline justify-between gap-4',
-            dense ? 'py-2' : 'py-2.5',
+            'flex items-baseline justify-between gap-2 sm:gap-4',
+            dense ? 'py-1.5 sm:py-2' : 'py-2 sm:py-2.5',
             r.emphasis && 'font-semibold'
           )}
         >
-          <dt className={cn('min-w-0 text-[13px] sm:text-sm', r.emphasis ? 'text-ink' : 'text-muted')}>
+          <dt className={cn('min-w-0 text-[11px] sm:text-sm', r.emphasis ? 'text-ink' : 'text-muted')}>
             {r.label}
-            {r.hint && <span className="block text-xs text-subtle">{r.hint}</span>}
+            {r.hint && <span className="block text-[10px] text-subtle sm:text-xs">{r.hint}</span>}
           </dt>
-          <dd className={cn('min-w-0 shrink-0 max-w-[65%] text-end text-[13px] sm:text-sm', r.emphasis ? 'text-sm font-bold text-ink sm:text-base' : 'font-semibold text-ink')}>
+          <dd className={cn('min-w-0 shrink-0 max-w-[65%] text-end text-[11px] sm:text-sm', r.emphasis ? 'text-xs font-bold text-ink sm:text-base' : 'font-semibold text-ink')}>
             {r.value}
           </dd>
         </div>

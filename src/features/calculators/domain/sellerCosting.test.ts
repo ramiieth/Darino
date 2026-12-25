@@ -90,6 +90,32 @@ describe('evaluateSellerCostingProducts', () => {
     ]);
     expect(summary.rows[0].minSellingPrice).toBe(130_000);
   });
+
+  it('اولویت بهای جایگزینی واردشده توسط کاربر نسبت به بهای تاریخی برای قیمت پیشنهادی', () => {
+    const summary = evaluateSellerCostingProducts(
+      [
+        {
+          id: 'rep',
+          name: 'کالای حساس به نرخ ارز',
+          unitBuyPrice: 1_000_000,
+          purchasedQty: 10,
+          returnedQty: 0,
+          shippingCost: 0,
+          otherCosts: 0,
+          purchaseDiscount: 0,
+          desiredProfitPercent: 20,
+          replacementUnitCost: 1_500_000
+        }
+      ],
+      1_000
+    );
+
+    expect(summary.rows[0].costBasisUsed).toBe('replacement');
+    expect(summary.rows[0].replacementUnitCost).toBe(1_500_000);
+    expect(summary.rows[0].roundedUnitCost).toBe(1_000_000);
+    // 1,500,000 * 1.2 = 1,800,000
+    expect(summary.rows[0].minSellingPrice).toBe(1_800_000);
+  });
 });
 
 describe('evaluateSellerPeriodCogs', () => {

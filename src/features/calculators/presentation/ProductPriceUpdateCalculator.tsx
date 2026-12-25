@@ -485,7 +485,14 @@ export function ProductPriceUpdateCalculator() {
           <Metric
             label="جمع سود خالص هر دور فروش"
             value={
-              <span className="num-ltr text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.totalProfitValue).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.totalProfitValue).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+              <span className="num-ltr text-positive">
+                <span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap">
+                  <bdi dir="ltr" className="num-ltr">{tomanSigned(summary.totalProfitValue).replace(/ تومان$/, '')}</bdi>
+                  {tomanSigned(summary.totalProfitValue).endsWith(' تومان') && (
+                    <span className="text-[0.72em] font-medium opacity-80">تومان</span>
+                  )}
+                </span>
+              </span>
             }
             sub="اختلاف قیمت فروش و خرید امروز"
           />
