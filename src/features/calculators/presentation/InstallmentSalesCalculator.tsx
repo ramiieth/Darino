@@ -1,11 +1,12 @@
 /**
- * ماشین‌حساب «فروش قسطی و فروش اعتباری (اسنپ‌پی / BNPL)» — گام سوم در گروه کسب‌وکار.
- * تمام ارقام با اعداد فارسی و چیدمان بهینه برای وب و نسخه PWA نمایش داده می‌شوند.
+ * ماشین‌حساب «فروش قسطی و اعتباری» — همهٔ محاسبات در domain/installmentSales؛
+ * بخش فروش قسطی مستقیم به زبان ساده و روان بازنویسی شده و بخش پلتفرم‌های اعتباری (اسنپ‌پی) دست‌نخورده حفظ شده است.
  */
 import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   CalendarClock,
+  CheckCircle2,
   CreditCard,
   ListOrdered,
   TrendingDown,
@@ -53,7 +54,7 @@ const tomanSigned = (v: number | null) => {
   const rounded = Math.round(v);
   const absFa = toFaDigits(Math.abs(rounded).toLocaleString('en-US'));
   if (rounded > 0) return `+${absFa} تومان`;
-  if (rounded < 0) return `-${absFa} تومان`;
+  if (rounded < 0) return `منفی ${absFa} تومان`;
   return '۰ تومان';
 };
 
@@ -65,6 +66,20 @@ const faPct = (v: number | null, digits = 1, signed = false) => {
   if (rounded < 0) return `-${absFa}٪`;
   return `${absFa}٪`;
 };
+
+function SignedToman({ value, className }: { value: number | null; className?: string }) {
+  const formatted = tomanSigned(value);
+  const hasUnit = formatted.endsWith(' تومان');
+  const numPart = hasUnit ? formatted.replace(/ تومان$/, '') : formatted;
+  return (
+    <span className={cn('num-ltr', className)}>
+      <span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap">
+        <bdi dir="ltr" className="num-ltr">{numPart}</bdi>
+        {hasUnit && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}
+      </span>
+    </span>
+  );
+}
 
 function FaTomanInput({
   value,
@@ -148,14 +163,14 @@ export function InstallmentSalesCalculator({
   const [annualInflationPct, setAnnualInflationPct] = useState('۸۰');
   const [firstDateJalali, setFirstDateJalali] = useState('۱۴۰۵/۰۹/۱۵');
 
-  // تنظیمات پیشرفته (رفع خطاهای اکسل)
+  // تنظیمات پیشرفته
   const [delayMonths, setDelayMonths] = useState('۱');
   const [extraRiskPct, setExtraRiskPct] = useState('۰');
   const [defaultProbPct, setDefaultProbPct] = useState('۰');
   const [recoveryRatePct, setRecoveryRatePct] = useState('۰');
   const [roundStep, setRoundStep] = useState<InstallmentRoundStep>('auto');
 
-  // اسنپ‌پی و فروش اعتباری (BNPL)
+  // اسنپ‌پی و فروش اعتباری (BNPL) — خارج از محدوده این بازنویسی و دست‌نخورده
   const [bnplFeePct, setBnplFeePct] = useState('۷');
   const [bnplDelayDays, setBnplDelayDays] = useState('۳۰');
 
@@ -205,38 +220,41 @@ export function InstallmentSalesCalculator({
   const top = (
     <Surface className="flex flex-col gap-2 border-divider/85 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
       <div className="min-w-0">
-        <p className="text-xs font-extrabold text-ink sm:text-sm">قیمت‌گذاری فروش قسطی و اعتباری (با تعدیل تورم)</p>
+        <p className="text-xs font-extrabold text-ink sm:text-sm">
+          فروش قسطی؛ قیمت مناسب و مبلغ هر قسط چقدر باشد؟
+        </p>
         <p className="mt-0.5 text-xs leading-5 text-muted">
-          مبلغ هر قسط و قیمت ثبت در پلتفرم‌های اعتباری را طوری حساب می‌کند که تورم و تاخیر تسویه، سود واقعی شما را به پول امروز نسوزاند.
+          قیمت فروش و مبلغ اقساط را با توجه به سود موردنظر، نرخ تورم و زمان دریافت پول محاسبه کنید تا ارزش واقعی سرمایه و سود شما حفظ شود.
         </p>
       </div>
-      <Badge tone="neutral" className="self-start sm:self-center">
-        حساب دقیق تورم و سال کبیسه
+      <Badge tone="neutral" className="max-w-full self-start whitespace-normal leading-snug sm:self-center">
+        محاسبه ارزش واقعی پول در طول زمان، با درنظرگرفتن تورم، تاریخ سررسید اقساط و سال کبیسه.
       </Badge>
     </Surface>
   );
 
   const inputs = (
     <>
-      {/* ۱. اطلاعات محصول و فروش قسطی */}
+      {/* ۱. مشخصات کالا و شرایط پرداخت */}
       <div className="space-y-3">
-        <p className="text-xs font-extrabold text-ink">۱. قیمت کالا و شرایط قسطی</p>
-        <Field label="قیمت محصول (خرید یا تمام‌شده)">
+        <p className="text-xs font-extrabold text-ink">۱. مشخصات کالا و شرایط پرداخت</p>
+        <Field label="بهای تمام‌شده کالا">
           <FaTomanInput value={costPrice} onChange={setCostPrice} />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="سود نقدی دلخواه">
-            <FaPctInput value={targetProfitPct} onChange={setTargetProfitPct} />
-          </Field>
-          <Field label="تعداد قسط (۱ تا ۶۰)">
-            <FaTomanInput value={installmentCount} onChange={setInstallmentCount} suffix="ماه" />
-          </Field>
-        </div>
+        <Field
+          label="سود موردنظر در فروش نقدی (درصد نسبت به بهای تمام‌شده)"
+          hint="ابتدا مشخص کنید اگر کالا را نقدی می‌فروختید، چه مقدار سود نسبت به بهای تمام‌شده می‌خواستید."
+        >
+          <FaPctInput value={targetProfitPct} onChange={setTargetProfitPct} />
+        </Field>
+        <Field label="تعداد اقساط (۱ تا ۶۰)">
+          <FaTomanInput value={installmentCount} onChange={setInstallmentCount} suffix="ماه" />
+        </Field>
 
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-muted">پیش‌پرداخت</p>
+          <p className="text-xs font-semibold text-muted">نوع پیش‌پرداخت</p>
           <SegmentedControl<DownPaymentMode>
-            label="نحوه ورود پیش‌پرداخت"
+            label="نوع پیش‌پرداخت"
             size="sm"
             fill
             value={downMode}
@@ -245,54 +263,60 @@ export function InstallmentSalesCalculator({
               setDownValue(m === 'percent' ? '۳۰' : '۷٬۲۰۰٬۰۰۰');
             }}
             options={[
-              { value: 'percent', label: 'درصد از قیمت نقد (٪)' },
-              { value: 'amount', label: 'مبلغ ثابت (تومان)' }
+              { value: 'percent', label: 'درصدی از قیمت نقدی' },
+              { value: 'amount', label: 'مبلغ ثابت' }
             ]}
           />
-          {downMode === 'percent' ? (
-            <FaPctInput value={downValue} onChange={setDownValue} />
-          ) : (
-            <FaTomanInput value={downValue} onChange={setDownValue} />
-          )}
+          <Field label="میزان پیش‌پرداخت">
+            {downMode === 'percent' ? (
+              <FaPctInput value={downValue} onChange={setDownValue} />
+            ) : (
+              <FaTomanInput value={downValue} onChange={setDownValue} />
+            )}
+          </Field>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="تورم سالانه (حدودی)">
-            <FaPctInput value={annualInflationPct} onChange={setAnnualInflationPct} />
-          </Field>
-          <Field label="تاریخ اولین قسط" hint="اختیاری · ۱۴۰۵/۰۹/۱۵">
-            <Input
-              dir="ltr"
-              value={firstDateJalali}
-              placeholder="۱۴۰۵/۰۹/۱۵"
-              onChange={(e) => setFirstDateJalali(toFaDigits(e.target.value))}
-            />
-          </Field>
-        </div>
+        <Field
+          label="نرخ تورم سالانه موردنظر"
+          hint="نرخ تورم موردنظر را وارد کنید تا ارزش اقساط آینده به ارزش پول امروز محاسبه شود."
+        >
+          <FaPctInput value={annualInflationPct} onChange={setAnnualInflationPct} />
+        </Field>
+        <Field
+          label="تاریخ سررسید اولین قسط"
+          hint="تاریخ اولین پرداخت را مشخص کنید تا ارزش واقعی هر قسط بر اساس تاریخ سررسید آن محاسبه شود."
+        >
+          <Input
+            dir="ltr"
+            value={firstDateJalali}
+            placeholder="۱۴۰۵/۰۹/۱۵"
+            onChange={(e) => setFirstDateJalali(toFaDigits(e.target.value))}
+          />
+        </Field>
       </div>
 
-      {/* ۲. تنظیمات بیشتر (فاصله قسط اول، درصد احتیاط، رند کردن) */}
+      {/* تنظیمات پیشرفته */}
       <div className="border-t border-divider/70 pt-3">
-        <Disclosure summary="تنظیمات بیشتر (فاصله قسط اول، درصد احتیاط، رند کردن)">
+        <Disclosure summary="تنظیمات پیشرفته">
           <div className="space-y-3 pt-1">
-            <div className="grid grid-cols-2 gap-3">
-              <Field label="فاصله تا اولین قسط" hint="۱ = یک ماه بعد، ۰ = هم‌زمان">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field label="فاصله اقساط تا اولین پرداخت" hint="۱ = یک ماه بعد، ۰ = هم‌زمان با خرید">
                 <FaTomanInput value={delayMonths} onChange={setDelayMonths} suffix="ماه" />
               </Field>
-              <Field label="درصد احتیاط (هزینه مالی)" hint="درصد سالانه">
+              <Field label="درصد احتیاط (سالانه)" hint="حاشیه اطمینان یا هزینه تأمین مالی اضافه">
                 <FaPctInput value={extraRiskPct} onChange={setExtraRiskPct} />
               </Field>
-              <Field label="احتمال نکول سالانه (PD)" hint="اختیاری · ۰ تا ۱۰۰٪">
+              <Field label="احتمال عدم پرداخت سالانه" hint="اختیاری · ۰ تا ۱۰۰٪">
                 <FaPctInput value={defaultProbPct} onChange={setDefaultProbPct} />
               </Field>
-              <Field label="نرخ بازیابی مطالبات" hint="اختیاری · ۰ تا ۱۰۰٪">
+              <Field label="درصد قابل وصول از مطالبات معوق" hint="اختیاری · ۰ تا ۱۰۰٪">
                 <FaPctInput value={recoveryRatePct} onChange={setRecoveryRatePct} />
               </Field>
             </div>
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-muted">رند کردن مبلغ قسط رو به بالا</p>
+              <p className="text-xs font-semibold text-muted">نحوه گرد کردن قیمت و مبلغ قسط</p>
               <SegmentedControl<string>
-                label="گام رند کردن"
+                label="نحوه گرد کردن قیمت"
                 size="sm"
                 fill
                 value={String(roundStep)}
@@ -310,7 +334,7 @@ export function InstallmentSalesCalculator({
         </Disclosure>
       </div>
 
-      {/* ۳. اسنپ‌پی و فروش اعتباری */}
+      {/* ۲. بخش اختصاصی اسنپ‌پی و پلتفرم‌های اعتباری (خارج از محدوده این بازنویسی) */}
       <div className="space-y-3 border-t border-divider/70 pt-4">
         <p className="flex items-center gap-1.5 text-xs font-extrabold text-ink">
           <CreditCard className="h-3.5 w-3.5 text-accent" aria-hidden />
@@ -331,7 +355,7 @@ export function InstallmentSalesCalculator({
   if (!plan) {
     return (
       <CalcShell top={top} inputs={inputs}>
-        <ResultPlaceholder>قیمت خرید محصول و تعداد اقساط را وارد کنید تا مبلغ قسط و سود واقعی محاسبه شود.</ResultPlaceholder>
+        <ResultPlaceholder>بهای تمام‌شده کالا و تعداد اقساط را وارد کنید تا مبلغ هر قسط و سود واقعی محاسبه شود.</ResultPlaceholder>
       </CalcShell>
     );
   }
@@ -341,13 +365,13 @@ export function InstallmentSalesCalculator({
 
   return (
     <CalcShell top={top} inputs={inputs}>
-      {/* کارت هیرو مبلغ قسط */}
+      {/* نتیجه محاسبه فروش قسطی (اولویت‌بندی‌شده: ۱. مبلغ هر قسط ۲. مجموع دریافتی ۳. قیمت نقدی ۴. سود واقعی ۵. افزایش قیمت) */}
       <ResultHero
         label={`مبلغ هر قسط (${toFaDigits(plan.schedule.length)} ماه)`}
         value={<span className="text-accent">{tomanExact(plan.roundedMonthlyInstallment)}</span>}
         sub={
           <>
-            قیمت نقدی با سود:{' '}
+            قیمت نقدی کالا با سود موردنظر:{' '}
             <span className="font-bold text-ink">{tomanExact(plan.cashPriceWithProfit)}</span>
             {' · '}
             پیش‌پرداخت ({faPct(plan.downPaymentPercentOfCash, 0)}):{' '}
@@ -355,38 +379,55 @@ export function InstallmentSalesCalculator({
           </>
         }
       >
+        <div className="mb-3 space-y-0.5 text-[11px] leading-5 text-muted">
+          <p>
+            مجموع مبلغ دریافتی از مشتری (پیش‌پرداخت + تمام اقساط):{' '}
+            <span className="font-bold text-ink">{fmtTomanAmount(plan.totalNominalReceived)}</span>
+          </p>
+          <p>
+            مبلغ محاسبه‌شده هر قسط پیش از گرد کردن:{' '}
+            <span className="font-semibold text-ink">{tomanExact(plan.rawMonthlyInstallment)}</span>
+          </p>
+        </div>
+
         <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <Metric
-            label="جمع کل دریافتی"
-            value={fmtTomanAmount(plan.totalNominalReceived)}
-            sub={`مقدار خام قسط: ${tomanExact(plan.rawMonthlyInstallment)}`}
-          />
-          <Metric
-            label="گران‌تر از نقد"
-            value={<bdi dir="ltr" className="num-ltr text-accent">{faPct(plan.markupOverCashPercent, 1)}</bdi>}
-            sub={
-              plan.effectiveMonthlyIrrPercent !== null
-                ? `بهره واقعی: ${faPct(plan.effectiveMonthlyIrrPercent, 2)} ماهانه روی مانده بدهی`
-                : undefined
-            }
-          />
-          <Metric
-            label="سود واقعی (به پول امروز)"
+            label="سود واقعی شما با احتساب تورم"
             value={
-              <span className={cn('num-ltr', realProfitPositive ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(plan.realProfitToday).replace(/ تومان$/, '')}</bdi>{tomanSigned(plan.realProfitToday).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+              <SignedToman
+                value={plan.realProfitToday}
+                className={realProfitPositive ? 'text-positive' : 'text-negative'}
+              />
             }
-            sub={`بازده واقعی: ${faPct(plan.realProfitOnCostPercent, 1, true)} روی خرید`}
+            sub={`بازده واقعی نسبت به بهای تمام‌شده: ${faPct(plan.realProfitOnCostPercent, 1, true)}`}
           />
           <Metric
-            label="افت ماهانه ارزش پول (تنزیل)"
+            label="افزایش قیمت فروش قسطی نسبت به فروش نقدی"
+            value={<bdi dir="ltr" className="num-ltr text-accent">{faPct(plan.markupOverCashPercent, 1)}</bdi>}
+            sub="قیمت قسطی نسبت به قیمت نقدی چند درصد بیشتر شده است."
+          />
+          <Metric
+            label="نرخ بازده محاسبه‌شده ماهانه"
+            value={
+              <bdi dir="ltr" className="num-ltr">
+                {plan.effectiveMonthlyIrrPercent !== null ? faPct(plan.effectiveMonthlyIrrPercent, 2) : '—'}
+              </bdi>
+            }
+            sub="نرخ بازده محاسبه‌شده بر اساس مبلغ و تاریخ دریافت اقساط و پیش‌پرداخت."
+          />
+          <Metric
+            label="کاهش ماهانه ارزش پول بر اساس تورم"
             value={<bdi dir="ltr" className="num-ltr">{faPct(plan.monthlyDiscountRatePercent, 2)}</bdi>}
             sub={
               plan.expectedCreditLossAnnualPercent > 0
-                ? `سالانه: ${faPct(plan.effectiveAnnualDiscountPercent, 1)} · زیان اعتباری: ${faPct(plan.expectedCreditLossAnnualPercent, 1)}`
+                ? `معادل سالانه: ${faPct(plan.effectiveAnnualDiscountPercent, 1)} · ریسک نکول: ${faPct(plan.expectedCreditLossAnnualPercent, 1)}`
                 : `معادل سالانه: ${faPct(plan.effectiveAnnualDiscountPercent, 1)}`
             }
           />
         </MetricGrid>
+        <p className="mt-2.5 text-[11px] leading-5 text-muted">
+          «سود واقعی شما با احتساب تورم» نشان می‌دهد پس از محاسبه ارزش امروز پیش‌پرداخت و اقساط آینده و کسر بهای تمام‌شده کالا، چقدر سود واقعی باقی می‌ماند. با این نرخ تورم، ارزش پولی که در ماه‌های آینده دریافت می‌کنید نسبت به پول امروز کمتر است.
+        </p>
       </ResultHero>
 
       {onSendToCreditLedger && (
@@ -406,48 +447,64 @@ export function InstallmentSalesCalculator({
               })
             }
           >
-            ارسال پیش‌نویس به «۴. دفتر نسیه و چک»
+            ارسال پیش‌نویس به تب «دفتر نسیه و چک»
           </Button>
         </div>
       )}
 
-      {/* مقایسه: فروش قسطی بی‌کارمزد به همان قیمت نقد */}
+      {/* نتیجه فروش قسطی با قیمت نقدی */}
       <Surface className="space-y-3 p-4 md:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
-            <TrendingDown className={cn('h-4 w-4', zeroInterestLoss ? 'text-negative' : 'text-amber-500')} aria-hidden />
-            اگر با همان قیمت نقد قسطی بفروشی (بدون کارمزد)
-          </h3>
+          <div className="min-w-0 space-y-0.5">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+              <TrendingDown className={cn('h-4 w-4', zeroInterestLoss ? 'text-negative' : 'text-positive')} aria-hidden />
+              اگر کالا را با قیمت نقدی و بدون افزایش قسطی بفروشید چه اتفاقی می‌افتد؟
+            </h3>
+            <p className="text-xs leading-5 text-muted">
+              در این سناریو بررسی می‌شود اگر کالا را با همان قیمت نقدی بفروشید اما پول را به‌صورت اقساطی دریافت کنید، پس از محاسبه تورم چقدر از ارزش سرمایه شما باقی می‌ماند.
+            </p>
+          </div>
           {zeroInterestLoss ? (
             <Badge tone="loss">
-              <AlertTriangle className="h-3 w-3" aria-hidden /> زیان واقعی به اصل سرمایه
+              <AlertTriangle className="h-3 w-3" aria-hidden /> نتیجه فروش قسطی با قیمت نقدی: کاهش سرمایه
             </Badge>
           ) : (
-            <Badge tone="warn">کاهش قدرت خرید سود</Badge>
+            <Badge tone="gain">
+              <CheckCircle2 className="h-3 w-3" aria-hidden /> نتیجه فروش قسطی با قیمت نقدی: سودآور
+            </Badge>
           )}
         </div>
         <KeyValueList
           dense
           rows={[
-            { label: 'هر قسط (بدون کارمزد)', value: tomanExact(plan.zeroInterestMonthlyInstallment) },
-            { label: 'ارزش فعلی کل دریافتی (به پول امروز)', value: tomanExact(plan.zeroInterestPresentValue) },
+            { label: 'مبلغ هر قسط بدون افزایش قیمت', value: tomanExact(plan.zeroInterestMonthlyInstallment) },
+            { label: 'ارزش امروز مجموع اقساط و پیش‌پرداخت', value: tomanExact(plan.zeroInterestPresentValue) },
             {
-              label: 'سود یا ضرر واقعی به پول امروز',
+              label: 'سود یا زیان واقعی نسبت به بهای تمام‌شده',
               value: (
-                <span className={cn('num-ltr font-bold', plan.zeroInterestRealProfitToday >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(plan.zeroInterestRealProfitToday).replace(/ تومان$/, '')}</bdi>{tomanSigned(plan.zeroInterestRealProfitToday).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+                <SignedToman
+                  value={plan.zeroInterestRealProfitToday}
+                  className={cn('font-bold', plan.zeroInterestRealProfitToday >= 0 ? 'text-positive' : 'text-negative')}
+                />
               ),
               emphasis: true
             }
           ]}
         />
-        {zeroInterestLoss && (
+        {zeroInterestLoss ? (
           <Notice tone="warn">
-            با وجود {faPct(numOr(targetProfitPct), 0)} سود اولیه روی فاکتور، به‌خاطر تورم {faPct(plan.effectiveAnnualDiscountPercent, 0)}، فروش قسطی با قیمت نقد نه‌تنها سود شما را می‌خورد بلکه {tomanExact(Math.abs(plan.zeroInterestRealProfitToday))} از اصل پول‌تان را هم کم می‌کند.
+            با وجود اینکه قیمت فروش اولیه شامل {faPct(numOr(targetProfitPct), 0)} سود بوده، دریافت تدریجی پول در شرایط تورم {faPct(plan.effectiveAnnualDiscountPercent, 0)} باعث شده ارزش امروز دریافتی‌ها از بهای تمام‌شده کالا کمتر شود. در نتیجه{' '}
+            {tomanExact(Math.abs(plan.zeroInterestRealProfitToday))} از سرمایه اولیه کاهش پیدا می‌کند.
+          </Notice>
+        ) : (
+          <Notice tone="success">
+            با توجه به شرایط واردشده، حتی در صورت فروش قسطی با قیمت نقدی، ارزش امروز دریافتی‌ها بیش از بهای تمام‌شده کالا است و{' '}
+            {tomanExact(plan.zeroInterestRealProfitToday)} سود واقعی باقی می‌ماند.
           </Notice>
         )}
       </Surface>
 
-      {/* کارت اسنپ‌پی و فروش اعتباری */}
+      {/* کارت اسنپ‌پی و فروش اعتباری — دست‌نخورده و خارج از محدوده این بازنویسی */}
       {bnpl && (
         <Surface className="space-y-3 p-4 md:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -479,13 +536,18 @@ export function InstallmentSalesCalculator({
         </Surface>
       )}
 
-      {/* جدول سررسید اقساط */}
+      {/* برنامه پرداخت اقساط و ارزش واقعی دریافتی */}
       <Surface className="space-y-3 p-4 md:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
-            <ListOrdered className="h-4 w-4 text-accent" aria-hidden />
-            جدول سررسید اقساط
-          </h3>
+          <div className="min-w-0">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+              <ListOrdered className="h-4 w-4 text-accent" aria-hidden />
+              برنامه پرداخت اقساط و ارزش واقعی دریافتی
+            </h3>
+            <p className="mt-0.5 text-xs text-muted">
+              مبلغ هر قسط و ارزش همان مبلغ در زمان امروز. (مبلغ اسمی اقساط یکسان است، اما با دورتر شدن تاریخ پرداخت، ارزش واقعی آن به پول امروز کمتر می‌شود.)
+            </p>
+          </div>
           <span className="flex items-center gap-1 text-xs text-muted">
             <CalendarClock className="h-3.5 w-3.5" aria-hidden />
             {toFaDigits(plan.schedule.length)} قسط ماهانه
@@ -507,7 +569,7 @@ export function InstallmentSalesCalculator({
               </div>
               <div className="text-end">
                 <p className="font-bold text-ink">{tomanExact(row.amount)}</p>
-                <p className="mt-0.5 text-[10px] text-muted">ارزش امروز: {tomanExact(row.presentValue)}</p>
+                <p className="mt-0.5 text-[10px] text-muted">به پول امروز: {tomanExact(row.presentValue)}</p>
               </div>
             </li>
           ))}
@@ -518,10 +580,10 @@ export function InstallmentSalesCalculator({
           <table className="w-full border-collapse text-xs">
             <thead>
               <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
-                <th className="py-2 pe-3">قسط</th>
-                <th className="py-2 pe-3">سررسید</th>
-                <th className="py-2 pe-3">مبلغ قسط</th>
-                <th className="py-2">ارزش واقعی به پول امروز</th>
+                <th className="py-2 pe-3">شماره قسط</th>
+                <th className="py-2 pe-3">تاریخ پرداخت</th>
+                <th className="py-2 pe-3">مبلغ قابل دریافت</th>
+                <th className="py-2">ارزش این قسط به پول امروز</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-divider/60">
