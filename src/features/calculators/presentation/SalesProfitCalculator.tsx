@@ -1,6 +1,6 @@
 /**
- * ماشین‌حساب «سود واقعی فروش و قیمت‌گذاری کالا» — مکمل «سنجش بقا و فروش سربه‌سر» در گروه کسب‌وکار.
- * تمام ارقام با اعداد فارسی و چیدمان بهینه برای وب و نسخه PWA نمایش داده می‌شوند.
+ * ماشین‌حساب «سود واقعی و قیمت‌گذاری» — همهٔ محاسبات در domain/salesProfit؛
+ * این فایل فقط چیدمان ساده، شفاف و روان برای کاربر عادی (وب و PWA) است.
  */
 import { useMemo, useState } from 'react';
 import {
@@ -83,6 +83,20 @@ const faPct = (v: number | null, digits = 1, signed = false) => {
   if (rounded < 0) return `-${absFa}٪`;
   return `${absFa}٪`;
 };
+
+function SignedToman({ value, className }: { value: number | null; className?: string }) {
+  const formatted = tomanSigned(value);
+  const hasUnit = formatted.endsWith(' تومان');
+  const numPart = hasUnit ? formatted.replace(/ تومان$/, '') : formatted;
+  return (
+    <span className={cn('num-ltr', className)}>
+      <span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap">
+        <bdi dir="ltr" className="num-ltr">{numPart}</bdi>
+        {hasUnit && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}
+      </span>
+    </span>
+  );
+}
 
 function FaTomanInput({
   value,
@@ -176,7 +190,7 @@ export function SalesProfitCalculator({
   const [returnsPct, setReturnsPct] = useState('۱');
   const [otherSalesPct, setOtherSalesPct] = useState('');
 
-  // مالیات، سود هدف و روش سرشکن
+  // مالیات، سود هدف و روش تقسیم هزینه‌های ثابت
   const [taxEnabled, setTaxEnabled] = useState<'yes' | 'no'>('yes');
   const [taxRatePct, setTaxRatePct] = useState('۱۵');
   const [targetProfitPct, setTargetProfitPct] = useState('۱۰');
@@ -286,21 +300,21 @@ export function SalesProfitCalculator({
     <Surface className="flex flex-col gap-3 border-divider/85 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
       <div className="min-w-0">
         <p className="text-xs font-extrabold text-ink sm:text-sm">
-          {isPreLaunch ? 'حالت پیش از راه‌اندازی (برآورد ماه اول)' : 'حالت کسب‌وکار فعال (عملکرد ماه جاری)'}
+          سود ماهانه و قیمت مناسب فروش کالاها
         </p>
         <p className="mt-0.5 text-xs leading-5 text-muted">
           {isPreLaunch
-            ? 'اگر هنوز مغازه یا فروشگاه را شروع نکرده‌اید، فروش و تعداد سفارش هدف ماهانه را بنویسید تا سود واقعی و قیمت تک‌تک کالاها دربیاید.'
-            : 'اعداد فروش و خرید واقعی این ماه را وارد کنید تا سود واقعی پس از همهٔ هزینه‌ها و مالیات مشخص شود.'}
+            ? 'اگر هنوز کسب‌وکار خود را شروع نکرده‌اید، فروش و هزینه‌های پیش‌بینی‌شده ماهانه را وارد کنید تا سود احتمالی و قیمت مناسب فروش هر کالا مشخص شود.'
+            : 'فروش و هزینه‌های ماهانه خود را وارد کنید تا سود خالص کسب‌وکار و قیمت فروش پیشنهادی هر کالا محاسبه شود.'}
         </p>
       </div>
       <SegmentedControl<PlanningStage>
-        label="مرحله کسب‌وکار"
+        label="حالت کاری"
         size="sm"
         value={stage}
         onChange={setStage}
         options={[
-          { value: 'pre_launch', label: 'پیش از راه‌اندازی' },
+          { value: 'pre_launch', label: 'پیش از راه‌اندازی کسب‌وکار' },
           { value: 'active', label: 'کسب‌وکار فعال' }
         ]}
       />
@@ -309,35 +323,41 @@ export function SalesProfitCalculator({
 
   const inputs = (
     <>
-      {/* ۱. فروش و خرید ماهانه */}
+      {/* ۱. فروش و هزینه خرید کالا در ماه */}
       <div className="space-y-3">
         <p className="text-xs font-extrabold text-ink">
-          ۱. {isPreLaunch ? 'برآورد فروش و خرید ماهانه' : 'فروش و خرید این ماه'}
+          ۱. فروش و هزینه خرید کالا در ماه
         </p>
-        <Field label={isPreLaunch ? 'فروش پیش‌بینی‌شدهٔ ماه (درآمد)' : 'فروش کل ماه (درآمد)'}>
+        <Field label={isPreLaunch ? 'فروش پیش‌بینی‌شده ماهانه' : 'مجموع فروش ماهانه'}>
           <FaTomanInput value={revenue} onChange={setRevenue} />
         </Field>
-        <Field label={isPreLaunch ? 'بهای خرید جنس‌هایی که می‌فروشید' : 'قیمت خرید جنس‌هایی که فروختید'}>
+        <Field
+          label="هزینه خرید کالاهایی که در این ماه فروخته می‌شوند"
+          hint="فقط بهای کالاهای فروخته‌شده در همین ماه، نه کل خرید انبار."
+        >
           <FaTomanInput value={cogs} onChange={setCogs} />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="تعداد سفارش ماه">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Field label="تعداد سفارش در ماه">
             <FaTomanInput value={orders} onChange={setOrders} suffix="عدد" />
           </Field>
-          <Field label="تورم خرید بعدی جنس" hint="اختیاری · ۰ = همان قیمت قدیم">
+          <Field label="افزایش احتمالی قیمت خرید کالا در خرید بعدی" hint="اختیاری · ۰ یعنی بدون تغییر">
             <FaPctInput value={inflationPct} onChange={setInflationPct} />
           </Field>
         </div>
       </div>
 
-      {/* ۲. هزینه‌های ثابت ماهانه */}
+      {/* ۲. هزینه‌های ثابت و ماهانه کسب‌وکار */}
       <div className="space-y-3 border-t border-divider/70 pt-4">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-extrabold text-ink">۲. هزینه‌های ثابت ماهانه</p>
+          <p className="text-xs font-extrabold text-ink">۲. هزینه‌های ثابت و ماهانه کسب‌وکار</p>
           <Badge tone="neutral">{fmtTomanAmount(monthlyFixedCosts)}</Badge>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="اجاره">
+        <p className="text-[11px] leading-5 text-muted">
+          هزینه‌هایی را وارد کنید که مستقل از تعداد فروش، در طول ماه پرداخت می‌کنید.
+        </p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Field label="اجاره مغازه">
             <FaTomanInput value={rent} onChange={setRent} />
           </Field>
           <Field label="تبلیغات">
@@ -346,70 +366,76 @@ export function SalesProfitCalculator({
           <Field label="حقوق کارکنان">
             <FaTomanInput value={staffSalary} onChange={setStaffSalary} />
           </Field>
-          <Field label="دستمزد خودتان">
+          <Field
+            label="دستمزد پرداختی صاحب کسب‌وکار"
+            hint="فقط حقوق واقعی ماهانه؛ اگر در تب «فروش سربه‌سر و بقا» هم محاسبه می‌کنید، آنجا تیک «قبلاً ثبت شده» را بزنید تا دو بار شمرده نشود."
+          >
             <FaTomanInput value={ownerSalary} onChange={setOwnerSalary} />
           </Field>
         </div>
-        <Disclosure summary="سایر هزینه‌های ثابت (آب و برق، حمل بار، اینترنت…)">
-          <div className="grid grid-cols-2 gap-3 pt-1">
+        <Disclosure summary="سایر هزینه‌های ثابت و ماهانه (قبوض، حمل بار ورودی، اینترنت…)">
+          <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
             <Field label="آب، برق و گاز">
               <FaTomanInput value={utilities} onChange={setUtilities} />
             </Field>
-            <Field label="حمل بار ورودی (خرید عمده)" hint="جدا از ارسال به مشتری">
+            <Field label="حمل خرید کالا تا انبار" hint="جدا از هزینه ارسال به مشتری">
               <FaTomanInput value={freight} onChange={setFreight} />
             </Field>
             <Field label="اینترنت و تلفن">
               <FaTomanInput value={internet} onChange={setInternet} />
             </Field>
-            <Field label="هزینهٔ ثابت دیگر">
+            <Field label="سایر هزینه‌های ثابت ماهانه">
               <FaTomanInput value={otherFixed} onChange={setOtherFixed} />
             </Field>
           </div>
         </Disclosure>
       </div>
 
-      {/* ۳. هزینه‌های متغیر هر فروش و درصدی */}
+      {/* ۳. هزینه‌های هر سفارش و هزینه‌های فروش */}
       <div className="space-y-3 border-t border-divider/70 pt-4">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-extrabold text-ink">۳. هزینه‌های هر سفارش و کارمزدها</p>
+          <p className="text-xs font-extrabold text-ink">۳. هزینه‌های هر سفارش و هزینه‌های فروش</p>
           <Badge tone="neutral">
             {toFaDigits(perOrderVariableCost.toLocaleString('en-US'))} + {faPct(variableSalesPercent, 1)}
           </Badge>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="بسته‌بندی هر سفارش">
+        <p className="text-[11px] leading-5 text-muted">
+          این هزینه‌ها با تعداد سفارش یا مبلغ فروش تغییر می‌کنند.
+        </p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Field label="هزینه بسته‌بندی هر سفارش">
             <FaTomanInput value={packaging} onChange={setPackaging} />
           </Field>
-          <Field label="ارسال به مشتری (خروجی)">
+          <Field label="هزینه ارسال کالا به مشتری" hint="جدا از هزینه حمل خرید تا انبار">
             <FaTomanInput value={shipping} onChange={setShipping} />
           </Field>
-          <Field label="کارمزد درگاه / کارتخوان">
+          <Field label="کارمزد درگاه یا کارتخوان">
             <FaPctInput value={gatewayPct} onChange={setGatewayPct} />
           </Field>
-          <Field label="مرجوعی و خرابی">
+          <Field label="درصد مرجوعی و خرابی کالا">
             <FaPctInput value={returnsPct} onChange={setReturnsPct} />
           </Field>
         </div>
-        <Disclosure summary="کمیسیون سایت، واسطه و هزینه‌های متغیر دیگر">
-          <div className="grid grid-cols-2 gap-3 pt-1">
-            <Field label="کمیسیون سایت / واسطه">
+        <Disclosure summary="کمیسیون سایت و واسطه و سایر هزینه‌های متغیر فروش">
+          <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+            <Field label="کمیسیون سایت و واسطه">
               <FaPctInput value={commissionPct} onChange={setCommissionPct} />
             </Field>
-            <Field label="سایر درصدی از فروش">
+            <Field label="سایر هزینه‌های درصدی فروش">
               <FaPctInput value={otherSalesPct} onChange={setOtherSalesPct} />
             </Field>
-            <Field label="هزینهٔ متغیر دیگر هر سفارش">
+            <Field label="سایر هزینه‌های متغیر هر سفارش">
               <FaTomanInput value={otherPerOrder} onChange={setOtherPerOrder} />
             </Field>
           </div>
         </Disclosure>
       </div>
 
-      {/* ۴. مالیات و سود هدف */}
+      {/* ۴. مالیات و سود موردنظر شما */}
       <div className="space-y-3 border-t border-divider/70 pt-4">
-        <p className="text-xs font-extrabold text-ink">۴. مالیات، سود هدف و قیمت‌گذاری</p>
+        <p className="text-xs font-extrabold text-ink">۴. مالیات و سود موردنظر شما</p>
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-muted">مالیات بر سود دارید؟</p>
+          <p className="text-xs font-semibold text-muted">آیا سود کسب‌وکار مشمول مالیات است؟</p>
           <SegmentedControl<'yes' | 'no'>
             label="مالیات بر سود"
             size="sm"
@@ -417,50 +443,59 @@ export function SalesProfitCalculator({
             value={taxEnabled}
             onChange={setTaxEnabled}
             options={[
-              { value: 'yes', label: 'بله (اعمال مالیات)' },
+              { value: 'yes', label: 'بله (مالیات بر سود)' },
               { value: 'no', label: 'خیر' }
             ]}
           />
+          <p className="text-[11px] text-muted">این نرخ روی «سود کسب‌وکار» محاسبه می‌شود، نه روی مبلغ کل فروش.</p>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {taxEnabled === 'yes' && (
-            <Field label="درصد مالیات بر سود">
+            <Field label="نرخ مالیات بر سود">
               <FaPctInput value={taxRatePct} onChange={setTaxRatePct} />
             </Field>
           )}
-          <Field label="سود دلخواه (روی هزینه واقعی)">
+          <Field label="درصد سود موردنظر نسبت به هزینه واقعی کالا">
             <FaPctInput value={targetProfitPct} onChange={setTargetProfitPct} />
           </Field>
-          <Field label="رند قیمت فروش به">
+          <Field label="نحوه گرد کردن قیمت فروش">
             <FaTomanInput value={roundingStep} onChange={setRoundingStep} />
           </Field>
         </div>
         {taxEnabled === 'yes' && (
-          <SegmentedControl<TargetProfitBasis>
-            label="مبنای سود هدف"
-            size="sm"
-            fill
-            value={targetBasis}
-            onChange={setTargetBasis}
-            options={[
-              { value: 'after_tax', label: 'سود هدف بعد از مالیات' },
-              { value: 'before_tax', label: 'سود هدف قبل از مالیات' }
-            ]}
-          />
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold text-muted">مبنای تعیین سود هدف</p>
+            <SegmentedControl<TargetProfitBasis>
+              label="مبنای تعیین سود هدف"
+              size="sm"
+              fill
+              value={targetBasis}
+              onChange={setTargetBasis}
+              options={[
+                { value: 'after_tax', label: 'سود هدف پس از مالیات' },
+                { value: 'before_tax', label: 'سود هدف پیش از مالیات' }
+              ]}
+            />
+          </div>
         )}
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold text-muted">چطور اجاره و هزینه‌های ثابت روی کالاها پخش شود؟</p>
+          <p className="text-xs font-semibold text-muted">هزینه‌های ثابت چگونه بین کالاها تقسیم شوند؟</p>
           <SegmentedControl<FixedCostAllocationMode>
-            label="روش تقسیم هزینه ثابت"
+            label="روش تقسیم هزینه‌های ثابت"
             size="sm"
             fill
             value={allocationMode}
             onChange={setAllocationMode}
             options={[
-              { value: 'percent_of_sale', label: 'درصدی از قیمت فروش' },
-              { value: 'per_order', label: 'سهم برابر برای هر سفارش' }
+              { value: 'percent_of_sale', label: 'به نسبت مبلغ فروش' },
+              { value: 'per_order', label: 'سهم یکسان برای هر سفارش' }
             ]}
           />
+          <p className="text-[11px] leading-5 text-muted">
+            {allocationMode === 'percent_of_sale'
+              ? 'هر کالا به‌اندازه سهم خود از فروش کل، بخشی از هزینه‌های ثابت را پوشش می‌دهد.'
+              : 'هزینه‌های ثابت به‌طور مساوی بین سفارش‌های ماهانه تقسیم می‌شوند.'}
+          </p>
         </div>
       </div>
     </>
@@ -469,56 +504,72 @@ export function SalesProfitCalculator({
   if (!summary) {
     return (
       <CalcShell top={top} inputs={inputs}>
-        <ResultPlaceholder>فروش کل ماه و بهای خرید جنس‌ها را وارد کنید تا سود واقعی و قیمت کالاها محاسبه شود.</ResultPlaceholder>
+        <ResultPlaceholder>فروش ماهانه و هزینه خرید کالاهای فروخته‌شده را وارد کنید تا سود خالص و قیمت پیشنهادی کالاها محاسبه شود.</ResultPlaceholder>
       </CalcShell>
     );
   }
 
   const netPositive = summary.netProfit >= 0;
+  const heroTitle = isPreLaunch
+    ? `سود خالص پیش‌بینی‌شده ماهانه${taxEnabled === 'yes' ? ' پس از مالیات' : ''}`
+    : `سود خالص ماهانه${taxEnabled === 'yes' ? ' پس از مالیات' : ''}`;
 
   return (
     <CalcShell top={top} inputs={inputs}>
-      {/* کارت هیرو نتیجه */}
+      {/* نتیجه اول: سود خالص ماهانه چقدر است؟ */}
       <ResultHero
-        label={`سود خالص ${isPreLaunch ? 'برآوردی ماه' : 'این ماه'}${taxEnabled === 'yes' ? ' (بعد از مالیات)' : ''}`}
+        label={heroTitle}
         value={
-          <span className={cn('num-ltr', netPositive ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.netProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+          <SignedToman
+            value={summary.netProfit}
+            className={netPositive ? 'text-positive' : 'text-negative'}
+          />
         }
         sub={
           <>
-            حاشیه سود روی فروش:{' '}
+            {taxEnabled === 'yes' ? 'پس از کسر همه هزینه‌ها و مالیات · ' : 'پس از کسر همه هزینه‌ها · '}
+            حاشیه سود خالص:{' '}
             <bdi dir="ltr" className={cn('num-ltr font-bold', netPositive ? 'text-positive' : 'text-negative')}>
               {faPct(summary.netMarginOnSalesPercent, 2, true)}
             </bdi>
             {' · '}
-            سود نسبت به کل هزینه‌ها:{' '}
+            سود خالص نسبت به مجموع هزینه‌ها:{' '}
             <bdi dir="ltr" className="num-ltr font-bold text-ink">
               {faPct(summary.returnOnCostPercent, 2, true)}
             </bdi>
           </>
         }
       >
+        <div className="mb-3 space-y-1 text-[11px] leading-5 text-muted">
+          <p>حاشیه سود خالص یعنی از هر ۱۰۰ تومان فروش، چند تومان پس از پرداخت هزینه‌ها{taxEnabled === 'yes' ? ' و مالیات' : ''} برای شما باقی می‌ماند.</p>
+          <p>سود نسبت به مجموع هزینه‌ها نشان می‌دهد در برابر هزینه‌ای که انجام داده‌اید، چه میزان سود به دست آمده است.</p>
+        </div>
+
+        {/* نتیجه دوم: حداقل فروش ماهانه برای پوشش هزینه‌ها + شاخص‌های کلیدی */}
         <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
           <Metric
-            label="درصد فعلی روی خرید (مارکاپ)"
-            value={<bdi dir="ltr" className="num-ltr">{faPct(summary.currentMarkupPercent, 1)}</bdi>}
-            sub={`معادل حاشیه سود ناخالص روی فروش: ${faPct(summary.currentGrossMarginPercent, 1)}`}
+            label="حداقل فروش ماهانه برای پوشش هزینه‌ها"
+            value={<span className="text-ink">{fmtTomanAmount(summary.monthlyBreakEvenSales)}</span>}
+            sub={`سهم هزینه ثابت از هر ۱۰۰ تومان فروش: ${toFaDigits(summary.fixedSharePer100Tomans.toFixed(1))} تومان`}
           />
           <Metric
-            label={`برای ${faPct(numOr(targetProfitPct), 0)} سود روی خرید بکش`}
+            label="افزایش قیمت فروش نسبت به قیمت خرید"
+            value={<bdi dir="ltr" className="num-ltr">{faPct(summary.currentMarkupPercent, 1)}</bdi>}
+            sub={`حاشیه سود ناخالص از مبلغ فروش: ${faPct(summary.currentGrossMarginPercent, 1)}`}
+          />
+          <Metric
+            label="برای رسیدن به سود هدف، قیمت را چقدر افزایش بدهم؟"
             value={
               <bdi dir="ltr" className="num-ltr text-accent">
                 {summary.requiredMarkupPercent !== null ? faPct(summary.requiredMarkupPercent, 1) : 'ناممکن'}
               </bdi>
             }
-            sub="میانگین سبد فعلی با تمام هزینه‌ها"
-          />
-          <Metric
-            label="حداقل فروش ماهانه (بدون سود و ضرر)"
-            value={fmtTomanAmount(summary.monthlyBreakEvenSales)}
-            sub={`سهم هزینهٔ ثابت: ${faPct(summary.fixedSharePer100Tomans, 1)} از فروش`}
+            sub={`نسبت به قیمت خرید (برای سود هدف ${faPct(numOr(targetProfitPct), 0)})`}
           />
         </MetricGrid>
+        <p className="mt-2.5 text-[11px] leading-5 text-muted">
+          «افزایش قیمت نسبت به خرید» و «حاشیه سود ناخالص از فروش» یکسان نیستند؛ اولی درصد اضافه‌شده روی بهای خرید را نشان می‌دهد و دومی سهم سود ناخالص از مبلغ فروش را. همچنین درصد لازم برای رسیدن به سود هدف را نباید با حاشیه سود خالص اشتباه گرفت.
+        </p>
       </ResultHero>
 
       {summary.fixedCostAllocationWarning && (
@@ -539,68 +590,77 @@ export function SalesProfitCalculator({
               })
             }
           >
-            ارسال مفروضات به «۱. فروش سربه‌سر و بقا»
+            ارسال اطلاعات به تب «فروش سربه‌سر و بقا»
           </Button>
         </div>
       )}
-      {/* کالبدشکافی سود و هزینه‌های ماه */}
+
+      {/* ریز محاسبات فروش و هزینه‌های ماهانه */}
       <Surface className="space-y-3 p-4 md:p-5">
         <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
           <Receipt className="h-4 w-4 text-accent" aria-hidden />
-          جمع‌بندی فروش، هزینه‌ها و مالیات ماه
+          ریز محاسبات فروش و هزینه‌های ماهانه
         </h3>
         <KeyValueList
           dense
           rows={[
-            { label: 'فروش کل ماه', value: tomanExact(numOr(revenue)) },
+            { label: 'مجموع فروش ماهانه', value: tomanExact(numOr(revenue)) },
             {
-              label: numOr(inflationPct) > 0 ? 'بهای خرید تعدیل‌شده با تورم' : 'بهای خرید جنس‌های فروخته‌شده',
+              label: numOr(inflationPct) > 0 ? 'هزینه خرید کالاهای فروخته‌شده (با لحاظ افزایش قیمت بعدی)' : 'هزینه خرید کالاهای فروخته‌شده',
               value: tomanExact(summary.effectiveCogs)
             },
-            { label: 'جمع هزینه‌های ثابت ماهانه', value: tomanExact(summary.monthlyFixedCosts) },
+            { label: 'مجموع هزینه‌های ثابت ماهانه', value: tomanExact(summary.monthlyFixedCosts) },
             {
-              label: `هزینه‌های هر سفارش (${toFaDigits(numOr(orders).toLocaleString('en-US'))} سفارش)`,
+              label: `هزینه بسته‌بندی و ارسال سفارش‌ها (${toFaDigits(numOr(orders).toLocaleString('en-US'))} سفارش)`,
               value: tomanExact(summary.totalVariablePerOrderCosts)
             },
             {
-              label: `هزینه‌های درصدی از فروش (${faPct(variableSalesPercent, 1)})`,
+              label: `مجموع کارمزدها و هزینه‌های وابسته به فروش (${faPct(variableSalesPercent, 1)})`,
               value: tomanExact(summary.totalVariablePercentCosts)
             },
             {
               label: 'سود قبل از مالیات',
               value: (
-                <span className={cn('num-ltr', summary.preTaxProfit >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.preTaxProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.preTaxProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+                <SignedToman
+                  value={summary.preTaxProfit}
+                  className={summary.preTaxProfit >= 0 ? 'text-positive' : 'text-negative'}
+                />
               )
             },
             ...(taxEnabled === 'yes'
               ? [{ label: `مالیات بر سود (${faPct(numOr(taxRatePct), 0)})`, value: tomanExact(summary.taxAmount) }]
               : []),
             {
-              label: 'سود خالص نهایی',
+              label: taxEnabled === 'yes' ? 'سود خالص پس از مالیات' : 'سود خالص ماهانه',
               value: (
-                <span className={cn('num-ltr', netPositive ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.netProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+                <SignedToman
+                  value={summary.netProfit}
+                  className={netPositive ? 'text-positive' : 'text-negative'}
+                />
               ),
               emphasis: true
             }
           ]}
         />
-        {allocationMode === 'percent_of_sale' && (
-          <Notice tone="neutral">
-            در مدل «درصدی از قیمت فروش»، از هر ۱۰۰ تومان فروش، {toFaDigits(summary.fixedSharePer100Tomans.toFixed(1))} تومان سهم هزینه‌های ثابت است. برای کالاهای ارزان‌قیمت، بررسی حالت «سهم برابر هر سفارش» ({tomanExact(summary.fixedCostPerOrder)} برای هر سفارش) از ضرر پنهان جلوگیری می‌کند.
-          </Notice>
-        )}
+        <Notice tone="neutral">
+          در روش تقسیم بر اساس مبلغ فروش، از هر ۱۰۰ تومان فروش حدود {toFaDigits(summary.fixedSharePer100Tomans.toFixed(1))} تومان برای پوشش هزینه‌های ثابت در نظر گرفته می‌شود.
+          {numOr(orders) > 0 && (
+            <> در روش تقسیم مساوی، با {toFaDigits(numOr(orders).toLocaleString('en-US'))} سفارش ماهانه، سهم هر سفارش حدود {tomanExact(summary.fixedCostPerOrder)} است.</>
+          )}
+          {' '}در روش تقسیم مساوی، برای کالاهای ارزان‌قیمت این سهم ممکن است بخش بزرگی از قیمت فروش باشد؛ بنابراین بهتر است نتیجه هر دو روش را مقایسه کنید.
+        </Notice>
       </Surface>
 
-      {/* جدول و کارت‌های قیمت‌گذاری تک‌کالا */}
+      {/* نتیجه سوم: سود و قیمت فروش پیشنهادی هر کالا */}
       <Surface className="space-y-4 p-4 md:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
             <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
               <BadgePercent className="h-4 w-4 text-accent" aria-hidden />
-              سود واقعی و قیمت پیشنهادی هر کالا
+              سود و قیمت فروش پیشنهادی هر کالا
             </h3>
-            <p className="mt-0.5 text-xs text-muted">
-              قیمت خرید و فروش هر کالا را وارد کنید تا هزینه واقعی هر کالا، سود خالص و قیمت پیشنهادی رندشده محاسبه شود.
+            <p className="mt-0.5 text-xs leading-5 text-muted">
+              قیمت خرید و قیمت فروش فعلی هر کالا را وارد کنید تا هزینه واقعی، سود یا زیان هر واحد و قیمت پیشنهادی فروش نقدی مشخص شود.
             </p>
           </div>
           <Button size="sm" variant="outline" icon={<PackagePlus className="h-3.5 w-3.5" />} onClick={addProduct}>
@@ -608,7 +668,11 @@ export function SalesProfitCalculator({
           </Button>
         </div>
 
-        {/* نمای موبایل و PWA (کارت‌ها بدون اسکرول افقی) */}
+        <Notice tone="info">
+          <strong>تفاوت دو ستون:</strong> «سود خالص هر واحد» مربوط به <strong>قیمت فروش فعلی</strong> شماست، اما «قیمت فروش پیشنهادی (نقدی)» قیمتی است که برای رسیدن به <strong>سود هدف ({faPct(numOr(targetProfitPct), 0)})</strong> با احتساب هزینه کالا، هزینه‌های عملیاتی{taxEnabled === 'yes' ? ' و مالیات' : ''} پیشنهاد می‌شود.
+        </Notice>
+
+        {/* نمای موبایل و PWA */}
         <ul className="space-y-3 md:hidden">
           {productResults.map(({ row, res }, idx) => (
             <li key={row.id} className="space-y-3 rounded-xl border border-divider/85 bg-surface-2/35 p-3.5">
@@ -635,8 +699,8 @@ export function SalesProfitCalculator({
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
-                <Field label="قیمت خرید (تومان)">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <Field label="قیمت خرید هر واحد (تومان)">
                   <FaTomanInput
                     value={row.purchasePrice}
                     onChange={(v) => updateProduct(row.id, { purchasePrice: v })}
@@ -647,37 +711,39 @@ export function SalesProfitCalculator({
                   <FaTomanInput
                     value={row.sellingPrice}
                     onChange={(v) => updateProduct(row.id, { sellingPrice: v })}
-                    placeholder="خالی = فقط پیشنهاد"
+                    placeholder="خالی = فقط قیمت پیشنهادی"
                     suffix=""
                   />
                 </Field>
               </div>
 
               {res && (
-                <div className="grid grid-cols-2 gap-2 rounded-lg border border-divider/70 bg-card p-2.5 text-xs">
-                  <div className="min-w-0">
-                    <p className="text-[10px] text-muted">هزینه واقعی کالا</p>
-                    <p className="mt-0.5 break-words font-bold text-ink">{tomanExact(res.totalCost)}</p>
+                <div className="space-y-2 rounded-lg border border-divider/70 bg-card p-2.5 text-xs">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <div className="min-w-0">
+                      <p className="text-[10px] text-muted">هزینه واقعی هر واحد</p>
+                      <p className="mt-0.5 break-words font-bold text-ink">{tomanExact(res.totalCost)}</p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] text-muted">سود خالص هر واحد (فروش فعلی)</p>
+                      <p className={cn('mt-0.5 break-words font-bold', (res.netProfit ?? 0) >= 0 ? 'text-positive' : 'text-negative')}>
+                        <SignedToman value={res.netProfit} />
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] text-muted">سود واقعی هر فروش</p>
-                    <p className={cn('mt-0.5 break-words font-bold', (res.netProfit ?? 0) >= 0 ? 'text-positive' : 'text-negative')}>
-                      <span className="num-ltr"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(res.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(res.netProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
-                    </p>
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] text-muted">قیمت پیشنهادی</p>
-                    <p className="mt-0.5 break-words font-extrabold text-accent">
-                      {res.suggestedPriceRounded !== null ? tomanExact(res.suggestedPriceRounded) : 'ناممکن'}
-                    </p>
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] text-muted">روی خرید بکش / وضعیت</p>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-divider/60 pt-2">
+                    <div className="min-w-0">
+                      <p className="text-[10px] text-muted">قیمت فروش پیشنهادی (نقدی · سود هدف)</p>
+                      <p className="mt-0.5 break-words font-extrabold text-accent">
+                        {res.suggestedPriceRounded !== null ? tomanExact(res.suggestedPriceRounded) : 'ناممکن'}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-[10px] text-muted">افزایش روی خرید:</span>
                       <span className="font-bold text-ink">{faPct(res.suggestedMarkupPercent, 0)}</span>
-                      {res.status === 'loss' && <Badge tone="loss">ضرر</Badge>}
+                      {res.status === 'loss' && <Badge tone="loss">زیان‌ده</Badge>}
                       {res.status === 'low_profit' && <Badge tone="warn">سود کم</Badge>}
-                      {res.status === 'good' && <Badge tone="gain">خوب</Badge>}
+                      {res.status === 'good' && <Badge tone="gain">سود مناسب</Badge>}
                     </div>
                   </div>
                 </div>
@@ -693,13 +759,13 @@ export function SalesProfitCalculator({
               <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
                 <th className="py-2 pe-2">#</th>
                 <th className="py-2 pe-2">نام کالا</th>
-                <th className="py-2 pe-2">خرید (تومان)</th>
-                <th className="py-2 pe-2">فروش فعلی (تومان)</th>
-                <th className="py-2 pe-2">هزینه واقعی</th>
-                <th className="py-2 pe-2">سود واقعی</th>
-                <th className="py-2 pe-2">وضعیت</th>
-                <th className="py-2 pe-2">قیمت پیشنهادی</th>
-                <th className="py-2 pe-2">روی خرید</th>
+                <th className="py-2 pe-2">قیمت خرید هر واحد</th>
+                <th className="py-2 pe-2">قیمت فروش فعلی</th>
+                <th className="py-2 pe-2">هزینه واقعی هر واحد</th>
+                <th className="py-2 pe-2">سود خالص هر واحد</th>
+                <th className="py-2 pe-2">وضعیت فروش</th>
+                <th className="py-2 pe-2">قیمت فروش پیشنهادی</th>
+                <th className="py-2 pe-2">درصد افزایش نسبت به خرید</th>
                 <th className="py-2" />
               </tr>
             </thead>
@@ -734,7 +800,10 @@ export function SalesProfitCalculator({
                   </td>
                   <td className="whitespace-nowrap py-2.5 pe-2 font-bold">
                     {res && res.netProfit !== null ? (
-                      <span className={cn('num-ltr', res.netProfit >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(res.netProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(res.netProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+                      <SignedToman
+                        value={res.netProfit}
+                        className={res.netProfit >= 0 ? 'text-positive' : 'text-negative'}
+                      />
                     ) : (
                       '—'
                     )}
@@ -742,13 +811,13 @@ export function SalesProfitCalculator({
                   <td className="whitespace-nowrap py-2.5 pe-2">
                     {res?.status === 'loss' && (
                       <Badge tone="loss">
-                        <AlertTriangle className="h-3 w-3" aria-hidden /> ضرر
+                        <AlertTriangle className="h-3 w-3" aria-hidden /> زیان‌ده
                       </Badge>
                     )}
                     {res?.status === 'low_profit' && <Badge tone="warn">سود کم</Badge>}
                     {res?.status === 'good' && (
                       <Badge tone="gain">
-                        <CheckCircle2 className="h-3 w-3" aria-hidden /> خوب
+                        <CheckCircle2 className="h-3 w-3" aria-hidden /> سود مناسب
                       </Badge>
                     )}
                     {!res?.status && '—'}
@@ -778,12 +847,16 @@ export function SalesProfitCalculator({
             </tbody>
           </table>
         </div>
+
+        <p className="text-[11px] text-muted">
+          سود خالص هر کالا پس از تخصیص هزینه‌های مربوط{taxEnabled === 'yes' ? ' و محاسبه مالیات بر سود' : ''} نمایش داده می‌شود. قیمت پیشنهادی برای فروش نقدی است و طبق گام انتخابی شما به بالا گرد می‌شود.
+        </p>
       </Surface>
 
       <p className="flex items-center gap-1.5 text-xs text-muted">
         <Store className="h-3.5 w-3.5" aria-hidden />
         <TrendingUp className="h-3.5 w-3.5" aria-hidden />
-        تمام اعداد این ماشین‌حساب با دقت فارسی محاسبه شده‌اند؛ برای سنجش رهن و تورم دلار از تب «۱. فروش سربه‌سر و بقا» استفاده کنید.
+        محاسبات با دقت مالی انجام می‌شوند و اعداد به شکل فارسی نمایش داده می‌شوند. برای بررسی هزینه رهن مغازه، افت ارزش پول و مقایسه سرمایه اولیه با دلار و طلا، به تب «فروش سربه‌سر و بقا» مراجعه کنید.
       </p>
     </CalcShell>
   );

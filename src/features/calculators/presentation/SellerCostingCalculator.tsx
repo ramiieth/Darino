@@ -1,8 +1,6 @@
 /**
- * ماشین‌حساب «بهای تمام‌شدهٔ واقعی کالا و COGS فروشنده» — گام ششم در گروه کسب‌وکار.
- * - بخش ۱: محاسبهٔ بهای تمام‌شدهٔ هر واحد کالا (با احتساب تعداد برگشتی، هزینه حمل، سایر هزینه‌ها و تخفیف خرید) و حداقل قیمت فروش رندشده
- * - بخش ۲: صورت هزینه کل کالاهای فروخته‌شده در یک ماه یا سال (COGS)
- * - تمام ارقام با اعداد فارسی (toFaDigits) + ذخیرهٔ خودکار در localStorage + چیدمان PWA موبایل و دسکتاپ
+ * ماشین‌حساب «بهای تمام‌شده فروشنده و COGS» — همهٔ محاسبات در domain/sellerCosting؛
+ * این فایل فقط نمایش ساده، روان و قابل تفکیک بین «بهای تمام‌شده هر کالا» و «COGS دوره‌ای» است.
  */
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -83,6 +81,19 @@ const faPct = (v: number | null, digits = 1) => {
   return `${absFa}٪`;
 };
 
+function TomanUnitSpan({ text, className }: { text: string; className?: string }) {
+  const hasUnit = text.endsWith(' تومان');
+  const numPart = hasUnit ? text.replace(/ تومان$/, '') : text;
+  return (
+    <span className={cn('num-ltr', className)}>
+      <span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap">
+        <bdi dir="ltr" className="num-ltr">{numPart}</bdi>
+        {hasUnit && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}
+      </span>
+    </span>
+  );
+}
+
 function loadInitialState(): PersistedSellerCostingState {
   const fallback: PersistedSellerCostingState = {
     roundStep: DEFAULT_SELLER_COSTING_ROUND_STEP,
@@ -141,7 +152,7 @@ export function SellerCostingCalculator({
   const [roundStep, setRoundStep] = useState<number>(initial.roundStep);
   const [products, setProducts] = useState<SellerCostingProductInput[]>(initial.products);
 
-  // بخش دوم: COGS دوره‌ای
+  // بخش دوم: محاسبه دوره‌ای COGS
   const [beginningInventory, setBeginningInventory] = useState(initial.beginningInventory);
   const [periodPurchases, setPeriodPurchases] = useState(initial.periodPurchases);
   const [purchaseFreight, setPurchaseFreight] = useState(initial.purchaseFreight);
@@ -278,15 +289,15 @@ export function SellerCostingCalculator({
 
   return (
     <div className="space-y-4">
-      {/* نوار معرفی و دکمه‌های کنترل */}
+      {/* نوار معرفی بخش اول و دکمه‌های کنترل */}
       <Surface className="space-y-3.5 border-divider/85 p-3.5 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
-              بهای تمام‌شده کالا و هزینه کالای فروخته‌شده (COGS)
+              بهای تمام‌شده هر کالا و حداقل قیمت فروش
             </p>
             <p className="mt-0.5 text-xs leading-5 text-muted">
-              هزینه واقعی هر عدد کالا (پس از کسر برگشتی و پخش کردن هزینه حمل و جانبی) و حداقل قیمت فروش رندشده را حساب می‌کند.
+              هزینه واقعی تهیه هر کالا را با احتساب حمل، هزینه‌های جانبی، تخفیف و برگشتی محاسبه کنید و قیمت پیشنهادی فروش را بر اساس سود موردنظرتان ببینید.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -296,11 +307,11 @@ export function SellerCostingCalculator({
               onChange={(e) => setRoundStep(Number(e.target.value))}
               className="h-9 rounded-xl border border-divider bg-surface-2/60 px-3 text-xs font-semibold text-ink outline-none transition focus:border-accent"
             >
-              <option value={1000}>رند به {toFaDigits('1,000')} تومان</option>
-              <option value={5000}>رند به {toFaDigits('5,000')} تومان</option>
-              <option value={10000}>رند به {toFaDigits('10,000')} تومان</option>
-              <option value={50000}>رند به {toFaDigits('50,000')} تومان</option>
-              <option value={1}>بدون رند کردن</option>
+              <option value={1000}>گرد کردن به {toFaDigits('1,000')} تومان</option>
+              <option value={5000}>گرد کردن به {toFaDigits('5,000')} تومان</option>
+              <option value={10000}>گرد کردن به {toFaDigits('10,000')} تومان</option>
+              <option value={50000}>گرد کردن به {toFaDigits('50,000')} تومان</option>
+              <option value={1}>بدون گرد کردن</option>
             </select>
             <Button type="button" variant="outline" size="sm" onClick={handleResetSample}>
               <RotateCcw className="h-3.5 w-3.5" aria-hidden />
@@ -312,12 +323,15 @@ export function SellerCostingCalculator({
             </Button>
           </div>
         </div>
+        <p className="text-[11px] leading-5 text-muted">
+          این تب شامل دو محاسبه مستقل است: <strong>۱) بهای تمام‌شده هر کالا</strong> برای تعیین هزینه واقعی هر عدد و قیمت فروش، و <strong>۲) هزینه کالاهای فروخته‌شده (COGS)</strong> برای محاسبه هزینه فروش کل یک دوره مالی.
+        </p>
       </Surface>
 
       {/* فرم افزودن کالا */}
       {showAddForm && (
         <Surface className="space-y-3 border-accent/35 bg-accent/[0.03] p-4">
-          <p className="text-xs font-extrabold text-ink">ثبت سفارش یا کالای جدید</p>
+          <p className="text-xs font-extrabold text-ink">ثبت خرید یا کالای جدید (مربوط به بخش ۱: بهای تمام‌شده هر کالا)</p>
           <form onSubmit={handleAddProduct} className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Field label="نام کالا *">
@@ -328,7 +342,7 @@ export function SellerCostingCalculator({
                   required
                 />
               </Field>
-              <Field label="قیمت خرید هر واحد *">
+              <Field label="قیمت خرید هر عدد *">
                 <Input
                   dir="ltr"
                   inputMode="numeric"
@@ -350,7 +364,7 @@ export function SellerCostingCalculator({
                   required
                 />
               </Field>
-              <Field label="تعداد برگشتی">
+              <Field label="تعداد برگشتی به تأمین‌کننده" hint="از تعداد قابل فروش کم می‌شود">
                 <Input
                   dir="ltr"
                   inputMode="numeric"
@@ -359,7 +373,7 @@ export function SellerCostingCalculator({
                   suffix="عدد"
                 />
               </Field>
-              <Field label="هزینه حمل ورودی (کل سفارش)" hint="جدا از ارسال به مشتری">
+              <Field label="هزینه حمل خرید (کل سفارش)" hint="جدا از ارسال به مشتری">
                 <Input
                   dir="ltr"
                   inputMode="numeric"
@@ -368,7 +382,7 @@ export function SellerCostingCalculator({
                   suffix="تومان"
                 />
               </Field>
-              <Field label="سایر هزینه‌ها (کل سفارش)">
+              <Field label="مخارج جانبی (کل سفارش)">
                 <Input
                   dir="ltr"
                   inputMode="numeric"
@@ -377,7 +391,7 @@ export function SellerCostingCalculator({
                   suffix="تومان"
                 />
               </Field>
-              <Field label="تخفیف خرید (کل سفارش)">
+              <Field label="تخفیف خرید (کل سفارش)" hint="از هزینه کل کم می‌شود">
                 <Input
                   dir="ltr"
                   inputMode="numeric"
@@ -386,7 +400,7 @@ export function SellerCostingCalculator({
                   suffix="تومان"
                 />
               </Field>
-              <Field label="سود دلخواه">
+              <Field label="سود هدف نسبت به هزینه">
                 <Input
                   dir="ltr"
                   inputMode="decimal"
@@ -395,7 +409,7 @@ export function SellerCostingCalculator({
                   suffix="٪"
                 />
               </Field>
-              <Field label="بهای جایگزینی روز (اختیاری)" hint="اگر وارد شود مبنای قیمت‌گذاری می‌شود">
+              <Field label="بهای جایگزینی روز (اختیاری)" hint="اگر وارد شود مبنای قیمت پیشنهادی خواهد بود">
                 <Input
                   dir="ltr"
                   inputMode="numeric"
@@ -418,41 +432,39 @@ export function SellerCostingCalculator({
         </Surface>
       )}
 
-      {/* خلاصه KPI بخش ۱ */}
+      {/* خلاصه بخش ۱: کل بهای تمام‌شده موجودی */}
       <ResultHero
-        label="جمع هزینه واقعی همه سفارش‌ها"
+        label="کل بهای تمام‌شده موجودی"
         value={<span className="text-accent">{tomanExact(summary.totalLandedCost)}</span>}
         sub={
           <>
-            برای{' '}
-            <span className="font-bold text-ink">{toFaDigits(summary.totalNetUnits.toLocaleString('en-US'))} عدد</span>{' '}
-            کالای خالص مانده در{' '}
-            <span className="font-bold text-ink">{toFaDigits(summary.validCount)} ردیف معتبر</span>
+            تعداد کالاهای قابل فروش:{' '}
+            <span className="font-bold text-ink">{toFaDigits(summary.totalNetUnits.toLocaleString('en-US'))} عدد</span>
+            {' '}(پس از کسر برگشتی در{' '}
+            <span className="font-bold text-ink">{toFaDigits(summary.validCount)} گروه کالایی</span>)
           </>
         }
       >
         <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <Metric
-            label="جمع خرید خالص (بدون هزینه‌ها)"
+            label="جمع قیمت خرید کالاها"
             value={tomanExact(summary.totalNetPurchaseCost)}
             sub="پس از کسر تعداد برگشتی"
           />
           <Metric
-            label="جمع حمل و هزینه‌های جانبی"
+            label="مجموع هزینه حمل و مخارج جانبی"
             value={tomanExact(summary.totalShippingAndOther)}
-            sub={`تخفیف کل: ${tomanExact(summary.totalDiscounts)}`}
+            sub={`مجموع تخفیف‌های خرید: ${tomanExact(summary.totalDiscounts)}`}
           />
           <Metric
-            label="ارزش کل در حداقل قیمت فروش"
+            label="ارزش فروش کل موجودی"
             value={tomanExact(summary.totalRevenueAtMinPrice)}
-            sub="در صورت فروش کل موجودی"
+            sub="در صورت فروش تمام موجودی با قیمت‌های پیشنهادی"
           />
           <Metric
-            label="سود کل پیش‌بینی‌شده"
-            value={
-              <span className="num-ltr text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(summary.totalProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(summary.totalProfitAtMinPrice).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
-            }
-            sub="اختلاف ارزش فروش و هزینه واقعی"
+            label="سود ناخالص پیش‌بینی‌شده"
+            value={<TomanUnitSpan text={tomanSigned(summary.totalProfitAtMinPrice)} className="text-positive" />}
+            sub="قبل از کسر اجاره، حقوق، مالیات و هزینه‌های جاری"
           />
         </MetricGrid>
       </ResultHero>
@@ -463,13 +475,18 @@ export function SellerCostingCalculator({
         </Notice>
       )}
 
-      {/* جدول بخش ۱: هزینه واقعی هر واحد */}
+      {/* جدول بخش ۱: بهای تمام‌شده و قیمت فروش پیشنهادی هر کالا */}
       <Surface className="space-y-3 p-4 md:p-5">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
-            <PackageCheck className="h-4 w-4 text-accent" aria-hidden />
-            جدول هزینه واقعی هر واحد کالا (بهای تمام‌شده) ({toFaDigits(filteredRows.length)})
-          </h3>
+          <div className="min-w-0">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+              <PackageCheck className="h-4 w-4 text-accent" aria-hidden />
+              بهای تمام‌شده و قیمت فروش پیشنهادی هر کالا ({toFaDigits(filteredRows.length)})
+            </h3>
+            <p className="mt-0.5 text-xs text-muted">
+              برای هر کالا تعداد خرید، برگشتی، هزینه‌های جانبی و سود موردنظر را وارد کنید تا هزینه واقعی هر واحد و حداقل قیمت فروش محاسبه شود.
+            </p>
+          </div>
           <div className="relative sm:w-64">
             <Search
               className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted"
@@ -499,7 +516,7 @@ export function SellerCostingCalculator({
                     <div>
                       <p className="text-sm font-bold text-ink">{row.name}</p>
                       <p className="mt-0.5 text-[11px] text-muted">
-                        خرید واحد: {tomanExact(row.unitBuyPrice)} · خرید: {toFaDigits(row.purchasedQty)} · برگشتی:{' '}
+                        خرید هر عدد: {tomanExact(row.unitBuyPrice)} · خرید: {toFaDigits(row.purchasedQty)} · برگشتی:{' '}
                         {toFaDigits(row.returnedQty)} · خالص: {toFaDigits(row.netQty)}
                       </p>
                     </div>
@@ -511,24 +528,28 @@ export function SellerCostingCalculator({
                   {!row.isValid ? (
                     <Notice tone="error">{row.errorReason}</Notice>
                   ) : (
-                    <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-[10px]">
+                    <div className="grid grid-cols-1 gap-2 border-t border-divider/50 pt-2 text-[10px] sm:grid-cols-2">
                       <div className="min-w-0">
-                        <p className="text-muted">هزینه واقعی هر واحد</p>
-                        <p className="whitespace-nowrap font-bold text-ink">{tomanExact(row.roundedUnitCost)}</p>
+                        <p className="text-muted">بهای تمام‌شده هر عدد</p>
+                        <p className="font-bold text-ink">{tomanExact(row.roundedUnitCost)}</p>
                       </div>
                       <div className="min-w-0">
-                        <p className="text-muted">حمل و جانبی / تخفیف</p>
-                        <p className="whitespace-nowrap font-semibold text-muted">+{tomanExact(row.shippingCost + row.otherCosts)}</p>
+                        <p className="text-muted">سهم حمل، هزینه جانبی و تخفیف</p>
+                        <p className="font-semibold text-muted">
+                          + {tomanExact(row.shippingCost + row.otherCosts)} <span className="text-[9px]">(اضافه به هزینه)</span>
+                        </p>
                         {row.purchaseDiscount > 0 && (
-                          <p className="whitespace-nowrap text-[10px] text-positive">−{tomanExact(row.purchaseDiscount)}</p>
+                          <p className="text-[10px] text-positive">
+                            − {tomanExact(row.purchaseDiscount)} <span className="text-[9px]">(کسر از هزینه)</span>
+                          </p>
                         )}
                       </div>
-                      <div className="col-span-2 rounded-lg bg-accent/10 p-2">
+                      <div className="rounded-lg bg-accent/10 p-2 sm:col-span-2">
                         <div className="flex flex-wrap items-center justify-between gap-1">
                           <span className="font-bold text-accent">حداقل قیمت فروش</span>
                           <div className="flex flex-wrap gap-1">
                             {row.costBasisUsed === 'replacement' && <Badge tone="warn">مبنا: جایگزینی</Badge>}
-                            <Badge tone="neutral">سود واقعی {faPct(row.actualMarkupPercent, 1)}</Badge>
+                            <Badge tone="neutral">سود هدف {faPct(row.actualMarkupPercent, 1)}</Badge>
                           </div>
                         </div>
                         <p className="mt-1 text-sm font-extrabold text-accent">
@@ -579,12 +600,12 @@ export function SellerCostingCalculator({
                         )}
                       </div>
                       <div>
-                        <p className="text-muted">سود هر واحد</p>
-                        <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfitAtMinPrice).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+                        <p className="text-muted">سود ناخالص هر عدد</p>
+                        <TomanUnitSpan text={tomanSigned(row.unitProfitAtMinPrice)} className="font-bold text-positive" />
                       </div>
                       <div>
-                        <p className="text-muted">سود کل سفارش</p>
-                        <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.totalProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.totalProfitAtMinPrice).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+                        <p className="text-muted">سود ناخالص کل این کالا</p>
+                        <TomanUnitSpan text={tomanSigned(row.totalProfitAtMinPrice)} className="font-bold text-positive" />
                       </div>
                     </div>
                   )}
@@ -597,13 +618,13 @@ export function SellerCostingCalculator({
               <table className="w-full border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
-                    <th className="py-2 pe-3">کالا و تعداد</th>
-                    <th className="py-2 pe-3">قیمت خرید واحد</th>
-                    <th className="py-2 pe-3">حمل + جانبی − تخفیف</th>
-                    <th className="py-2 pe-3">هزینه واقعی واحد</th>
-                    <th className="py-2 pe-3">سود دلخواه</th>
+                    <th className="py-2 pe-3">نام کالا و تعداد</th>
+                    <th className="py-2 pe-3">قیمت خرید هر عدد</th>
+                    <th className="py-2 pe-3">سهم حمل، هزینه جانبی و تخفیف</th>
+                    <th className="py-2 pe-3">بهای تمام‌شده هر عدد</th>
+                    <th className="py-2 pe-3">سود هدف نسبت به هزینه</th>
                     <th className="py-2 pe-3">حداقل قیمت فروش</th>
-                    <th className="py-2 pe-3">سود هر واحد</th>
+                    <th className="py-2 pe-3">سود ناخالص هر عدد</th>
                     <th className="py-2">حذف</th>
                   </tr>
                 </thead>
@@ -619,8 +640,10 @@ export function SellerCostingCalculator({
                       </td>
                       <td className="py-2.5 pe-3 text-ink">{tomanExact(row.unitBuyPrice)}</td>
                       <td className="py-2.5 pe-3 text-muted">
-                        +{tomanExact(row.shippingCost + row.otherCosts)}
-                        {row.purchaseDiscount > 0 ? ` / −${tomanExact(row.purchaseDiscount)}` : ''}
+                        <span className="block">+ {tomanExact(row.shippingCost + row.otherCosts)} (اضافه به هزینه)</span>
+                        {row.purchaseDiscount > 0 && (
+                          <span className="block text-[11px] text-positive">− {tomanExact(row.purchaseDiscount)} (کسر از هزینه)</span>
+                        )}
                       </td>
                       {!row.isValid ? (
                         <td colSpan={4} className="py-2.5 pe-3 text-negative">
@@ -640,7 +663,7 @@ export function SellerCostingCalculator({
                             </span>
                           </td>
                           <td className="py-2.5 pe-3">
-                            <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.unitProfitAtMinPrice).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.unitProfitAtMinPrice).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+                            <TomanUnitSpan text={tomanSigned(row.unitProfitAtMinPrice)} className="font-bold text-positive" />
                           </td>
                         </>
                       )}
@@ -662,22 +685,26 @@ export function SellerCostingCalculator({
             </div>
           </>
         )}
+
+        <p className="text-[11px] leading-5 text-muted">
+          حداقل قیمت فروش بر اساس سود هدف انتخابی شما محاسبه می‌شود. هزینه‌های عمومی مغازه (اجاره، حقوق، قبوض)، مالیات و سایر هزینه‌های عملیاتی در این بخش کسر نمی‌شوند؛ برای محاسبه سود خالص و قیمت‌گذاری نهایی، از تب «سود واقعی و قیمت‌گذاری» استفاده کنید.
+        </p>
       </Surface>
 
-      {/* بخش دوم: هزینه کل کالاهای فروخته‌شده در یک دوره (COGS) */}
+      {/* بخش دوم: محاسبه هزینه کالاهای فروخته‌شده در ماه یا سال (COGS) */}
       <Surface className="space-y-4 border-divider/85 p-4 md:p-5">
         <div>
           <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
             <Calculator className="h-4 w-4 text-accent" aria-hidden />
-            هزینه کل کالاهای فروخته‌شده در یک ماه یا سال (COGS)
+            محاسبه هزینه کالاهای فروخته‌شده در ماه یا سال (COGS)
           </h3>
-          <p className="mt-0.5 text-xs text-muted">
-            موجودی اول دوره + خرید خالص − موجودی پایان دوره = هزینه کل کالاهای فروخته‌شده در دوره.
+          <p className="mt-0.5 text-xs leading-5 text-muted">
+            محاسبه ارزش بهای تمام‌شده کالاهایی که در یک دوره فروخته‌اید؛ با درنظرگرفتن موجودی ابتدای دوره، خریدهای جدید و موجودی پایان دوره. (این محاسبه مستقل از جدول بهای تمام‌شده هر کالا در بالا است و هزینه خرید و حمل را دوباره‌شماری نمی‌کند.)
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Field label="موجودی کالای اول دوره">
+          <Field label="ارزش موجودی کالا در ابتدای دوره">
             <Input
               dir="ltr"
               inputMode="numeric"
@@ -686,7 +713,7 @@ export function SellerCostingCalculator({
               suffix="تومان"
             />
           </Field>
-          <Field label="خرید طی دوره">
+          <Field label="مجموع خرید کالا در طول دوره">
             <Input
               dir="ltr"
               inputMode="numeric"
@@ -695,7 +722,7 @@ export function SellerCostingCalculator({
               suffix="تومان"
             />
           </Field>
-          <Field label="هزینه حمل خرید">
+          <Field label="هزینه حمل کالاهای خریداری‌شده" hint="حمل خرید تا انبار">
             <Input
               dir="ltr"
               inputMode="numeric"
@@ -704,7 +731,7 @@ export function SellerCostingCalculator({
               suffix="تومان"
             />
           </Field>
-          <Field label="برگشت از خرید">
+          <Field label="ارزش کالاهای برگشتی به تأمین‌کننده" hint="از مبلغ خرید خالص دوره کم می‌شود">
             <Input
               dir="ltr"
               inputMode="numeric"
@@ -713,7 +740,7 @@ export function SellerCostingCalculator({
               suffix="تومان"
             />
           </Field>
-          <Field label="تخفیفات خرید">
+          <Field label="تخفیف‌های دریافتی از خرید">
             <Input
               dir="ltr"
               inputMode="numeric"
@@ -722,7 +749,7 @@ export function SellerCostingCalculator({
               suffix="تومان"
             />
           </Field>
-          <Field label="موجودی کالای پایان دوره">
+          <Field label="ارزش موجودی باقی‌مانده در پایان دوره">
             <Input
               dir="ltr"
               inputMode="numeric"
@@ -731,7 +758,7 @@ export function SellerCostingCalculator({
               suffix="تومان"
             />
           </Field>
-          <Field label="فروش کل دوره (اختیاری)" hint="برای محاسبهٔ سود ناخالص دوره">
+          <Field label="مجموع فروش این دوره (اختیاری)" hint="برای محاسبه سود ناخالص دوره">
             <Input
               dir="ltr"
               inputMode="numeric"
@@ -749,37 +776,48 @@ export function SellerCostingCalculator({
           </Notice>
         ))}
 
-        <MetricGrid cols={periodCogs.grossProfit !== null ? 4 : 3} className={periodCogs.grossProfit === null ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'}>
+        <MetricGrid
+          cols={periodCogs.grossProfit !== null ? 4 : 3}
+          className={periodCogs.grossProfit === null ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'}
+        >
           <Metric
-            label="خرید خالص دوره"
-            value={<span className="num-ltr"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.netPurchases).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.netPurchases).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>}
-            sub="خرید + حمل − برگشت − تخفیف"
+            label="خرید خالص این دوره"
+            value={<TomanUnitSpan text={tomanExact(periodCogs.netPurchases)} />}
+            sub="خرید کالا + حمل − برگشت از خرید − تخفیف خرید"
           />
           <Metric
-            label="کالای آماده برای فروش"
-            value={<span className="num-ltr"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.goodsAvailableForSale).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.goodsAvailableForSale).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>}
-            sub="موجودی اول دوره + خرید خالص"
+            label="ارزش کل کالای آماده فروش"
+            value={<TomanUnitSpan text={tomanExact(periodCogs.goodsAvailableForSale)} />}
+            sub="موجودی ابتدای دوره + خرید خالص"
           />
           <Metric
             label="هزینه کالاهای فروخته‌شده (COGS)"
             value={
-              <span className={cn('num-ltr font-extrabold', periodCogs.cogs < 0 ? 'text-negative' : 'text-accent')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanExact(periodCogs.cogs).replace(/ تومان$/, '')}</bdi>{tomanExact(periodCogs.cogs).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+              <TomanUnitSpan
+                text={tomanExact(periodCogs.cogs)}
+                className={cn('font-extrabold', periodCogs.cogs < 0 ? 'text-negative' : 'text-accent')}
+              />
             }
-            sub="آماده برای فروش − موجودی پایان دوره"
+            sub="ارزش کالای آماده فروش − ارزش موجودی پایان دوره"
           />
           {periodCogs.grossProfit !== null && (
             <Metric
               label="سود ناخالص دوره"
               value={
-                <span className={cn(
-                    'num-ltr font-extrabold',
-                    periodCogs.grossProfit >= 0 ? 'text-positive' : 'text-negative'
-                  )}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(periodCogs.grossProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(periodCogs.grossProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
+                <TomanUnitSpan
+                  text={tomanSigned(periodCogs.grossProfit)}
+                  className={cn('font-extrabold', periodCogs.grossProfit >= 0 ? 'text-positive' : 'text-negative')}
+                />
               }
               sub={`حاشیه سود ناخالص: ${faPct(periodCogs.grossMarginPercent, 1)}`}
             />
           )}
         </MetricGrid>
+
+        <Notice tone="neutral">
+          ارزش موجودی ابتدای دوره و خریدهای جدید را جمع می‌کنیم و ارزش کالاهایی را که در پایان دوره هنوز فروخته نشده‌اند، از آن کم می‌کنیم. نتیجه، هزینه واقعی کالاهایی است که طی این دوره فروخته شده‌اند.
+          {' '}<strong>توجه:</strong> برگشت کالا از مشتری روی تعداد قابل فروش اثر می‌گذارد، اما برگشت خرید به تأمین‌کننده مبلغ خرید خالص دوره را کاهش می‌دهد.
+        </Notice>
       </Surface>
     </div>
   );
