@@ -89,4 +89,34 @@ describe('installmentSales', () => {
     expect(bnpl!.suggestedListingPrice).toBe(27_090_000);
     expect(bnpl!.netSettlementPresentValue).toBeGreaterThanOrEqual(24_000_000);
   });
+
+  it('لحاظ کردن زیان اعتباری مورد انتظار (PD × (1 − Recovery)) در نرخ تنزیل مؤثر', () => {
+    const base = calcInstallmentPlan({
+      costPrice: 20_000_000,
+      targetProfitPercent: 20,
+      downPaymentMode: 'percent',
+      downPaymentValue: 30,
+      installmentCount: 12,
+      annualInflationPercent: 80
+    })!;
+
+    const withCreditLoss = calcInstallmentPlan({
+      costPrice: 20_000_000,
+      targetProfitPercent: 20,
+      downPaymentMode: 'percent',
+      downPaymentValue: 30,
+      installmentCount: 12,
+      annualInflationPercent: 80,
+      defaultProbabilityPercent: 10,
+      recoveryRatePercent: 40
+    })!;
+
+    // ECL = 10% * (1 - 40%) = 6%
+    expect(withCreditLoss.expectedCreditLossAnnualPercent).toBeCloseTo(6, 6);
+    expect(withCreditLoss.roundedMonthlyInstallment).toBeGreaterThan(base.roundedMonthlyInstallment);
+    expect(withCreditLoss.effectiveAnnualDiscountPercent).toBeCloseTo(
+      ((1.8 * 1.06) - 1) * 100,
+      4
+    );
+  });
 });

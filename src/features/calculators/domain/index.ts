@@ -29,6 +29,7 @@ export * from './installmentSales';
 export * from './creditLedger';
 export * from './snappPayPricing';
 export * from './sellerCosting';
+export * from './businessEconomics';
 export * from './goldPricing';
 export * from './productPriceUpdate';
 export * from './manufacturerCosting';

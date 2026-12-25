@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Surface } from '@/shared/components/ui/GlassCard';
 import { Field, Input } from '@/shared/components/ui/Input';
+import { Button } from '@/shared/components/ui/Button';
 import { Badge } from '@/shared/components/ui/Badge';
 import { SegmentedControl } from '@/shared/components/ui/SegmentedControl';
 import { KeyValueList, Metric, MetricGrid } from '@/shared/components/ui/FinancialValue';
@@ -111,9 +112,35 @@ function FaPctInput({
   );
 }
 
-export function InstallmentSalesCalculator() {
+export interface InstallmentIncomingCost {
+  id: string;
+  name: string;
+  unitCost: number;
+}
+
+export interface InstallmentToLedgerPayload {
+  description: string;
+  invoiceAmount: number;
+  paidAmount: number;
+  followUpDate?: string;
+}
+
+export function InstallmentSalesCalculator({
+  incomingCost,
+  onSendToCreditLedger
+}: {
+  incomingCost?: InstallmentIncomingCost | null;
+  onSendToCreditLedger?: (payload: InstallmentToLedgerPayload) => void;
+} = {}) {
   // اطلاعات فروش قسطی
   const [costPrice, setCostPrice] = useState('۲۰٬۰۰۰٬۰۰۰');
+  const [productLabel, setProductLabel] = useState('');
+  const [appliedIncomingId, setAppliedIncomingId] = useState<string | null>(null);
+  if (incomingCost && incomingCost.id !== appliedIncomingId) {
+    setAppliedIncomingId(incomingCost.id);
+    setCostPrice(groupFaDigits(String(Math.round(incomingCost.unitCost))));
+    setProductLabel(incomingCost.name);
+  }
   const [targetProfitPct, setTargetProfitPct] = useState('۲۰');
   const [downMode, setDownMode] = useState<DownPaymentMode>('percent');
   const [downValue, setDownValue] = useState('۳۰');
@@ -124,6 +151,8 @@ export function InstallmentSalesCalculator() {
   // تنظیمات پیشرفته (رفع خطاهای اکسل)
   const [delayMonths, setDelayMonths] = useState('۱');
   const [extraRiskPct, setExtraRiskPct] = useState('۰');
+  const [defaultProbPct, setDefaultProbPct] = useState('۰');
+  const [recoveryRatePct, setRecoveryRatePct] = useState('۰');
   const [roundStep, setRoundStep] = useState<InstallmentRoundStep>('auto');
 
   // اسنپ‌پی و فروش اعتباری (BNPL)
@@ -140,6 +169,8 @@ export function InstallmentSalesCalculator() {
         installmentCount: Math.max(1, Math.min(60, numOr(installmentCount) || 1)),
         annualInflationPercent: numOr(annualInflationPct),
         extraRiskAnnualPercent: numOr(extraRiskPct),
+        defaultProbabilityPercent: numOr(defaultProbPct),
+        recoveryRatePercent: numOr(recoveryRatePct),
         firstInstallmentDelayMonths: Math.max(0, numOr(delayMonths)),
         firstInstallmentJalali: firstDateJalali,
         roundStep
@@ -152,6 +183,8 @@ export function InstallmentSalesCalculator() {
       installmentCount,
       annualInflationPct,
       extraRiskPct,
+      defaultProbPct,
+      recoveryRatePct,
       delayMonths,
       firstDateJalali,
       roundStep
@@ -246,8 +279,14 @@ export function InstallmentSalesCalculator() {
               <Field label="فاصله تا اولین قسط" hint="۱ = یک ماه بعد، ۰ = هم‌زمان">
                 <FaTomanInput value={delayMonths} onChange={setDelayMonths} suffix="ماه" />
               </Field>
-              <Field label="درصد احتیاط (بدحسابی / هزینه مالی)" hint="درصد سالانه">
+              <Field label="درصد احتیاط (هزینه مالی)" hint="درصد سالانه">
                 <FaPctInput value={extraRiskPct} onChange={setExtraRiskPct} />
+              </Field>
+              <Field label="احتمال نکول سالانه (PD)" hint="اختیاری · ۰ تا ۱۰۰٪">
+                <FaPctInput value={defaultProbPct} onChange={setDefaultProbPct} />
+              </Field>
+              <Field label="نرخ بازیابی مطالبات" hint="اختیاری · ۰ تا ۱۰۰٪">
+                <FaPctInput value={recoveryRatePct} onChange={setRecoveryRatePct} />
               </Field>
             </div>
             <div className="space-y-1.5">
@@ -341,10 +380,36 @@ export function InstallmentSalesCalculator() {
           <Metric
             label="افت ماهانه ارزش پول (تنزیل)"
             value={<bdi dir="ltr" className="num-ltr">{faPct(plan.monthlyDiscountRatePercent, 2)}</bdi>}
-            sub={`معادل سالانه: ${faPct(plan.effectiveAnnualDiscountPercent, 1)}`}
+            sub={
+              plan.expectedCreditLossAnnualPercent > 0
+                ? `سالانه: ${faPct(plan.effectiveAnnualDiscountPercent, 1)} · زیان اعتباری: ${faPct(plan.expectedCreditLossAnnualPercent, 1)}`
+                : `معادل سالانه: ${faPct(plan.effectiveAnnualDiscountPercent, 1)}`
+            }
           />
         </MetricGrid>
       </ResultHero>
+
+      {onSendToCreditLedger && (
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() =>
+              onSendToCreditLedger({
+                description: productLabel
+                  ? `فروش قسطی ${productLabel}`
+                  : `فروش قسطی (${toFaDigits(plan.schedule.length)} قسط)`,
+                invoiceAmount: plan.totalNominalReceived,
+                paidAmount: plan.downPaymentAmount,
+                followUpDate: plan.schedule[0]?.jalaliDate ?? undefined
+              })
+            }
+          >
+            ارسال پیش‌نویس به «۴. دفتر نسیه و چک»
+          </Button>
+        </div>
+      )}
 
       {/* مقایسه: فروش قسطی بی‌کارمزد به همان قیمت نقد */}
       <Surface className="space-y-3 p-4 md:p-5">

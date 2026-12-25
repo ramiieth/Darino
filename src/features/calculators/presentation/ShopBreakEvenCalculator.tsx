@@ -13,7 +13,7 @@ import { StatusDot } from '@/shared/components/ui/Badge';
 import { useUsdRate } from '@/shared/store/usdtStore';
 import { fmtRelativeAge, fmtTomanAmount, fmtUSD, toEnDigits, toFaDigits } from '@/shared/utils/formatters';
 import { cn } from '@/shared/lib/cn';
-import { calcShopBreakEven, presetTargetRate, SHOP_FX_PRESETS } from '@/features/calculators/domain';
+import { calcCapitalAlternativeBenchmark, calcShopBreakEven, calcThreeTierBreakEven, DEFAULT_CURRENT_USD_RATE, DEFAULT_LAST_YEAR_USD_RATE, DEFAULT_OPERATING_DAYS_PER_MONTH, DEFAULT_OWNER_LABOR_MONTHLY, marginToMarkupPercent, presetTargetRate, SHOP_FX_PRESETS } from '@/features/calculators/domain';
 import { CalcShell, ResultPlaceholder } from './StatCard';
 import { numOr } from './parse';
 
@@ -64,7 +64,14 @@ function ResultCard({ icon, title, children, tone }: { icon: ReactNode; title: s
   );
 }
 
-export function ShopBreakEvenCalculator() {
+export interface BreakEvenHandoff {
+  monthlyFixedCosts?: number;
+  grossMarginPercent?: number;
+  monthlyRevenue?: number;
+  averageOrderValue?: number;
+}
+
+export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHandoff | null } = {}) {
   const live = useUsdRate();
   const [inventory, setInventory] = useState('3,000,000,000');
   const [buyRate, setBuyRate] = useState('108,800');
@@ -76,6 +83,38 @@ export function ShopBreakEvenCalculator() {
   const [credit, setCredit] = useState<CreditRatio>('30');
   const [creditCost, setCreditCost] = useState('42');
   const [actualSales, setActualSales] = useState('800,000,000');
+  const [monthlyDep, setMonthlyDep] = useState('10,000,000');
+  const [ownerLabor, setOwnerLabor] = useState(DEFAULT_OWNER_LABOR_MONTHLY.toLocaleString('en-US'));
+  const [ownerIncluded, setOwnerIncluded] = useState(false);
+  const [operatingDays, setOperatingDays] = useState(String(DEFAULT_OPERATING_DAYS_PER_MONTH));
+  const [avgOrderVal, setAvgOrderVal] = useState('');
+  const [benchLastUsd, setBenchLastUsd] = useState(DEFAULT_LAST_YEAR_USD_RATE.toLocaleString('en-US'));
+  const [benchCurrentUsd, setBenchCurrentUsd] = useState(DEFAULT_CURRENT_USD_RATE.toLocaleString('en-US'));
+  const [benchDecorPaid, setBenchDecorPaid] = useState('200,000,000');
+  const [benchDecorRecoverable, setBenchDecorRecoverable] = useState('60,000,000');
+  const [benchGoldBuy, setBenchGoldBuy] = useState('6,000,000');
+  const [benchGoldNow, setBenchGoldNow] = useState('12,000,000');
+  const [appliedIncomingKey, setAppliedIncomingKey] = useState<string | null>(null);
+
+  if (incoming) {
+    const key = `${incoming.monthlyFixedCosts ?? ''}-${incoming.grossMarginPercent ?? ''}-${incoming.monthlyRevenue ?? ''}`;
+    if (key !== appliedIncomingKey) {
+      setAppliedIncomingKey(key);
+      if (incoming.monthlyFixedCosts && incoming.monthlyFixedCosts > 0) {
+        setRent(Math.round(incoming.monthlyFixedCosts).toLocaleString('en-US'));
+        setOpex('0');
+      }
+      if (incoming.grossMarginPercent && incoming.grossMarginPercent > 0) {
+        setMargin(String(Number(incoming.grossMarginPercent.toFixed(1))));
+      }
+      if (incoming.monthlyRevenue && incoming.monthlyRevenue > 0) {
+        setActualSales(Math.round(incoming.monthlyRevenue).toLocaleString('en-US'));
+      }
+      if (incoming.averageOrderValue && incoming.averageOrderValue > 0) {
+        setAvgOrderVal(Math.round(incoming.averageOrderValue).toLocaleString('en-US'));
+      }
+    }
+  }
 
   const buy = numOr(buyRate);
   const result = useMemo(
@@ -146,7 +185,14 @@ export function ShopBreakEvenCalculator() {
         </div>
         {result && <p className="mt-1.5 text-xs text-muted">رشد دلار نسبت به روز خرید: <span className="font-semibold text-ink">{faPct(result.fxGrowthPercent)}</span></p>}
       </div>
-      <Field label="چند درصد سود روی فروش می‌کشی؟ (قبل از اجاره)">
+      <Field
+        label="حاشیه سود ناخالص روی فروش (٪)"
+        hint={
+          marginToMarkupPercent(numOr(margin)) !== null
+            ? `معادل ${faPct(marginToMarkupPercent(numOr(margin))!, 1)} مارکاپ روی قیمت خرید`
+            : undefined
+        }
+      >
         <Input dir="ltr" inputMode="decimal" value={margin} onChange={(e) => setMargin(e.target.value)} suffix="٪" />
       </Field>
       <div className="space-y-2">
@@ -263,6 +309,139 @@ export function ShopBreakEvenCalculator() {
           </div>
         )}
       </ResultCard>
+      {/* کارت ۵: نقطه سربه‌سر ۳ سطحی (نقدی / حسابداری / اقتصادی) */}
+      {(() => {
+        const threeTier = calcThreeTierBreakEven({
+          monthlyCashFixedCosts: numOr(rent) + numOr(opex),
+          monthlyDepreciation: numOr(monthlyDep),
+          ownerLaborOpportunityMonthly: numOr(ownerLabor),
+          ownerSalaryAlreadyIncludedInFixed: ownerIncluded,
+          grossMarginPercent: numOr(margin),
+          operatingDaysPerMonth: numOr(operatingDays) || DEFAULT_OPERATING_DAYS_PER_MONTH,
+          averageOrderValue: numOr(avgOrderVal)
+        });
+        const benchmark = calcCapitalAlternativeBenchmark({
+          currentUsdRate: numOr(benchCurrentUsd) || DEFAULT_CURRENT_USD_RATE,
+          currentGold18kPricePerGram: numOr(benchGoldNow),
+          items: [
+            {
+              id: 'dep',
+              name: 'ودیعه / پول پیش مغازه',
+              category: 'deposit',
+              paidAmount: numOr(deposit),
+              currentValue: numOr(deposit),
+              recoverableValue: numOr(deposit),
+              usdRateAtPayment: numOr(benchLastUsd) || DEFAULT_LAST_YEAR_USD_RATE,
+              gold18kPricePerGramAtPayment: numOr(benchGoldBuy)
+            },
+            {
+              id: 'decor',
+              name: 'دکور، کولر و تجهیزات',
+              category: 'decor',
+              paidAmount: numOr(benchDecorPaid),
+              currentValue: numOr(benchDecorRecoverable),
+              recoverableValue: numOr(benchDecorRecoverable),
+              usdRateAtPayment: numOr(benchLastUsd) || DEFAULT_LAST_YEAR_USD_RATE,
+              gold18kPricePerGramAtPayment: numOr(benchGoldBuy)
+            }
+          ]
+        });
+        return (
+          <>
+            <ResultCard icon={<TrendingUp aria-hidden />} title="نقطه سربه‌سر ۳ سطحی (نقدی، حسابداری و اقتصادی)">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                <Field label="استهلاک ماهانه دکور و تجهیزات">
+                  <TomanInput value={monthlyDep} onChange={setMonthlyDep} />
+                </Field>
+                <Field label="دستمزد فرصت مالک در ماه">
+                  <TomanInput value={ownerLabor} onChange={setOwnerLabor} />
+                </Field>
+                <Field label="روز کاری در ماه">
+                  <Input
+                    dir="ltr"
+                    inputMode="numeric"
+                    value={operatingDays}
+                    onChange={(e) => setOperatingDays(groupDigits(e.target.value))}
+                    suffix="روز"
+                  />
+                </Field>
+                <Field label="میانگین هر سفارش (اختیاری)">
+                  <TomanInput value={avgOrderVal} onChange={setAvgOrderVal} />
+                </Field>
+              </div>
+              <label className="flex cursor-pointer items-center gap-2 text-xs text-muted">
+                <input
+                  type="checkbox"
+                  checked={ownerIncluded}
+                  onChange={(e) => setOwnerIncluded(e.target.checked)}
+                  className="h-4 w-4 rounded border-divider accent-accent"
+                />
+                حقوق مالک قبلاً در هزینه‌های جاری/ثابت لحاظ شده (جلوگیری از دوباره‌شماری)
+              </label>
+              {threeTier.warning && <Notice tone="warn">{threeTier.warning}</Notice>}
+              <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
+                <Metric
+                  label="۱. سربه‌سر نقدی (بقا)"
+                  value={toman(threeTier.cash.monthlyRequiredSales)}
+                  sub={`روزانه: ${toman(threeTier.cash.dailyRequiredSales)}${threeTier.cash.monthlyRequiredOrders !== null ? ` · ${toFaDigits(Math.ceil(threeTier.cash.monthlyRequiredOrders))} سفارش` : ''}`}
+                />
+                <Metric
+                  label="۲. سربه‌سر حسابداری"
+                  value={toman(threeTier.accounting.monthlyRequiredSales)}
+                  sub={`با استهلاک · روزانه: ${toman(threeTier.accounting.dailyRequiredSales)}`}
+                />
+                <Metric
+                  label="۳. سربه‌سر اقتصادی"
+                  value={<span className="text-accent">{toman(threeTier.economic.monthlyRequiredSales)}</span>}
+                  sub={`با ارزش کار مالک · روزانه: ${toman(threeTier.economic.dailyRequiredSales)}`}
+                />
+              </MetricGrid>
+            </ResultCard>
+
+            <ResultCard icon={<Landmark aria-hidden />} title="بنچمارک تجمعی سرمایه اولیه (در برابر دلار و طلای ۱۸ عیار)">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                <Field label="دلار زمان پرداخت سرمایه">
+                  <TomanInput value={benchLastUsd} onChange={setBenchLastUsd} />
+                </Field>
+                <Field label="دلار امروز (ارزیابی)">
+                  <TomanInput value={benchCurrentUsd} onChange={setBenchCurrentUsd} />
+                </Field>
+                <Field label="طلای ۱۸ عیار زمان پرداخت (هر گرم)">
+                  <TomanInput value={benchGoldBuy} onChange={setBenchGoldBuy} />
+                </Field>
+                <Field label="طلای ۱۸ عیار امروز (هر گرم)">
+                  <TomanInput value={benchGoldNow} onChange={setBenchGoldNow} />
+                </Field>
+                <Field label="هزینه دکور و تجهیزات (پرداختی)">
+                  <TomanInput value={benchDecorPaid} onChange={setBenchDecorPaid} />
+                </Field>
+                <Field label="ارزش قابل بازیابی دکور و تجهیزات">
+                  <TomanInput value={benchDecorRecoverable} onChange={setBenchDecorRecoverable} />
+                </Field>
+              </div>
+              <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
+                <Metric
+                  label="اصل قابل بازیابی (ودیعه + تجهیزات)"
+                  value={toman(benchmark.totalRecoverablePrincipal)}
+                  sub={`هزینه غیرقابل‌بازیابی: ${toman(benchmark.unrecoverableSunkCost)}`}
+                />
+                <Metric
+                  label="ارزش معادل امروز در سناریوی دلار"
+                  value={toman(benchmark.totalUsdValueTodayToman)}
+                  sub={`شکاف: ${toman(benchmark.usdNetGapToman)}`}
+                />
+                <Metric
+                  label="ارزش معادل امروز در سناریوی طلای ۱۸"
+                  value={toman(benchmark.totalGoldValueTodayToman)}
+                  sub={`شکاف: ${toman(benchmark.goldNetGapToman)}`}
+                />
+              </MetricGrid>
+              <Notice tone="neutral">{benchmark.separationNote}</Notice>
+            </ResultCard>
+          </>
+        );
+      })()}
+
       <p className="flex items-center gap-1.5 text-xs text-muted">
         <Store aria-hidden className="h-3.5 w-3.5" />
         کل سرمایهٔ دلاری روز اول (جنس + پیش): {fmtUSD(r.totalInitialUSD)}

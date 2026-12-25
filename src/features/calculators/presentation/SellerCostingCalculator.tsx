@@ -123,7 +123,20 @@ function loadInitialState(): PersistedSellerCostingState {
   }
 }
 
-export function SellerCostingCalculator() {
+export interface SellerCostingHandoffItem {
+  id: string;
+  name: string;
+  unitCost: number;
+  suggestedPrice?: number;
+}
+
+export function SellerCostingCalculator({
+  onSendToPricing,
+  onSendToInstallment
+}: {
+  onSendToPricing?: (item: SellerCostingHandoffItem) => void;
+  onSendToInstallment?: (item: SellerCostingHandoffItem) => void;
+} = {}) {
   const initial = useMemo(() => loadInitialState(), []);
   const [roundStep, setRoundStep] = useState<number>(initial.roundStep);
   const [products, setProducts] = useState<SellerCostingProductInput[]>(initial.products);
@@ -149,6 +162,7 @@ export function SellerCostingCalculator() {
   const [newOtherCosts, setNewOtherCosts] = useState('۰');
   const [newPurchaseDiscount, setNewPurchaseDiscount] = useState('۰');
   const [newProfitPct, setNewProfitPct] = useState('۳۰');
+  const [newReplacementCost, setNewReplacementCost] = useState('');
 
   useEffect(() => {
     try {
@@ -229,7 +243,8 @@ export function SellerCostingCalculator() {
         shippingCost: numOr(newShippingCost),
         otherCosts: numOr(newOtherCosts),
         purchaseDiscount: numOr(newPurchaseDiscount),
-        desiredProfitPercent: numOr(newProfitPct)
+        desiredProfitPercent: numOr(newProfitPct),
+        ...(numOr(newReplacementCost) > 0 ? { replacementUnitCost: numOr(newReplacementCost) } : {})
       }
     ]);
     setNewName('');
@@ -240,6 +255,7 @@ export function SellerCostingCalculator() {
     setNewOtherCosts('۰');
     setNewPurchaseDiscount('۰');
     setNewProfitPct('۳۰');
+    setNewReplacementCost('');
     setShowAddForm(false);
   }
 
@@ -343,7 +359,7 @@ export function SellerCostingCalculator() {
                   suffix="عدد"
                 />
               </Field>
-              <Field label="هزینه حمل (کل سفارش)">
+              <Field label="هزینه حمل ورودی (کل سفارش)" hint="جدا از ارسال به مشتری">
                 <Input
                   dir="ltr"
                   inputMode="numeric"
@@ -377,6 +393,16 @@ export function SellerCostingCalculator() {
                   value={newProfitPct}
                   onChange={(e) => setNewProfitPct(groupFaDecimal(e.target.value))}
                   suffix="٪"
+                />
+              </Field>
+              <Field label="بهای جایگزینی روز (اختیاری)" hint="اگر وارد شود مبنای قیمت‌گذاری می‌شود">
+                <Input
+                  dir="ltr"
+                  inputMode="numeric"
+                  value={newReplacementCost}
+                  placeholder="اختیاری"
+                  onChange={(e) => setNewReplacementCost(groupFaDigits(e.target.value))}
+                  suffix="تومان"
                 />
               </Field>
             </div>
@@ -485,12 +511,12 @@ export function SellerCostingCalculator() {
                   {!row.isValid ? (
                     <Notice tone="error">{row.errorReason}</Notice>
                   ) : (
-                    <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-[11px]">
-                      <div>
+                    <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-[10px]">
+                      <div className="min-w-0">
                         <p className="text-muted">هزینه واقعی هر واحد</p>
-                        <p className="font-bold text-ink">{tomanExact(row.roundedUnitCost)}</p>
+                        <p className="whitespace-nowrap font-bold text-ink">{tomanExact(row.roundedUnitCost)}</p>
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-muted">حمل و جانبی / تخفیف</p>
                         <p className="whitespace-nowrap font-semibold text-muted">+{tomanExact(row.shippingCost + row.otherCosts)}</p>
                         {row.purchaseDiscount > 0 && (
@@ -498,13 +524,59 @@ export function SellerCostingCalculator() {
                         )}
                       </div>
                       <div className="col-span-2 rounded-lg bg-accent/10 p-2">
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-1">
                           <span className="font-bold text-accent">حداقل قیمت فروش</span>
-                          <Badge tone="neutral">سود واقعی {faPct(row.actualMarkupPercent, 1)}</Badge>
+                          <div className="flex flex-wrap gap-1">
+                            {row.costBasisUsed === 'replacement' && <Badge tone="warn">مبنا: جایگزینی</Badge>}
+                            <Badge tone="neutral">سود واقعی {faPct(row.actualMarkupPercent, 1)}</Badge>
+                          </div>
                         </div>
                         <p className="mt-1 text-sm font-extrabold text-accent">
                           {tomanExact(row.minSellingPrice)}
                         </p>
+                        {(onSendToPricing || onSendToInstallment) && (
+                          <div className="mt-2 flex flex-wrap gap-1.5">
+                            {onSendToPricing && (
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() =>
+                                  onSendToPricing({
+                                    id: `${row.id}-${Date.now()}`,
+                                    name: row.name,
+                                    unitCost:
+                                      row.costBasisUsed === 'replacement' && row.replacementUnitCost
+                                        ? row.replacementUnitCost
+                                        : row.roundedUnitCost,
+                                    suggestedPrice: row.minSellingPrice
+                                  })
+                                }
+                              >
+                                ارسال به قیمت‌گذاری
+                              </Button>
+                            )}
+                            {onSendToInstallment && (
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() =>
+                                  onSendToInstallment({
+                                    id: `${row.id}-${Date.now()}`,
+                                    name: row.name,
+                                    unitCost:
+                                      row.costBasisUsed === 'replacement' && row.replacementUnitCost
+                                        ? row.replacementUnitCost
+                                        : row.roundedUnitCost
+                                  })
+                                }
+                              >
+                                ارسال به قسطی
+                              </Button>
+                            )}
+                          </div>
+                        )}
                       </div>
                       <div>
                         <p className="text-muted">سود هر واحد</p>

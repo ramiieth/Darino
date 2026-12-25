@@ -35,12 +35,20 @@ describe('creditLedger domain', () => {
     expect(res.overdueCount).toBe(2);
     expect(res.overdueAmount).toBe(46_000_000);
     expect(res.totalInflationLossSoFar).toBe(7_669_811);
+    expect(res.totalReplacementCostExtraSoFar).toBe(7_669_811);
+    expect(res.totalPurchasingPowerLossSoFar).toBeGreaterThan(0);
+    // کاهش قدرت خرید فعلی (remaining − PV) همیشه از هزینه جایگزینی اضافی کوچک‌تر یا مساوی است
+    expect(res.totalPurchasingPowerLossSoFar).toBeLessThan(res.totalReplacementCostExtraSoFar);
 
     // ردیف ۱ (آقای کریمی): ۹ روز تاخیر و ضرر ۳٬۳۴۱٬۱۱۲
     expect(res.rows[0].remainingAmount).toBe(28_000_000);
     expect(res.rows[0].status).toBe('overdue');
     expect(res.rows[0].daysOverdue).toBe(9);
     expect(res.rows[0].inflationLossSoFar).toBe(3_341_112);
+    expect(res.rows[0].replacementCostExtraSoFar).toBe(3_341_112);
+    expect(res.rows[0].purchasingPowerLossSoFar).toBe(
+      Math.round(res.rows[0].remainingAmount - res.rows[0].realPresentValueToday)
+    );
 
     // صف پیگیری امروز: ۴ فاکتور باز (۹۰ میلیون) به ترتیب بیشترین روز تاخیر
     expect(res.todayFollowUps).toHaveLength(4);

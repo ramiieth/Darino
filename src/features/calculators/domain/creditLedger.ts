@@ -55,8 +55,12 @@ export interface EvaluatedLedgerRow extends CreditLedgerItemInput {
   daysSinceSale: number;
   daysOverdue: number;
   daysUntilDue: number;
-  /** ضرر خواب پول از تاریخ فروش تا تاریخ مبنا (امروز) */
+  /** هزینه جایگزینی اضافی از تاریخ فروش تا امروز (معادل فیلد سازگار قبلی inflationLossSoFar) */
   inflationLossSoFar: number;
+  /** کاهش قدرت خرید فعلی مانده طلب (remainingAmount − realPresentValueToday) */
+  purchasingPowerLossSoFar: number;
+  /** هزینه جایگزینی اضافی برای حفظ همان قدرت خرید تا امروز */
+  replacementCostExtraSoFar: number;
   /** ضرر خواب پول پیش‌بینی‌شده از فروش تا سررسید (یا امروز اگر سررسید گذشته باشد) */
   projectedTotalInflationLoss: number;
   /** ارزش واقعی مانده طلب به پول روز فروش (قدرت خرید فعلی طلب) */
@@ -94,6 +98,10 @@ export interface CreditLedgerResult {
   checkRemainingAmount: number;
   creditRemainingAmount: number;
   totalInflationLossSoFar: number;
+  /** جمع کاهش قدرت خرید فعلی مطالبات باز (remainingAmount − PV) */
+  totalPurchasingPowerLossSoFar: number;
+  /** جمع هزینه جایگزینی اضافی مطالبات باز */
+  totalReplacementCostExtraSoFar: number;
   totalProjectedInflationLoss: number;
   totalRealPresentValueToday: number;
   rows: EvaluatedLedgerRow[];
@@ -295,20 +303,23 @@ export function evaluateCreditLedger(input: CreditLedgerInput): CreditLedgerResu
     const projectedEndSerial = followSerial ? Math.max(todaySerial, followSerial) : todaySerial;
     const projectedDays = saleSerial ? Math.max(0, projectedEndSerial - saleSerial) : 0;
 
-    const inflationLossSoFar =
-      status === 'settled' || status === 'overpaid' || status === 'invalid'
-        ? 0
-        : calcCompoundInflationLoss(remDec, inflRate, daysSinceSale);
+    const isInactive = status === 'settled' || status === 'overpaid' || status === 'invalid';
+    const replacementCostExtraSoFar = isInactive
+      ? 0
+      : calcCompoundInflationLoss(remDec, inflRate, daysSinceSale);
+    const inflationLossSoFar = replacementCostExtraSoFar;
 
-    const projectedTotalInflationLoss =
-      status === 'settled' || status === 'overpaid' || status === 'invalid'
-        ? 0
-        : calcCompoundInflationLoss(remDec, inflRate, projectedDays);
+    const projectedTotalInflationLoss = isInactive
+      ? 0
+      : calcCompoundInflationLoss(remDec, inflRate, projectedDays);
 
-    const realPresentValueToday =
-      status === 'settled' || status === 'overpaid' || status === 'invalid'
-        ? 0
-        : calcPresentValueToday(remDec, inflRate, daysSinceSale);
+    const realPresentValueToday = isInactive
+      ? 0
+      : calcPresentValueToday(remDec, inflRate, daysSinceSale);
+
+    const purchasingPowerLossSoFar = isInactive
+      ? 0
+      : Math.max(0, Math.round(remainingAmount - realPresentValueToday));
 
     return {
       ...item,
@@ -318,6 +329,8 @@ export function evaluateCreditLedger(input: CreditLedgerInput): CreditLedgerResu
       daysOverdue,
       daysUntilDue,
       inflationLossSoFar,
+      purchasingPowerLossSoFar,
+      replacementCostExtraSoFar,
       projectedTotalInflationLoss,
       realPresentValueToday
     };
@@ -336,6 +349,8 @@ export function evaluateCreditLedger(input: CreditLedgerInput): CreditLedgerResu
   let checkRemainingAmount = D(0);
   let creditRemainingAmount = D(0);
   let totalInflationLossSoFar = 0;
+  let totalPurchasingPowerLossSoFar = 0;
+  let totalReplacementCostExtraSoFar = 0;
   let totalProjectedInflationLoss = 0;
   let totalRealPresentValueToday = 0;
 
@@ -358,6 +373,8 @@ export function evaluateCreditLedger(input: CreditLedgerInput): CreditLedgerResu
       bouncedAmount = bouncedAmount.plus(r.remainingAmount);
     }
     totalInflationLossSoFar += r.inflationLossSoFar;
+    totalPurchasingPowerLossSoFar += r.purchasingPowerLossSoFar;
+    totalReplacementCostExtraSoFar += r.replacementCostExtraSoFar;
     totalProjectedInflationLoss += r.projectedTotalInflationLoss;
     totalRealPresentValueToday += r.realPresentValueToday;
   }
@@ -431,6 +448,8 @@ export function evaluateCreditLedger(input: CreditLedgerInput): CreditLedgerResu
     checkRemainingAmount: round12(checkRemainingAmount),
     creditRemainingAmount: round12(creditRemainingAmount),
     totalInflationLossSoFar,
+    totalPurchasingPowerLossSoFar,
+    totalReplacementCostExtraSoFar,
     totalProjectedInflationLoss,
     totalRealPresentValueToday,
     rows,

@@ -33,7 +33,12 @@ describe('محاسبه‌گر سود واقعی فروش و قیمت‌گذار�
     expect(s.currentMarkupPercent).toBeCloseTo(30.4347826, 5);
     expect(s.requiredMarkupPercent).toBeCloseTo(39.3379724, 5);
     expect(s.fixedSharePer100Tomans).toBeCloseTo(13.8888889, 5);
-    expect(s.monthlyBreakEvenSales).toBeCloseTo(707_812_500, 1);
+    // فرمول اصلاح‌شده: هزینه بسته‌بندی/ارسال هر سفارش (۲۶٬۰۰۰٬۰۰۰ / ۹۰۰٬۰۰۰٬۰۰۰) در حاشیه مشارکت (مخرج) لحاظ می‌شود
+    expect(s.monthlyBreakEvenSales).toBeCloseTo(677_710_843.37, 1);
+    expect(s.perOrderVariableShare).toBeCloseTo(26_000_000 / 900_000_000, 6);
+    expect(s.currentGrossMarginPercent).toBeCloseTo(23.333333, 4);
+    expect(s.ordersMissing).toBe(false);
+    expect(s.fixedCostAllocationWarning).toBeNull();
   });
 
   it('قیمت تمام‌شده، ضرر و قیمت پیشنهادی کالا مطابق نمونهٔ اکسل (کابل شارژ تایپ‌سی)', () => {
@@ -82,5 +87,16 @@ describe('محاسبه‌گر سود واقعی فروش و قیمت‌گذار�
     expect(inflated.effectiveCogs).toBe(759_000_000);
     expect(inflated.netProfit).toBeLessThan(0);
     expect(inflated.taxAmount).toBe(0);
+  });
+
+  it('هشدار تخصیص هزینه ثابت هنگام صفر بودن تعداد سفارش در حالت per_order', () => {
+    const s = calcSalesProfitSummary({
+      ...EXCEL_BASE,
+      monthlyOrders: 0,
+      allocationMode: 'per_order'
+    })!;
+    expect(s.ordersMissing).toBe(true);
+    expect(s.fixedCostAllocationWarning).not.toBeNull();
+    expect(s.fixedCostAllocationWarning).toContain('تعداد سفارش');
   });
 });

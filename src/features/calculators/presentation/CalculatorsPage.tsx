@@ -33,10 +33,10 @@ import { HedgeCalculator } from './hedge/HedgeCalculator';
 import { OptionsWizard } from './options/OptionsWizard';
 import { CashSecuredPutCalculator } from './CashSecuredPutCalculator';
 import { PlanWizard } from './plan/PlanWizard';
-import { ShopBreakEvenCalculator } from './ShopBreakEvenCalculator';
-import { SalesProfitCalculator } from './SalesProfitCalculator';
-import { InstallmentSalesCalculator } from './InstallmentSalesCalculator';
-import { CreditLedgerCalculator } from './CreditLedgerCalculator';
+import { ShopBreakEvenCalculator, type BreakEvenHandoff } from './ShopBreakEvenCalculator';
+import { SalesProfitCalculator, type SalesProfitIncomingProduct } from './SalesProfitCalculator';
+import { InstallmentSalesCalculator, type InstallmentIncomingCost } from './InstallmentSalesCalculator';
+import { CreditLedgerCalculator, type CreditLedgerIncomingInstallment } from './CreditLedgerCalculator';
 import { SnappPayCalculator } from './SnappPayCalculator';
 import { SellerCostingCalculator } from './SellerCostingCalculator';
 import { GoldPricingCalculator } from './GoldPricingCalculator';
@@ -79,6 +79,10 @@ export function CalculatorsPage() {
   const [returnsMode, setReturnsMode] = useState<ReturnsMode>('pnl');
   const [optionsMode, setOptionsMode] = useState<OptionsMode>('derive');
   const [businessMode, setBusinessMode] = useState<BusinessMode>('breakeven');
+  const [breakEvenHandoff, setBreakEvenHandoff] = useState<BreakEvenHandoff | null>(null);
+  const [pricingIncoming, setPricingIncoming] = useState<SalesProfitIncomingProduct | null>(null);
+  const [installmentIncoming, setInstallmentIncoming] = useState<InstallmentIncomingCost | null>(null);
+  const [ledgerIncoming, setLedgerIncoming] = useState<CreditLedgerIncomingInstallment | null>(null);
 
   const [opened, setOpened] = useState<Partial<Record<CalcTab, true>>>({ dca: true });
   if (!opened[tab]) setOpened((o) => ({ ...o, [tab]: true }));
@@ -305,22 +309,43 @@ export function CalculatorsPage() {
                 </p>
               </div>
               <div {...hide(businessMode === 'breakeven')}>
-                <ShopBreakEvenCalculator />
+                <ShopBreakEvenCalculator incoming={breakEvenHandoff} />
               </div>
               <div {...hide(businessMode === 'sales-profit')}>
-                <SalesProfitCalculator />
+                <SalesProfitCalculator
+                  incomingProduct={pricingIncoming}
+                  onSendToBreakEven={(payload) => {
+                    setBreakEvenHandoff(payload);
+                    setBusinessMode('breakeven');
+                  }}
+                />
               </div>
               <div {...hide(businessMode === 'installment')}>
-                <InstallmentSalesCalculator />
+                <InstallmentSalesCalculator
+                  incomingCost={installmentIncoming}
+                  onSendToCreditLedger={(payload) => {
+                    setLedgerIncoming({ id: `led-${Date.now()}`, ...payload });
+                    setBusinessMode('credit-ledger');
+                  }}
+                />
               </div>
               <div {...hide(businessMode === 'credit-ledger')}>
-                <CreditLedgerCalculator />
+                <CreditLedgerCalculator incomingInstallment={ledgerIncoming} />
               </div>
               <div {...hide(businessMode === 'snapp-pay')}>
                 <SnappPayCalculator />
               </div>
               <div {...hide(businessMode === 'seller-costing')}>
-                <SellerCostingCalculator />
+                <SellerCostingCalculator
+                  onSendToPricing={(item) => {
+                    setPricingIncoming(item);
+                    setBusinessMode('sales-profit');
+                  }}
+                  onSendToInstallment={(item) => {
+                    setInstallmentIncoming(item);
+                    setBusinessMode('installment');
+                  }}
+                />
               </div>
               <div {...hide(businessMode === 'gold-pricing')}>
                 <GoldPricingCalculator />
