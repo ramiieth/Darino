@@ -372,14 +372,14 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
         title="حداقل فروش لازم برای ضرر نکردن"
         subtitle="در این قسمت می‌بینید برای پوشش هزینه‌های نقدی، حسابداری و اقتصادی، حداقل چقدر باید ماهانه و روزانه فروش داشته باشید."
       >
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
           <Field label="استهلاک ماهانه دکور و تجهیزات" hint="تومان در ماه">
             <TomanInput value={monthlyDep} onChange={setMonthlyDep} />
           </Field>
-          <Field label="ارزش اقتصادی کار صاحب مغازه" hint="تومان در ماه">
+          <Field label="ارزش کار صاحب مغازه" hint="تومان در ماه">
             <TomanInput value={ownerLabor} onChange={setOwnerLabor} />
           </Field>
-          <Field label="تعداد روزهای فعالیت در ماه" hint="برای محاسبه فروش روزانه">
+          <Field label="روزهای فعالیت در ماه" hint="برای محاسبه فروش روزانه">
             <Input
               dir="ltr"
               inputMode="numeric"
@@ -388,7 +388,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
               suffix="روز"
             />
           </Field>
-          <Field label="میانگین مبلغ هر سفارش (اختیاری)" hint="تومان — برای تعداد سفارش">
+          <Field label="میانگین هر سفارش (اختیاری)" hint="تومان — برای تعداد سفارش">
             <TomanInput value={avgOrderVal} onChange={setAvgOrderVal} />
           </Field>
         </div>
@@ -404,7 +404,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
               />
               کل دستمزد صاحب مغازه قبلاً در هزینه‌های جاری ثبت شده است
             </label>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
               {!ownerIncluded && (
                 <Field label="حقوق واقعی پرداختی مالک" hint="فقط مابه‌التفاوت اضافه می‌شود">
                   <TomanInput value={ownerPaidInFixed} onChange={setOwnerPaidInFixed} />
@@ -436,100 +436,124 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
         {threeTier.tierOrderWarning && <Notice tone="warn">{threeTier.tierOrderWarning}</Notice>}
         {threeTier.warning && <Notice tone="warn">{threeTier.warning}</Notice>}
 
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
           {/* سطح ۱: نقدی */}
-          <div className="space-y-2.5 rounded-xl border border-divider/80 bg-surface-2/35 p-3.5">
-            <div>
+          <div className="flex min-w-0 flex-col justify-between gap-2.5 overflow-hidden rounded-2xl border border-white/80 bg-surface-2/35 p-3 dark:border-white/10 sm:p-3.5">
+            <div className="space-y-0.5">
               <p className="text-xs font-extrabold text-ink">۱. سربه‌سر نقدی (بقا)</p>
-              <p className="mt-0.5 text-[11px] leading-5 text-muted">حداقل فروش برای پرداخت هزینه‌های نقدی و جاری مغازه.</p>
+              <p className="text-[10.5px] leading-4 text-muted">پوشش هزینه‌های نقدی و جاری مغازه</p>
             </div>
-            <div className="space-y-1.5 border-t border-divider/60 pt-2.5 text-[11px] sm:text-xs">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                <span className="text-muted">فروش ماهانه لازم</span>
-                <span className="min-w-0 font-bold text-ink">{toman(threeTier.cash.monthlyRequiredSales)}</span>
+            <div className="space-y-2 border-t border-divider/60 pt-2.5">
+              <div>
+                <span className="block text-[10px] text-muted">فروش ماهانه لازم</span>
+                <span className="mt-0.5 block whitespace-nowrap text-[13px] font-extrabold tabular-nums text-ink">
+                  {toman(threeTier.cash.monthlyRequiredSales)}
+                </span>
               </div>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                <span className="text-muted">فروش روزانه لازم</span>
-                <span className="min-w-0 font-semibold text-ink">{toman(threeTier.cash.dailyRequiredSales)}</span>
+              <div>
+                <span className="block text-[10px] text-muted">فروش روزانه لازم</span>
+                <span className="mt-0.5 block whitespace-nowrap text-xs font-bold tabular-nums text-ink">
+                  {toman(threeTier.cash.dailyRequiredSales)}
+                </span>
               </div>
               {threeTier.cash.dailyRequiredOrders !== null && (
-                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                  <span className="text-muted">سفارش روزانه لازم</span>
-                  <span className="min-w-0 font-semibold text-ink">
+                <div>
+                  <span className="block text-[10px] text-muted">سفارش روزانه لازم</span>
+                  <span className="mt-0.5 block text-xs font-semibold tabular-nums text-ink">
                     {toFaDigits(threeTier.cash.dailyRequiredOrders.toFixed(1))} سفارش
                   </span>
                 </div>
               )}
-              <p className="text-[10px] text-muted">فاصله فروش فعلی: {formatGapText(beStatus.gapToCash)}</p>
-              <p className="text-[10px] text-subtle">بر اساس {daysFa} روز فعالیت در ماه</p>
+              <div className="border-t border-divider/50 pt-1.5 text-[10px] leading-4 text-muted">
+                <p>{formatGapText(beStatus.gapToCash)}</p>
+                <p className="text-subtle">مبنا: {daysFa} روز فعالیت</p>
+              </div>
             </div>
           </div>
 
           {/* سطح ۲: حسابداری */}
-          <div className="space-y-2.5 rounded-xl border border-divider/80 bg-surface-2/35 p-3.5">
-            <div>
+          <div className="flex min-w-0 flex-col justify-between gap-2.5 overflow-hidden rounded-2xl border border-white/80 bg-surface-2/35 p-3 dark:border-white/10 sm:p-3.5">
+            <div className="space-y-0.5">
               <p className="text-xs font-extrabold text-ink">۲. سربه‌سر حسابداری</p>
-              <p className="mt-0.5 text-[11px] leading-5 text-muted">حداقل فروش با احتساب هزینه‌های جاری و استهلاک دکور و تجهیزات.</p>
+              <p className="text-[10.5px] leading-4 text-muted">هزینه‌های جاری + استهلاک دکور و تجهیزات</p>
             </div>
-            <div className="space-y-1.5 border-t border-divider/60 pt-2.5 text-[11px] sm:text-xs">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                <span className="text-muted">فروش ماهانه لازم</span>
-                <span className="min-w-0 font-bold text-ink">{toman(threeTier.accounting.monthlyRequiredSales)}</span>
+            <div className="space-y-2 border-t border-divider/60 pt-2.5">
+              <div>
+                <span className="block text-[10px] text-muted">فروش ماهانه لازم</span>
+                <span className="mt-0.5 block whitespace-nowrap text-[13px] font-extrabold tabular-nums text-ink">
+                  {toman(threeTier.accounting.monthlyRequiredSales)}
+                </span>
               </div>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                <span className="text-muted">فروش روزانه لازم</span>
-                <span className="min-w-0 font-semibold text-ink">{toman(threeTier.accounting.dailyRequiredSales)}</span>
+              <div>
+                <span className="block text-[10px] text-muted">فروش روزانه لازم</span>
+                <span className="mt-0.5 block whitespace-nowrap text-xs font-bold tabular-nums text-ink">
+                  {toman(threeTier.accounting.dailyRequiredSales)}
+                </span>
               </div>
               {threeTier.accounting.dailyRequiredOrders !== null && (
-                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                  <span className="text-muted">سفارش روزانه لازم</span>
-                  <span className="min-w-0 font-semibold text-ink">
+                <div>
+                  <span className="block text-[10px] text-muted">سفارش روزانه لازم</span>
+                  <span className="mt-0.5 block text-xs font-semibold tabular-nums text-ink">
                     {toFaDigits(threeTier.accounting.dailyRequiredOrders.toFixed(1))} سفارش
                   </span>
                 </div>
               )}
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[11px]">
-                <span className="text-muted">استهلاک ماهانه</span>
-                <span className="min-w-0 font-semibold text-ink">{toman(numOr(monthlyDep))}</span>
+              <div>
+                <span className="block text-[10px] text-muted">استهلاک ماهانه</span>
+                <span className="mt-0.5 block whitespace-nowrap text-xs font-semibold tabular-nums text-ink">
+                  {toman(numOr(monthlyDep))}
+                </span>
               </div>
-              <p className="text-[10px] text-muted">فاصله فروش فعلی: {formatGapText(beStatus.gapToAccounting)}</p>
+              <p className="border-t border-divider/50 pt-1.5 text-[10px] leading-4 text-muted">
+                {formatGapText(beStatus.gapToAccounting)}
+              </p>
             </div>
           </div>
 
           {/* سطح ۳: اقتصادی */}
-          <div className="space-y-2.5 rounded-xl border border-accent/35 bg-accent/[0.04] p-3.5">
-            <div>
+          <div className="flex min-w-0 flex-col justify-between gap-2.5 overflow-hidden rounded-2xl border border-accent/35 bg-accent/[0.04] p-3 sm:p-3.5">
+            <div className="space-y-0.5">
               <p className="text-xs font-extrabold text-accent">۳. سربه‌سر اقتصادی</p>
-              <p className="mt-0.5 text-[11px] leading-5 text-muted">حداقل فروش با احتساب هزینه‌های جاری، استهلاک، ارزش کار مالک و هزینه فرصت سرمایه.</p>
+              <p className="text-[10.5px] leading-4 text-muted">با احتساب ارزش کار مالک و هزینه فرصت</p>
             </div>
-            <div className="space-y-1.5 border-t border-accent/20 pt-2.5 text-[11px] sm:text-xs">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                <span className="text-muted">فروش ماهانه لازم</span>
-                <span className="min-w-0 font-extrabold text-accent">{toman(threeTier.economic.monthlyRequiredSales)}</span>
+            <div className="space-y-2 border-t border-accent/20 pt-2.5">
+              <div>
+                <span className="block text-[10px] text-muted">فروش ماهانه لازم</span>
+                <span className="mt-0.5 block whitespace-nowrap text-[13px] font-extrabold tabular-nums text-accent">
+                  {toman(threeTier.economic.monthlyRequiredSales)}
+                </span>
               </div>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                <span className="text-muted">فروش روزانه لازم</span>
-                <span className="min-w-0 font-semibold text-ink">{toman(threeTier.economic.dailyRequiredSales)}</span>
+              <div>
+                <span className="block text-[10px] text-muted">فروش روزانه لازم</span>
+                <span className="mt-0.5 block whitespace-nowrap text-xs font-bold tabular-nums text-ink">
+                  {toman(threeTier.economic.dailyRequiredSales)}
+                </span>
               </div>
               {threeTier.economic.dailyRequiredOrders !== null && (
-                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                  <span className="text-muted">سفارش روزانه لازم</span>
-                  <span className="min-w-0 font-semibold text-ink">
+                <div>
+                  <span className="block text-[10px] text-muted">سفارش روزانه لازم</span>
+                  <span className="mt-0.5 block text-xs font-semibold tabular-nums text-ink">
                     {toFaDigits(threeTier.economic.dailyRequiredOrders.toFixed(1))} سفارش
                   </span>
                 </div>
               )}
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[11px]">
-                <span className="text-muted">ارزش کار مالک (افزوده)</span>
-                <span className="min-w-0 font-semibold text-ink">{toman(threeTier.effectiveOwnerLaborMonthly)}</span>
+              <div>
+                <span className="block text-[10px] text-muted">ارزش کار مالک (افزوده)</span>
+                <span className="mt-0.5 block whitespace-nowrap text-xs font-semibold tabular-nums text-ink">
+                  {toman(threeTier.effectiveOwnerLaborMonthly)}
+                </span>
               </div>
               {threeTier.effectiveCapitalOpportunityMonthly > 0 && (
-                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[11px]">
-                  <span className="text-muted">هزینه فرصت سرمایه</span>
-                  <span className="min-w-0 font-semibold text-ink">{toman(threeTier.effectiveCapitalOpportunityMonthly)}</span>
+                <div>
+                  <span className="block text-[10px] text-muted">هزینه فرصت سرمایه</span>
+                  <span className="mt-0.5 block whitespace-nowrap text-xs font-semibold tabular-nums text-ink">
+                    {toman(threeTier.effectiveCapitalOpportunityMonthly)}
+                  </span>
                 </div>
               )}
-              <p className="text-[10px] text-muted">فاصله فروش فعلی: {formatGapText(beStatus.gapToEconomic)}</p>
+              <p className="border-t border-accent/15 pt-1.5 text-[10px] leading-4 text-muted">
+                {formatGapText(beStatus.gapToEconomic)}
+              </p>
             </div>
           </div>
         </div>
