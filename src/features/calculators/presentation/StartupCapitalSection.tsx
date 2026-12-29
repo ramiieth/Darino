@@ -447,31 +447,31 @@ export function StartupCapitalSection({
   };
 
   return (
-    <Surface className="space-y-4 p-4 md:p-5">
-      <div className="space-y-1">
-        <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
-          <Landmark className="h-4 w-4 text-accent" aria-hidden />
+    <Surface className="space-y-3 rounded-2xl border border-white/80 bg-card/75 p-3 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70 sm:space-y-4 sm:p-4 md:p-5">
+      <div className="space-y-0.5">
+        <h3 className="flex items-center gap-1.5 text-xs font-bold text-ink sm:text-sm">
+          <Landmark className="h-4 w-4 shrink-0 text-accent" aria-hidden />
           کل سرمایه‌گذاری و هزینه راه‌اندازی کسب‌وکار
         </h3>
-        <p className="text-xs leading-6 text-muted">
-          تمام پرداخت‌های شروع کار (پول پیش، موجودی اولیه، دکور، تجهیزات، حمل اولیه، مجوزها و هزینه‌های پنهان) را با تاریخ و نرخ دلار/طلای همان روز ثبت کنید تا سرمایه قابل بازیابی، هزینه‌های مصرف‌شده و مقایسه با دلار و طلا دقیق محاسبه شود.
+        <p className="text-[10.5px] leading-5 text-muted sm:text-xs">
+          پرداخت‌های شروع کار را با نرخ دلار و طلای همان روز ثبت کنید تا سرمایه قابل بازیابی، هزینه‌های مصرف‌شده و مقایسه با دلار و طلا دقیق محاسبه شود.
         </p>
       </div>
 
-      {/* نرخ‌های مرجع امروز و دکور پایه */}
+      {/* نرخ‌های مرجع امروز و پایه */}
       <div className="grid grid-cols-1 items-end gap-2.5 sm:grid-cols-2">
         <Field
-          label="قیمت فعلی دلار"
-          hint="برای ارزیابی امروز"
+          label="قیمت فعلی دلار (زنده)"
+          hint="برای ارزیابی امروز؛ قابل ویرایش دستی"
           labelAside={
             liveUsdRate !== null ? (
               <button
                 type="button"
                 onClick={() => onChangeCurrentUsd(Math.round(liveUsdRate).toLocaleString('en-US'))}
-                className="flex items-center gap-1 rounded-control px-1.5 py-0.5 text-2xs font-semibold text-accent hover:bg-accent-soft"
+                className="flex items-center gap-1 rounded-control px-1.5 py-0.5 text-[10px] font-semibold text-accent hover:bg-accent-soft"
               >
                 <Zap aria-hidden className="h-3 w-3" />
-                نرخ زنده
+                اعمال زنده
               </button>
             ) : undefined
           }
@@ -480,24 +480,27 @@ export function StartupCapitalSection({
             dir="ltr"
             inputMode="numeric"
             value={currentUsdRate}
+            placeholder={liveUsdRate !== null ? `زنده: ${Math.round(liveUsdRate).toLocaleString('en-US')}` : 'نرخ روز دلار'}
             onChange={(e) => onChangeCurrentUsd(groupDigits(e.target.value))}
             suffix="تومان"
           />
         </Field>
-        <Field label="قیمت فعلی طلای ۱۸ عیار (گرم)" hint="برای ارزیابی امروز">
+        <Field label="قیمت فعلی طلای ۱۸ عیار (گرم)" hint="برای ارزیابی امروز؛ قابل ویرایش دستی">
           <Input
             dir="ltr"
             inputMode="numeric"
             value={goldNowRate}
+            placeholder="قیمت امروز هر گرم"
             onChange={(e) => onChangeGoldNow(groupDigits(e.target.value))}
             suffix="تومان"
           />
         </Field>
-        <Field label="طلای ۱۸ عیار زمان پرداخت پایه" hint="پیش‌فرض برای اقلام اولیه">
+        <Field label="طلای ۱۸ عیار زمان خرید (پایه)" hint="وارد کردن دستی برای اقلام اولیه">
           <Input
             dir="ltr"
             inputMode="numeric"
             value={goldBuyRate}
+            placeholder="مثلاً نرخ زمان خرید"
             onChange={(e) => onChangeGoldBuy(groupDigits(e.target.value))}
             suffix="تومان"
           />
@@ -638,37 +641,41 @@ export function StartupCapitalSection({
               return (
                 <div
                   key={row.id}
-                  className="space-y-2 rounded-xl border border-divider/75 bg-surface-2/25 p-3 text-xs"
+                  className="space-y-2 rounded-xl border border-white/80 bg-surface-2/25 p-2.5 text-[11px] dark:border-white/10 sm:p-3 sm:text-xs"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="space-y-1.5">
                     <Input
                       aria-label="عنوان هزینه یا سرمایه‌گذاری"
                       value={row.name}
                       onChange={(e) => updateRow(row.id, { name: e.target.value })}
-                      className="flex-1 font-semibold"
+                      className="h-9 w-full text-xs font-semibold sm:text-[13px]"
+                      placeholder="عنوان هزینه یا سرمایه‌گذاری"
                     />
-                    <select
-                      aria-label="ماهیت اقتصادی"
-                      value={row.nature}
-                      onChange={(e) => updateRow(row.id, { nature: e.target.value as CapitalNature })}
-                      className="h-9 rounded-lg border border-divider bg-card px-2 text-[11px] text-ink outline-none"
-                    >
-                      {(Object.keys(NATURE_LABELS) as CapitalNature[]).map((k) => (
-                        <option key={k} value={k}>
-                          {NATURE_LABELS[k]}
-                        </option>
-                      ))}
-                    </select>
-                    {rows.length > 1 && (
-                      <button
-                        type="button"
-                        aria-label={`حذف ${row.name}`}
-                        onClick={() => removeRow(row.id)}
-                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-loss/10 hover:text-negative"
+                    <div className="flex items-center gap-2">
+                      <select
+                        aria-label="ماهیت اقتصادی"
+                        value={row.nature}
+                        onChange={(e) => updateRow(row.id, { nature: e.target.value as CapitalNature })}
+                        className="h-8 min-w-0 flex-1 rounded-lg border border-divider bg-card px-2 text-[10.5px] text-ink outline-none sm:text-[11px]"
                       >
-                        <Trash2 className="h-4 w-4" aria-hidden />
-                      </button>
-                    )}
+                        {(Object.keys(NATURE_LABELS) as CapitalNature[]).map((k) => (
+                          <option key={k} value={k}>
+                            {NATURE_LABELS[k]}
+                          </option>
+                        ))}
+                      </select>
+                      {rows.length > 1 && (
+                        <button
+                          type="button"
+                          aria-label={`حذف ${row.name}`}
+                          onClick={() => removeRow(row.id)}
+                          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-divider/70 bg-card/80 px-2 text-[10.5px] text-muted hover:border-negative/40 hover:bg-loss/10 hover:text-negative"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden />
+                          <span>حذف</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
                   <div className="grid grid-cols-1 items-end gap-2.5 sm:grid-cols-2">
                     <Field label="مبلغ پرداختی (تومان)">
