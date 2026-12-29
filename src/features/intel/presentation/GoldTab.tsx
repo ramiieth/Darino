@@ -87,16 +87,20 @@ const HISTORY_CACHE_KEY = 'darino:iran-gold-history18k:v1';
 
 type SectionTab = 'market' | 'online' | 'jewelry' | 'etf';
 
+/* استایل ظریف با حاشیه سفید خیلی نازک و بدون حس کاشی تو در تو */
+const HAIRLINE_CARD =
+  'rounded-2xl border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70';
+
 const GOLD_TABS: readonly {
   id: SectionTab;
   label: string;
   sub: string;
   icon: ReactNode;
 }[] = [
-  { id: 'market', label: 'بازار، تاریخچه و اسنپ‌شات', sub: 'نرخ زنده، حباب و روند', icon: <TrendingUp aria-hidden className="h-4 w-4" /> },
-  { id: 'online', label: 'خرید طلای آنلاین', sub: 'ملی‌گلد، میلی، وال‌گلد، دریک', icon: <Smartphone aria-hidden className="h-4 w-4" /> },
-  { id: 'jewelry', label: 'طلای زینتی و مقایسه', sub: 'فاکتور، بازخرید و مقایسه', icon: <Gem aria-hidden className="h-4 w-4" /> },
-  { id: 'etf', label: 'صندوق‌های طلا', sub: 'عیار، مثقال، لوتوس و…', icon: <Landmark aria-hidden className="h-4 w-4" /> }
+  { id: 'market', label: 'بازار و روند', sub: 'نرخ و حباب', icon: <TrendingUp aria-hidden className="h-3.5 w-3.5" /> },
+  { id: 'online', label: 'خرید طلای آنلاین', sub: 'ملی‌گلد، میلی و…', icon: <Smartphone aria-hidden className="h-3.5 w-3.5" /> },
+  { id: 'jewelry', label: 'طلای زینتی و مقایسه', sub: 'فاکتور و بازخرید', icon: <Gem aria-hidden className="h-3.5 w-3.5" /> },
+  { id: 'etf', label: 'صندوق‌های طلا', sub: 'عیار، مثقال، لوتوس', icon: <Landmark aria-hidden className="h-3.5 w-3.5" /> }
 ];
 
 const QUICK_WEIGHTS = [0.5, 1, 3, 5, 10] as const;
@@ -235,8 +239,32 @@ const fmtToman = (v: number | null | undefined, signed = false): string => {
   const r = Math.round(v);
   const abs = Math.abs(r).toLocaleString('en-US');
   const prefix = r > 0 && signed ? '+' : r < 0 ? '-' : '';
-  return `${RLI}${LRI}${prefix}${toFaDigits(abs)}${PDI} تومان${PDI}`;
+  return `${RLI}${LRI}${prefix}${toFaDigits(abs)}${PDI}\u00A0تومان${PDI}`;
 };
+
+/** نمایش تک‌خطی مبلغ با واحد تومان کوچک‌تر تا هیچ‌وقت پایین نیفتد */
+function TomanInline({
+  value,
+  signed = false,
+  className
+}: {
+  value: number | null | undefined;
+  signed?: boolean;
+  className?: string;
+}) {
+  if (value == null || !Number.isFinite(value)) return <span className={className}>—</span>;
+  const r = Math.round(value);
+  const abs = Math.abs(r).toLocaleString('en-US');
+  const prefix = r > 0 && signed ? '+' : r < 0 ? '-' : '';
+  return (
+    <span dir="rtl" className={cn('inline-flex items-baseline gap-1 whitespace-nowrap tabular-nums', className)}>
+      <bdi dir="ltr" className="num-ltr">
+        {LRI}{prefix}{toFaDigits(abs)}{PDI}
+      </bdi>
+      <span className="text-[0.68em] font-semibold opacity-70">تومان</span>
+    </span>
+  );
+}
 
 const fmtPct = (v: number | null | undefined, digits = 2, signed = true): string => {
   if (v == null || !Number.isFinite(v)) return '—';
@@ -377,41 +405,42 @@ export function GoldTab() {
   );
 
   return (
-    <div className="space-y-5">
-      {/* کارت کانونی: قیمت روز طلای ۱۸ عیار + نشان شمش دارینو + شاخص‌های ۷/۳۰/۶۰ روزه و اسنپ‌شات */}
-      <Surface variant="focal" className="relative overflow-hidden border-divider">
-        <div className="h-[3px] w-full bg-gradient-to-l from-accent via-accent/65 to-gold/55" aria-hidden />
+    <div className="space-y-3 sm:space-y-4">
+      {/* هیرو سبک و بدون کاشی تو در تو با حاشیه سفید ظریف */}
+      <section className={cn('relative overflow-hidden', HAIRLINE_CARD)}>
+        <div className="h-[2px] w-full bg-gradient-to-l from-accent/90 via-accent/45 to-gold/45" aria-hidden />
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-16 start-8 h-44 w-72 rounded-full bg-accent/[0.07] blur-3xl"
+          className="pointer-events-none absolute -top-14 start-8 h-36 w-64 rounded-full bg-accent/[0.06] blur-3xl"
         />
-        <div className="relative space-y-4 p-4 sm:p-5">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex min-w-0 flex-1 items-start gap-3">
-              <GoldBullionEmblem size="lg" />
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                  <span className="text-xs font-extrabold text-muted">
-                    قیمت روز هر گرم طلای ۱۸ عیار
+        <div className="relative space-y-2.5 p-3 sm:space-y-3.5 sm:p-4">
+          {/* ردیف عنوان + وضعیت + دکمه به‌روزرسانی کوچک و مرتب */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2">
+              <GoldBullionEmblem size="md" className="shrink-0" />
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="whitespace-nowrap text-[11px] font-bold text-muted sm:text-xs">
+                    طلای ۱۸ عیار
                   </span>
-                  <Badge tone={!d ? 'neutral' : isOfflineCached ? 'warn' : isStale ? 'neutral' : 'gain'}>
+                  <Badge
+                    tone={!d ? 'neutral' : isOfflineCached ? 'warn' : isStale ? 'neutral' : 'gain'}
+                    className="px-1.5 py-0 text-[9.5px] sm:text-2xs"
+                  >
                     {!d && q.isLoading
                       ? 'در حال دریافت...'
                       : !d
                         ? 'آفلاین'
                         : isOfflineCached
-                          ? 'آخرین قیمت ذخیره‌شده'
+                          ? 'ذخیره‌شده'
                           : isStale
                             ? 'کمی قدیمی'
                             : 'زنده · متصل'}
                   </Badge>
                 </div>
-                <p className="mt-1 break-words text-xl font-black leading-tight tracking-tight text-ink sm:text-2xl md:text-3xl">
-                  {live18kToman ? fmtToman(live18kToman) : q.isLoading ? 'در حال بارگذاری نرخ روز...' : '—'}
-                </p>
                 {d && (
-                  <p className="mt-0.5 break-words text-2xs text-subtle">
-                    منبع: {d.bazaar ? 'بازار (TGJU) و ۴ پلتفرم' : 'میانه پلتفرم‌های آنلاین'} · {fmtRelativeAge(d.fetchedAt)}
+                  <p className="truncate text-[9.5px] text-subtle sm:text-2xs">
+                    {d.bazaar ? 'TGJU و ۴ پلتفرم' : 'میانه پلتفرم‌ها'} · {fmtRelativeAge(d.fetchedAt)}
                   </p>
                 )}
               </div>
@@ -419,16 +448,31 @@ export function GoldTab() {
             <Button
               size="sm"
               variant="outline"
-              icon={<RefreshCw className="h-3.5 w-3.5" />}
+              icon={<RefreshCw className="h-3 w-3" />}
               loading={q.isFetching}
               onClick={() => void q.refetch()}
-              className="shrink-0"
+              className="h-7 shrink-0 border-white/80 bg-white/60 px-2 text-[10px] dark:border-white/10 dark:bg-card/60 sm:h-8 sm:px-2.5 sm:text-xs"
             >
               به‌روزرسانی
             </Button>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 border-t border-divider/80 pt-3.5 sm:grid-cols-4 sm:gap-2.5">
+          {/* قیمت روز در یک خط بدون پایین رفتن «تومان» */}
+          <div className="flex items-baseline justify-between gap-2 pt-0.5">
+            <p className="whitespace-nowrap text-[20px] font-black leading-none tracking-tight text-ink sm:text-2xl md:text-3xl">
+              {live18kToman ? (
+                <TomanInline value={live18kToman} />
+              ) : q.isLoading ? (
+                <span className="text-xs font-medium text-muted">در حال بارگذاری نرخ روز...</span>
+              ) : (
+                '—'
+              )}
+            </p>
+            <span className="whitespace-nowrap text-[10px] text-subtle sm:text-2xs">هر گرم</span>
+          </div>
+
+          {/* نوار شاخص‌های ۷/۳۰/۶۰ روزه و اسنپ‌شات — تخت و ظریف بدون کاشی ضخیم */}
+          <div className="grid grid-cols-2 gap-1.5 border-t border-white/70 pt-2.5 dark:border-white/10 sm:grid-cols-4 sm:gap-2">
             {horizons.map((h) => {
               const isSelected = s.horizonDays === h.days && s.tab === 'market';
               const up = (h.changePct ?? 0) >= 0;
@@ -441,55 +485,65 @@ export function GoldTab() {
                     set('tab', 'market');
                   }}
                   className={cn(
-                    'min-w-0 overflow-hidden rounded-xl border p-2.5 text-start transition-all sm:p-3',
+                    'min-w-0 overflow-hidden rounded-xl border px-2 py-1.5 text-start transition-all sm:px-2.5 sm:py-2',
                     isSelected
-                      ? 'border-accent/60 bg-accent/[0.07] shadow-xs ring-1 ring-accent/20'
-                      : 'border-divider bg-card/85 hover:border-divider-strong hover:bg-card'
+                      ? 'border-accent/45 bg-accent/[0.06] ring-1 ring-accent/15'
+                      : 'border-white/70 bg-white/45 hover:bg-white/70 dark:border-white/10 dark:bg-surface-2/30'
                   )}
                 >
-                  <p className="truncate text-2xs font-semibold text-muted">تغییر {toFaDigits(h.days)} روز گذشته</p>
+                  <p className="whitespace-nowrap text-[9.5px] font-semibold text-muted sm:text-2xs">
+                    {toFaDigits(h.days)} روز گذشته
+                  </p>
                   {h.available ? (
-                    <>
-                      <p className={cn('mt-1 truncate text-xs font-extrabold sm:text-sm', up ? 'text-positive' : 'text-negative')}>
+                    <div className="mt-0.5 flex flex-col gap-0.5">
+                      <span className={cn('whitespace-nowrap text-[11px] font-extrabold sm:text-xs', up ? 'text-positive' : 'text-negative')}>
                         {fmtPct(h.changePct)}
-                      </p>
-                      <p className="mt-0.5 break-words text-[11px] leading-snug text-subtle sm:text-2xs">{fmtToman(h.changeToman, true)}</p>
-                    </>
+                      </span>
+                      <TomanInline
+                        value={h.changeToman}
+                        signed
+                        className="text-[9.5px] text-subtle sm:text-[10.5px]"
+                      />
+                    </div>
                   ) : (
-                    <p className="mt-1 text-2xs text-subtle">داده تاریخی ناکافی</p>
+                    <p className="mt-0.5 text-[9.5px] text-subtle">داده ناکافی</p>
                   )}
                 </button>
               );
             })}
 
-            <div className="min-w-0 overflow-hidden rounded-xl border border-accent/30 bg-accent/[0.05] p-2.5 sm:p-3">
-              <p className="truncate text-2xs font-bold text-accent">
-                نسبت به اسنپ‌شات ({activeSnapshot?.title ?? 'مرجع'})
+            <div className="min-w-0 overflow-hidden rounded-xl border border-accent/25 bg-accent/[0.04] px-2 py-1.5 sm:px-2.5 sm:py-2">
+              <p className="truncate text-[9.5px] font-bold text-accent sm:text-2xs">
+                از اسنپ‌شات مرجع
               </p>
               {snapshotComparison ? (
-                <>
-                  <p
+                <div className="mt-0.5 flex flex-col gap-0.5">
+                  <span
                     className={cn(
-                      'mt-1 truncate text-xs font-extrabold sm:text-sm',
+                      'whitespace-nowrap text-[11px] font-extrabold sm:text-xs',
                       snapshotComparison.changePct >= 0 ? 'text-positive' : 'text-negative'
                     )}
                   >
                     {fmtPct(snapshotComparison.changePct)}
-                  </p>
-                  <p className="mt-0.5 break-words text-[11px] leading-snug text-subtle sm:text-2xs">{fmtToman(snapshotComparison.diffToman, true)}</p>
-                </>
+                  </span>
+                  <TomanInline
+                    value={snapshotComparison.diffToman}
+                    signed
+                    className="text-[9.5px] text-subtle sm:text-[10.5px]"
+                  />
+                </div>
               ) : (
-                <p className="mt-1 text-2xs text-subtle">—</p>
+                <p className="mt-0.5 text-[9.5px] text-subtle">—</p>
               )}
             </div>
           </div>
         </div>
-      </Surface>
+      </section>
 
-      {/* ناوبری کارتی ۴گانه ماژول طلای ایران هماهنگ با سیستم دیزاین دارینو */}
+      {/* ناوبری جمع‌وجور ۴گانه بدون بریدگی متن در موبایل و وب */}
       <nav
         aria-label="بخش‌های طلای ایران"
-        className="grid grid-cols-2 gap-2.5 lg:grid-cols-4"
+        className="grid grid-cols-2 gap-1.5 sm:gap-2 lg:grid-cols-4"
       >
         {GOLD_TABS.map((t) => {
           const active = s.tab === t.id;
@@ -500,27 +554,27 @@ export function GoldTab() {
               onClick={() => set('tab', t.id)}
               aria-pressed={active}
               className={cn(
-                'flex items-center gap-2.5 rounded-2xl border p-3 text-start transition-all duration-150',
+                'flex items-center gap-2 rounded-xl border px-2.5 py-2 text-start transition-all duration-150 sm:px-3 sm:py-2.5',
                 active
-                  ? 'border-accent/60 bg-accent/[0.06] shadow-sm ring-1 ring-accent/20'
-                  : 'border-divider bg-card hover:border-divider-strong hover:bg-surface-2/50'
+                  ? 'border-accent/45 bg-accent/[0.07] ring-1 ring-accent/15'
+                  : 'border-white/75 bg-white/55 hover:bg-white/80 dark:border-white/10 dark:bg-card/60'
               )}
             >
               <span
                 className={cn(
-                  'grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-colors',
+                  'grid h-7 w-7 shrink-0 place-items-center rounded-lg transition-colors sm:h-8 sm:w-8',
                   active
-                    ? 'bg-accent text-on-accent shadow-xs'
-                    : 'bg-surface-2 text-muted'
+                    ? 'bg-accent text-on-accent'
+                    : 'bg-surface-2/80 text-muted'
                 )}
               >
                 {t.icon}
               </span>
-              <span className="min-w-0">
-                <span className={cn('block truncate text-xs font-extrabold', active ? 'text-ink' : 'text-ink/85')}>
+              <span className="min-w-0 leading-tight">
+                <span className={cn('block whitespace-nowrap text-[10.5px] font-extrabold sm:text-xs', active ? 'text-ink' : 'text-ink/85')}>
                   {t.label}
                 </span>
-                <span className="block truncate text-2xs text-muted">{t.sub}</span>
+                <span className="block truncate text-[9px] text-muted sm:text-2xs">{t.sub}</span>
               </span>
             </button>
           );
@@ -671,11 +725,11 @@ function MarketAndHistorySection({
       {d && <ValueCard d={d} />}
 
       {/* جدول و نمودار مساحتی تغییرات ۷، ۳۰ و ۶۰ روزه */}
-      <Surface className="space-y-4 p-4 sm:p-5">
+      <Surface className="space-y-3 p-3 sm:space-y-4 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <GoldSparkIcon />
-            <h3 className="text-sm font-extrabold text-ink">تحلیل تاریخی قیمت طلای ۱۸ عیار (۷، ۳۰ و ۶۰ روز گذشته)</h3>
+            <h3 className="text-xs font-extrabold text-ink sm:text-sm">تحلیل تاریخی قیمت طلای ۱۸ عیار (۷، ۳۰ و ۶۰ روز گذشته)</h3>
           </div>
           <SegmentedControl<'7' | '30' | '60'>
             label="بازه نمودار"
@@ -706,7 +760,7 @@ function MarketAndHistorySection({
         )}
 
         <div className="overflow-x-auto">
-          <table className="data-table w-full text-xs">
+          <table className="data-table w-full text-[10.5px] sm:text-xs">
             <thead>
               <tr>
                 <th>بازه زمانی</th>
@@ -780,11 +834,11 @@ function MarketAndHistorySection({
       )}
 
       {/* بخش مستقل قیمت مرجع (Snapshot) */}
-      <Surface className="space-y-4 p-4 sm:p-5">
+      <Surface className="space-y-3 p-3 sm:space-y-4 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <GoldSparkIcon />
-            <h3 className="text-sm font-extrabold text-ink">قیمت مرجع (Snapshot)</h3>
+            <h3 className="text-xs font-extrabold text-ink sm:text-sm">قیمت مرجع (Snapshot)</h3>
           </div>
           <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-2xs font-semibold text-subtle">
             ثابت و مستقل از تاریخچه خودکار بازار
@@ -814,24 +868,24 @@ function MarketAndHistorySection({
         </div>
 
         {snapshotComparison && (
-          <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-divider bg-surface-2/45 p-3 sm:grid-cols-4 sm:gap-3 sm:p-3.5">
+          <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/75 bg-white/45 p-2.5 dark:border-white/10 dark:bg-surface-2/30 sm:grid-cols-4 sm:gap-3 sm:p-3.5">
             <div className="min-w-0">
               <p className="truncate text-2xs text-muted">قیمت مرجع ({snapshotComparison.snapshot.dateLabelFa})</p>
-              <p className="mt-1 break-words text-xs font-bold leading-snug text-ink sm:text-sm">{fmtToman(snapshotComparison.snapshot.price18kToman)}</p>
+              <p className="mt-0.5 whitespace-nowrap text-[11px] font-bold leading-snug text-ink sm:text-xs">{fmtToman(snapshotComparison.snapshot.price18kToman)}</p>
             </div>
             <div className="min-w-0">
               <p className="truncate text-2xs text-muted">قیمت فعلی بازار</p>
-              <p className="mt-1 break-words text-xs font-bold leading-snug text-ink sm:text-sm">{fmtToman(snapshotComparison.currentPriceToman)}</p>
+              <p className="mt-0.5 whitespace-nowrap text-[11px] font-bold leading-snug text-ink sm:text-xs">{fmtToman(snapshotComparison.currentPriceToman)}</p>
             </div>
             <div className="min-w-0">
               <p className="truncate text-2xs text-muted">اختلاف قیمت با مرجع</p>
-              <p className={cn('mt-1 break-words text-xs font-bold leading-snug sm:text-sm', snapshotComparison.diffToman >= 0 ? 'text-positive' : 'text-negative')}>
+              <p className={cn('mt-0.5 whitespace-nowrap text-[11px] font-bold leading-snug sm:text-xs', snapshotComparison.diffToman >= 0 ? 'text-positive' : 'text-negative')}>
                 {fmtToman(snapshotComparison.diffToman, true)}
               </p>
             </div>
             <div className="min-w-0">
               <p className="truncate text-2xs text-muted">درصد رشد یا افت از مرجع</p>
-              <p className={cn('mt-1 break-words text-xs font-extrabold leading-snug sm:text-sm', snapshotComparison.changePct >= 0 ? 'text-positive' : 'text-negative')}>
+              <p className={cn('mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug sm:text-xs', snapshotComparison.changePct >= 0 ? 'text-positive' : 'text-negative')}>
                 {fmtPct(snapshotComparison.changePct)}
               </p>
             </div>
@@ -941,7 +995,7 @@ function InteractiveGoldChart({
   const strokeHex = isUp ? '#10b981' : '#ef4444';
 
   return (
-    <div className="space-y-2.5 rounded-xl border border-divider/80 bg-surface-2/35 p-3.5">
+    <div className="space-y-2 rounded-xl border border-white/75 bg-white/45 p-2.5 dark:border-white/10 dark:bg-surface-2/30 sm:p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="text-muted">
           تاریخ: <b className="text-ink">{fmtFaDate(activePoint.pt.t)}</b>
@@ -1108,12 +1162,12 @@ function OnlineGoldSection({
     <div className="space-y-5">
       <Surface className="overflow-hidden">
         <div className="h-[3px] w-full bg-gradient-to-l from-accent via-gain/65 to-transparent" aria-hidden />
-        <div className="space-y-4 p-4 sm:p-5">
+        <div className="space-y-3 p-3 sm:space-y-4 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <GoldPlatformLogo platformId={activeProfile.id} name={activeProfile.name} size="md" />
               <div>
-                <h3 className="text-sm font-extrabold text-ink">خرید و فروش طلای آنلاین</h3>
+                <h3 className="text-xs font-extrabold text-ink sm:text-sm">خرید و فروش طلای آنلاین</h3>
                 <p className="text-2xs text-muted">محاسبهٔ دقیق خرید، کارمزد رفت‌وبرگشت و قیمت سربه‌سر در {activeProfile.name}</p>
               </div>
             </div>
@@ -1136,7 +1190,7 @@ function OnlineGoldSection({
                     'flex items-center gap-2.5 rounded-xl border p-2.5 text-start transition-all',
                     active
                       ? 'border-accent/60 bg-accent/[0.06] shadow-xs ring-1 ring-accent/20'
-                      : 'border-divider bg-card hover:border-divider-strong'
+                      : 'border-white/75 bg-white/55 hover:bg-white/80 dark:border-white/10 dark:bg-card/60'
                   )}
                 >
                   <GoldPlatformLogo platformId={p.id} name={p.name} size="sm" />
@@ -1212,14 +1266,14 @@ function OnlineGoldSection({
           {/* کارت‌های خلاصه نتیجه */}
           {calc.valid && (
             <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4 sm:gap-3">
-              <div className="min-w-0 overflow-hidden rounded-xl border border-divider border-s-4 border-s-accent bg-card p-2.5 sm:p-3">
+              <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-accent bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
                 <p className="truncate text-2xs font-semibold text-muted">مبلغ کل پرداختی خرید</p>
-                <p className="mt-1 break-words text-xs font-extrabold leading-snug text-ink sm:text-sm">{fmtToman(calc.totalBuyCostToman)}</p>
+                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.totalBuyCostToman)}</p>
                 <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">کارمزد خرید: {fmtToman(calc.buyFeeToman)}</p>
               </div>
-              <div className="min-w-0 overflow-hidden rounded-xl border border-divider border-s-4 border-s-gain bg-card p-2.5 sm:p-3">
+              <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-gain bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
                 <p className="truncate text-2xs font-semibold text-muted">مبلغ خالص دریافتی فروش</p>
-                <p className="mt-1 break-words text-xs font-extrabold leading-snug text-ink sm:text-sm">{fmtToman(calc.netSellProceedsToman)}</p>
+                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.netSellProceedsToman)}</p>
                 <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">کارمزد فروش: {fmtToman(calc.sellFeeToman)}</p>
               </div>
               <div
@@ -1229,14 +1283,14 @@ function OnlineGoldSection({
                 )}
               >
                 <p className="truncate text-2xs font-semibold text-muted">سود یا زیان خالص لحظه‌ای</p>
-                <p className={cn('mt-1 break-words text-xs font-extrabold leading-snug sm:text-sm', calc.netProfitToman >= 0 ? 'text-positive' : 'text-negative')}>
+                <p className={cn('mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug sm:text-xs', calc.netProfitToman >= 0 ? 'text-positive' : 'text-negative')}>
                   {fmtToman(calc.netProfitToman, true)} ({fmtPct(calc.roiPct)})
                 </p>
                 <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">هزینه رفت‌وبرگشت و اسپرد</p>
               </div>
-              <div className="min-w-0 overflow-hidden rounded-xl border border-accent/30 bg-accent/[0.05] p-2.5 sm:p-3">
+              <div className="min-w-0 overflow-hidden rounded-xl border border-accent/25 bg-accent/[0.04] p-2 sm:p-2.5">
                 <p className="truncate text-2xs font-bold text-accent">قیمت سربه‌سر هر گرم</p>
-                <p className="mt-1 break-words text-xs font-extrabold leading-snug text-ink sm:text-sm">{fmtToman(calc.breakEvenSellPricePerGramToman)}</p>
+                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.breakEvenSellPricePerGramToman)}</p>
                 <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">وزن خالص: {toFaDigits(calc.netReceivedWeightGrams)} گرم</p>
               </div>
             </div>
@@ -1433,12 +1487,12 @@ function JewelryAndComparisonSection({
       {/* محاسبه‌گر خرید و فروش مجدد طلای زینتی */}
       <Surface className="overflow-hidden">
         <div className="h-[3px] w-full bg-gradient-to-l from-accent via-indigo-500/70 to-transparent" aria-hidden />
-        <div className="space-y-4 p-4 sm:p-5">
+        <div className="space-y-3 p-3 sm:space-y-4 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <JewelryEmblem />
               <div>
-                <h3 className="text-sm font-extrabold text-ink">محاسبه خرید و فروش مجدد طلای زینتی</h3>
+                <h3 className="text-xs font-extrabold text-ink sm:text-sm">محاسبه خرید و فروش مجدد طلای زینتی</h3>
                 <p className="text-2xs text-muted">نرخ پایهٔ هر گرم ۱۸ عیار: {fmtToman(marketPx)}</p>
               </div>
             </div>
@@ -1514,28 +1568,28 @@ function JewelryAndComparisonSection({
 
           {j.valid && (
             <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4 sm:gap-3">
-              <div className="min-w-0 overflow-hidden rounded-xl border border-divider border-s-4 border-s-accent bg-card p-2.5 sm:p-3">
+              <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-accent bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
                 <p className="truncate text-2xs font-semibold text-muted">ارزش طلای خام داخل محصول</p>
-                <p className="mt-1 break-words text-xs font-extrabold leading-snug text-ink sm:text-sm">{fmtToman(j.rawGoldValueToman)}</p>
+                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.rawGoldValueToman)}</p>
                 <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">وزن خالص طلا: {toFaDigits(j.netGoldWeightGrams)} گرم</p>
               </div>
-              <div className="min-w-0 overflow-hidden rounded-xl border border-warn/40 border-s-4 border-s-warn bg-warn/[0.05] p-2.5 sm:p-3">
+              <div className="min-w-0 overflow-hidden rounded-xl border border-warn/30 border-s-2 border-s-warn bg-warn/[0.04] p-2 sm:p-2.5">
                 <p className="truncate text-2xs font-bold text-warn">مبلغ کل فاکتور خرید</p>
-                <p className="mt-1 break-words text-xs font-extrabold leading-snug text-ink sm:text-sm">{fmtToman(j.totalBuyInvoiceToman)}</p>
+                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.totalBuyInvoiceToman)}</p>
                 <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">
                   اجرت+سود+مالیات: {fmtToman(j.totalOverheadToman)} ({fmtPct(j.overheadPctOfRaw, 1, false)})
                 </p>
               </div>
-              <div className="min-w-0 overflow-hidden rounded-xl border border-divider border-s-4 border-s-loss bg-card p-2.5 sm:p-3">
+              <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-loss bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
                 <p className="truncate text-2xs font-semibold text-muted">مبلغ دریافتی فروش مجدد امروز</p>
-                <p className="mt-1 break-words text-xs font-extrabold leading-snug text-ink sm:text-sm">{fmtToman(j.resaleNetProceedsToman)}</p>
+                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.resaleNetProceedsToman)}</p>
                 <p className="mt-0.5 break-words text-[11px] font-semibold text-negative sm:text-2xs">
                   اختلاف با خرید: {fmtToman(j.netProfitOrLossToman, true)} ({fmtPct(j.roiPct, 1)})
                 </p>
               </div>
-              <div className="min-w-0 overflow-hidden rounded-xl border border-accent/30 bg-accent/[0.05] p-2.5 sm:p-3">
+              <div className="min-w-0 overflow-hidden rounded-xl border border-accent/25 bg-accent/[0.04] p-2 sm:p-2.5">
                 <p className="truncate text-2xs font-bold text-accent">قیمت سربه‌سر هر گرم ۱۸ عیار</p>
-                <p className="mt-1 break-words text-xs font-extrabold leading-snug text-ink sm:text-sm">{fmtToman(j.breakEven18kPriceToman)}</p>
+                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.breakEven18kPriceToman)}</p>
                 <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">رشد لازم بازار: {fmtPct(j.requiredMarketGrowthPctToBreakEven, 1)}</p>
               </div>
             </div>
@@ -1615,14 +1669,14 @@ function JewelryAndComparisonSection({
 
       {/* داشبورد مقایسه طلای آنلاین با طلای زینتی با لوگوهای طرفین */}
       {cmp.online.valid && cmp.jewelry.valid && (
-        <Surface className="space-y-4 p-4 sm:p-5">
+        <Surface className="space-y-3 p-3 sm:space-y-4 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <div className="flex items-center -space-x-2 space-x-reverse">
                 <GoldPlatformLogo platformId={activeProfile.id} name={activeProfile.name} size="sm" className="ring-2 ring-card" />
                 <JewelryEmblem size="sm" className="ring-2 ring-card" />
               </div>
-              <h3 className="text-sm font-extrabold text-ink">
+              <h3 className="text-xs font-extrabold text-ink sm:text-sm">
                 مقایسه سرمایه‌گذاری در طلا ({toFaDigits(cmp.weightGrams)} گرم · عیار ۷۵۰)
               </h3>
             </div>
@@ -1632,7 +1686,7 @@ function JewelryAndComparisonSection({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="data-table w-full text-xs">
+            <table className="data-table w-full text-[10.5px] sm:text-xs">
               <thead>
                 <tr>
                   <th>شاخص مقایسه</th>
@@ -1686,10 +1740,10 @@ function JewelryAndComparisonSection({
       )}
 
       {/* سناریوسازی قیمت آینده طلا */}
-      <Surface className="space-y-4 p-4 sm:p-5">
+      <Surface className="space-y-3 p-3 sm:space-y-4 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h3 className="text-sm font-extrabold text-ink">سناریوی قیمت آینده طلا (هر گرم ۱۸ عیار)</h3>
+            <h3 className="text-xs font-extrabold text-ink sm:text-sm">سناریوی قیمت آینده طلا (هر گرم ۱۸ عیار)</h3>
             <p className="text-2xs text-subtle">بررسی ارزش فروش و سود خالص هر دو روش در قیمت‌های فرضی آینده کاربر</p>
           </div>
           <div className="flex items-center gap-2">
@@ -1719,7 +1773,7 @@ function JewelryAndComparisonSection({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="data-table w-full text-xs">
+          <table className="data-table w-full text-[10.5px] sm:text-xs">
             <thead>
               <tr>
                 <th>قیمت فرضی آینده (هر گرم)</th>
@@ -1840,11 +1894,11 @@ function GoldEtfSection({
       {/* داشبورد ۶ صندوق طلای بورسی لوگودار با قیمت مرجع ثابت ۱۰ مرداد ۱۴۰۵ */}
       <Surface className="overflow-hidden">
         <div className="h-[3px] w-full bg-gradient-to-l from-accent via-accent/65 to-gold/55" aria-hidden />
-        <div className="space-y-4 p-4 sm:p-5">
+        <div className="space-y-3 p-3 sm:space-y-4 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <GoldSparkIcon />
-              <h3 className="text-sm font-extrabold text-ink">صندوق‌های طلای بورسی</h3>
+              <h3 className="text-xs font-extrabold text-ink sm:text-sm">صندوق‌های طلای بورسی</h3>
             </div>
             <Badge tone="info">مرجع ثابت اسنپ‌شات: {GOLD_ETF_SNAPSHOT_DATE_FA}</Badge>
           </div>
@@ -1859,14 +1913,14 @@ function GoldEtfSection({
                     'space-y-3 rounded-2xl border p-3.5 transition-all',
                     selected
                       ? 'border-accent/60 bg-accent/[0.05] shadow-xs ring-1 ring-accent/20'
-                      : 'border-divider bg-card hover:border-divider-strong'
+                      : 'border-white/75 bg-white/55 hover:bg-white/80 dark:border-white/10 dark:bg-card/60'
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <GoldEtfLogo etfId={c.etf.id} tickerFa={c.etf.tickerFa} size="md" />
                       <div>
-                        <p className="text-sm font-extrabold text-ink">{c.etf.nameFa}</p>
+                        <p className="text-xs font-extrabold text-ink sm:text-sm">{c.etf.nameFa}</p>
                         <p className="text-2xs text-muted">نماد بورسی: {c.etf.tickerFa}</p>
                       </div>
                     </div>
@@ -1945,12 +1999,12 @@ function GoldEtfSection({
       </Surface>
 
       {/* ماشین‌حساب سرمایه‌گذاری صندوق طلا */}
-      <Surface className="space-y-4 p-4 sm:p-5">
+      <Surface className="space-y-3 p-3 sm:space-y-4 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <GoldEtfLogo etfId={selectedEtf.id} tickerFa={selectedEtf.tickerFa} size="sm" />
             <div>
-              <h3 className="text-sm font-extrabold text-ink">ماشین‌حساب سرمایه‌گذاری صندوق طلا</h3>
+              <h3 className="text-xs font-extrabold text-ink sm:text-sm">ماشین‌حساب سرمایه‌گذاری صندوق طلا</h3>
               <p className="text-2xs text-muted">با احتساب کارمزد خرید و فروش بورسی (۰.۱۲٪ هر طرف)</p>
             </div>
           </div>
@@ -2064,16 +2118,16 @@ function GoldEtfSection({
 
         {calc.valid && (
           <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4 sm:gap-3">
-            <div className="min-w-0 overflow-hidden rounded-xl border border-divider border-s-4 border-s-accent bg-card p-2.5 sm:p-3">
+            <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-accent bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
               <p className="truncate text-2xs font-semibold text-muted">تعداد واحد و هزینه واقعی ورود</p>
-              <p className="mt-1 break-words text-xs font-extrabold leading-snug text-ink sm:text-sm">
+              <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">
                 {toFaDigits(calc.unitsPurchased.toLocaleString('en-US'))} واحد
               </p>
               <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">ورود: {fmtToman(calc.totalEntryCostToman)}</p>
             </div>
-            <div className="min-w-0 overflow-hidden rounded-xl border border-divider border-s-4 border-s-gain bg-card p-2.5 sm:p-3">
+            <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-gain bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
               <p className="truncate text-2xs font-semibold text-muted">مبلغ نهایی دریافتی پس از فروش</p>
-              <p className="mt-1 break-words text-xs font-extrabold leading-snug text-ink sm:text-sm">{fmtToman(calc.netFinalProceedsToman)}</p>
+              <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.netFinalProceedsToman)}</p>
               <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">کارمزد معاملات: {fmtToman(calc.totalTradingFeesToman)}</p>
             </div>
             <div
@@ -2085,7 +2139,7 @@ function GoldEtfSection({
               <p className="truncate text-2xs font-semibold text-muted">سود یا زیان خالص و بازدهی</p>
               <p
                 className={cn(
-                  'mt-1 break-words text-xs font-extrabold leading-snug sm:text-sm',
+                  'mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug sm:text-xs',
                   calc.netProfitOrLossToman >= 0 ? 'text-positive' : 'text-negative'
                 )}
               >
@@ -2095,9 +2149,9 @@ function GoldEtfSection({
                 <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">باقیمانده نقدی: {fmtToman(calc.leftoverCashToman)}</p>
               )}
             </div>
-            <div className="min-w-0 overflow-hidden rounded-xl border border-accent/30 bg-accent/[0.05] p-2.5 sm:p-3">
+            <div className="min-w-0 overflow-hidden rounded-xl border border-accent/25 bg-accent/[0.04] p-2 sm:p-2.5">
               <p className="truncate text-2xs font-bold text-accent">قیمت سربه‌سر هر واحد</p>
-              <p className="mt-1 break-words text-xs font-extrabold leading-snug text-ink sm:text-sm">{fmtToman(calc.breakEvenUnitPriceToman)}</p>
+              <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.breakEvenUnitPriceToman)}</p>
               <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">
                 نسبت به مرجع {GOLD_ETF_SNAPSHOT_DATE_FA}: {fmtPct(calc.futureChangeVsSnapshotPct, 1)}
               </p>
@@ -2147,16 +2201,16 @@ function ValueCard({ d }: { d: GoldPayload }) {
   return (
     <Surface className={cn('overflow-hidden border', t.border)}>
       <div className={cn('h-[3px] w-full bg-gradient-to-l', t.bar)} aria-hidden />
-      <div className="p-4 sm:p-5">
+      <div className="p-3 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-extrabold text-ink">{t.title(d.premium ?? 0)}</h3>
+          <h3 className="text-xs font-extrabold text-ink sm:text-sm">{t.title(d.premium ?? 0)}</h3>
           {d.dollarSource === 'usdt' && (
             <Badge tone="warn">مبنای محاسبه: تتر</Badge>
           )}
         </div>
 
         <dl className="mt-3.5 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-divider/70 bg-surface-2/40 p-3">
+          <div className="rounded-xl border border-white/75 bg-white/45 p-2.5 dark:border-white/10 dark:bg-surface-2/30 sm:p-3">
             <dt className="flex items-center gap-1.5 text-2xs font-semibold text-muted">
               <Scale aria-hidden className="h-3.5 w-3.5 text-accent" />
               ارزش ذاتی هر گرم ۱۸ عیار
@@ -2164,7 +2218,7 @@ function ValueCard({ d }: { d: GoldPayload }) {
             <dd className="mt-1.5 text-base font-extrabold text-ink sm:text-lg">{d.intrinsic ? million(d.intrinsic) : '—'}</dd>
             <dd className="text-2xs text-subtle">تومان (انس × دلار)</dd>
           </div>
-          <div className="rounded-xl border border-divider/70 bg-surface-2/40 p-3">
+          <div className="rounded-xl border border-white/75 bg-white/45 p-2.5 dark:border-white/10 dark:bg-surface-2/30 sm:p-3">
             <dt className="flex items-center gap-1.5 text-2xs font-semibold text-muted">
               <Globe aria-hidden className="h-3.5 w-3.5 text-accent" />
               انس جهانی طلا
@@ -2174,7 +2228,7 @@ function ValueCard({ d }: { d: GoldPayload }) {
             </dd>
             <dd className="text-2xs text-subtle">هر انس جهانی</dd>
           </div>
-          <div className="rounded-xl border border-divider/70 bg-surface-2/40 p-3">
+          <div className="rounded-xl border border-white/75 bg-white/45 p-2.5 dark:border-white/10 dark:bg-surface-2/30 sm:p-3">
             <dt className="flex items-center gap-1.5 text-2xs font-semibold text-muted">
               <Banknote aria-hidden className="h-3.5 w-3.5 text-positive" />
               {d.dollarSource === 'free' ? 'دلار آزاد' : 'دلار تتر'}
@@ -2240,11 +2294,11 @@ function Platforms({ d }: { d: GoldPayload }) {
   const bestSell = rows.reduce<PlatformRow | null>((b, r) => (!b || r.sell > b.sell ? r : b), null);
   const vsBazaar = platformsVsBazaar(rows, d.bazaar);
   return (
-    <Surface className="p-4 sm:p-5">
+    <Surface className="p-3 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <GoldSparkIcon />
-          <h3 className="text-sm font-extrabold text-ink">نرخ زنده پلتفرم‌های آنلاین طلای ۱۸ عیار</h3>
+          <h3 className="text-xs font-extrabold text-ink sm:text-sm">نرخ زنده پلتفرم‌های آنلاین طلای ۱۸ عیار</h3>
         </div>
         {d.bazaar && vsBazaar !== null && (
           <Badge tone={vsBazaar < 0 ? 'gain' : 'neutral'}>
@@ -2315,10 +2369,10 @@ const POSITION_FA = { low: 'پایین‌تر از معمول', mid: 'متعاد
 
 function Coins({ coins }: { coins: CoinRow[] }) {
   return (
-    <Surface className="p-4 sm:p-5">
+    <Surface className="p-3 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
       <div className="flex items-center gap-2">
         <GoldSparkIcon />
-        <h3 className="text-sm font-extrabold text-ink">قیمت و حباب سکه</h3>
+        <h3 className="text-xs font-extrabold text-ink sm:text-sm">قیمت و حباب سکه</h3>
       </div>
       <ul className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {coins.map((c) => {
@@ -2328,13 +2382,13 @@ function Coins({ coins }: { coins: CoinRow[] }) {
           return (
             <li
               key={c.coin}
-              className="rounded-2xl border border-divider bg-surface-2/45 p-3.5"
+              className="rounded-xl border border-white/75 bg-white/50 p-2.5 dark:border-white/10 dark:bg-surface-2/30 sm:p-3"
             >
               <div className="flex items-center gap-3">
                 <IranCoinLogo coin={String(c.coin)} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="truncate text-sm font-extrabold text-ink">{label}</p>
+                    <p className="truncate text-xs font-extrabold text-ink sm:text-sm">{label}</p>
                     <Badge tone={bubbleTone}>حباب {pctRatio(c.premium)}</Badge>
                   </div>
                   <p className="mt-0.5 text-xs font-bold text-ink/90">{fmtToman(c.price)}</p>
@@ -2360,10 +2414,10 @@ function Growth({ rows }: { rows: Decomposition[] }) {
     ...rows.flatMap((r) => [Math.abs(r.iran), Math.abs(r.ounce), Math.abs(r.dollar), Math.abs(r.premium)])
   );
   return (
-    <Surface className="p-4 sm:p-5">
+    <Surface className="p-3 sm:p-4 md:p-5 border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70">
       <div className="flex items-center gap-2">
         <BarChart3 aria-hidden className="h-4 w-4 text-accent" />
-        <h3 className="text-sm font-extrabold text-ink">تفکیک عوامل تغییر قیمت طلای ۱۸ عیار</h3>
+        <h3 className="text-xs font-extrabold text-ink sm:text-sm">تفکیک عوامل تغییر قیمت طلای ۱۸ عیار</h3>
       </div>
       <div className="mt-3 overflow-x-auto">
         <table className="data-table">
