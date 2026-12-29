@@ -293,9 +293,6 @@ export function FamilyFundPage() {
                   مستقل
                 </span>
               </div>
-              <p className="mt-0.5 truncate text-[11px] text-muted">
-                مدیریت فروش تتر و واریز بانکی — جدا از دارایی‌های شخصی
-              </p>
             </div>
           </div>
         </div>
@@ -414,7 +411,7 @@ export function FamilyFundPage() {
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
                   <TetherLogo size={16} />
-                  <span>موجودی آماده فروش در صرافی</span>
+                  <span>موجودی تتر صرافی</span>
                 </div>
                 <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="whitespace-nowrap text-[22px] font-extrabold tracking-tight tabular-nums text-ink sm:text-[26px]">
@@ -459,7 +456,7 @@ export function FamilyFundPage() {
             <KpiCard
               title="موجودی تتر"
               value={fmtUsdt(summary.usdtBalance)}
-              sub="آماده فروش در صرافی"
+              sub="آماده فروش"
               accent="teal"
               icon={<TetherLogo size={14} />}
             />
@@ -469,22 +466,22 @@ export function FamilyFundPage() {
               sub={
                 summary.pendingTransferWithdrawnToman > 0
                   ? `آزاد: ${fmtTomanAmount(summary.availableToTransferToman)}`
-                  : 'کیف پول ریالی صرافی'
+                  : 'داخل صرافی'
               }
               accent="slate"
               icon={<TomanLogo size={14} />}
             />
             <KpiCard
-              title="مجموع فروش تتر"
+              title="فروش‌رفته"
               value={fmtUsdt(summary.totalUsdtSold)}
-              sub={`خالص: ${fmtTomanAmount(summary.totalSalesNetToman)}`}
+              sub={fmtTomanAmount(summary.totalSalesNetToman)}
               accent="sky"
               icon={<TetherLogo size={14} />}
             />
             <KpiCard
               title="واریز به بانک"
               value={fmtTomanAmount(summary.totalBankDepositedToman)}
-              sub="انتقال‌های انجام‌شده"
+              sub="موفق"
               accent="emerald"
               icon={<TomanLogo size={14} />}
             />
@@ -494,7 +491,7 @@ export function FamilyFundPage() {
               sub={
                 summary.pendingTransferWithdrawnToman > 0
                   ? `${fmtTomanAmount(summary.pendingTransferWithdrawnToman)} در صف`
-                  : 'در کیف پول صرافی'
+                  : 'در صرافی'
               }
               accent="amber"
               icon={<TomanLogo size={14} />}
@@ -508,7 +505,7 @@ export function FamilyFundPage() {
             <div className={cn(whiteFrameCardClass, 'flex flex-col justify-between p-3.5 lg:col-span-7')}>
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-xs font-bold text-ink">وضعیت تبدیل تتر و جریان صندوق</h2>
+                  <h2 className="text-xs font-bold text-ink">وضعیت تبدیل تتر</h2>
                   <span className="text-[10.5px] font-semibold tabular-nums text-muted">
                     {toFaDigits(tetherRemainingPct)}٪ باقی‌مانده
                   </span>
