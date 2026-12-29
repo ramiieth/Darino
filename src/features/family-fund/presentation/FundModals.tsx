@@ -3,6 +3,7 @@ import { Button } from '@/shared/components/ui/Button';
 import { Field, Input, Select } from '@/shared/components/ui/Input';
 import { Sheet } from '@/shared/components/ui/Sheet';
 import { SmartDateField } from '@/shared/components/ui/SmartDateField';
+import { cn } from '@/shared/lib/cn';
 import type { AddLotInput, SaleInput, TransferInput } from '../data/familyFundStore';
 import { TRANSFER_STATUS_LABEL } from '../domain/ledger';
 import type { BankTransferRecord, TransferStatus, UsdtLotRecord, UsdtSaleRecord } from '../domain/types';
@@ -11,6 +12,7 @@ import {
   fmtUsdt,
   isoToTs,
   parseNumericInput,
+  previewPanelClass,
   todayIso,
   tsToIso
 } from './format';
@@ -97,7 +99,7 @@ export function SaleSheet({
           <Button variant="ghost" onClick={onClose} className="flex-1">
             انصراف
           </Button>
-          <Button onClick={handleSubmit} className="flex-[2] bg-sky-600 text-white hover:bg-sky-700">
+          <Button onClick={handleSubmit} className="flex-[2] rounded-xl bg-teal-600 text-white hover:bg-teal-700">
             {editing ? 'ذخیره تغییرات' : 'ثبت فروش'}
           </Button>
         </div>
@@ -116,7 +118,7 @@ export function SaleSheet({
             <button
               type="button"
               onClick={() => setUsdtStr(String(maxAllowed))}
-              className="text-[11px] font-semibold text-sky-600 hover:underline dark:text-sky-400"
+              className="text-[11px] font-semibold text-teal-700 hover:underline dark:text-teal-300"
             >
               کل موجودی ({fmtUsdt(maxAllowed)})
             </button>
@@ -174,7 +176,7 @@ export function SaleSheet({
           />
         </Field>
 
-        <div className="rounded-xl bg-sky-500/8 p-3 text-xs dark:bg-sky-400/10">
+        <div className={cn(previewPanelClass, 'text-xs')}>
           <div className="flex items-center justify-between gap-2 text-muted">
             <span>مبلغ ناخالص فروش</span>
             <span className="whitespace-nowrap font-semibold tabular-nums text-ink">{fmtTomanAmount(gross)}</span>
@@ -183,9 +185,9 @@ export function SaleSheet({
             <span>کارمزد و کسورات</span>
             <span className="whitespace-nowrap font-semibold tabular-nums text-negative">{fmtTomanAmount(totalDed)}</span>
           </div>
-          <div className="mt-2 flex items-center justify-between gap-2 border-t border-divider pt-2">
+          <div className="mt-2 flex items-center justify-between gap-2 border-t border-divider/70 pt-2">
             <span className="font-semibold text-ink">مبلغ خالص دریافتی در صرافی</span>
-            <span className="whitespace-nowrap font-bold tabular-nums text-sky-700 dark:text-sky-300">
+            <span className="whitespace-nowrap font-bold tabular-nums text-teal-700 dark:text-teal-300">
               {fmtTomanAmount(net)}
             </span>
           </div>
@@ -269,15 +271,15 @@ export function TransferSheet({
     <Sheet
       open={open}
       onClose={onClose}
-      title={editing ? 'ویرایش واریز به بانک صندوق حمایتی خانواده' : 'ثبت واریز به بانک صندوق حمایتی خانواده'}
-      description="انتقال از کیف پول ریالی صرافی صندوق حمایتی خانواده به حساب بانکی صندوق حمایتی خانواده."
+      title={editing ? 'ویرایش واریز بانکی' : 'ثبت واریز بانکی'}
+      description="انتقال از کیف پول ریالی صرافی به حساب بانکی صندوق حمایتی خانواده."
       size="sm"
       footer={
         <div className="flex items-center gap-2">
           <Button variant="ghost" onClick={onClose} className="flex-1">
             انصراف
           </Button>
-          <Button onClick={handleSubmit} className="flex-[2] bg-emerald-600 text-white hover:bg-emerald-700">
+          <Button onClick={handleSubmit} className="flex-[2] rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">
             {editing ? 'ذخیره تغییرات' : 'ثبت انتقال'}
           </Button>
         </div>
@@ -296,7 +298,7 @@ export function TransferSheet({
             <button
               type="button"
               onClick={() => setWithdrawnStr(String(maxAllowed))}
-              className="text-[11px] font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
+              className="text-[11px] font-semibold text-emerald-700 hover:underline dark:text-emerald-300"
             >
               آزاد ({fmtTomanAmount(maxAllowed)})
             </button>
@@ -335,24 +337,24 @@ export function TransferSheet({
 
         <Field label="توضیحات اختیاری">
           <Input
-            placeholder="مثلاً: پایا / ساتنا به حساب صندوق حمایتی خانواده"
+            placeholder="مثلاً: پایا / ساتنا به حساب صندوق"
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
         </Field>
 
-        <div className="rounded-xl bg-emerald-500/8 p-3 text-xs dark:bg-emerald-400/10">
+        <div className={cn(previewPanelClass, 'text-xs')}>
           <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold text-ink">مبلغ نهایی واریز به حساب صندوق حمایتی خانواده</span>
+            <span className="font-semibold text-ink">مبلغ نهایی واریز به حساب صندوق</span>
             <span className="whitespace-nowrap font-bold tabular-nums text-emerald-700 dark:text-emerald-300">
               {fmtTomanAmount(deposited)}
             </span>
           </div>
-          <p className="mt-1.5 text-[11px] text-muted">
+          <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">
             {status === 'completed'
-              ? 'از موجودی ریالی صرافی کسر و به مجموع واریز به بانک صندوق حمایتی خانواده اضافه می‌شود.'
+              ? 'از موجودی ریالی صرافی کسر و به مجموع واریز به بانک صندوق اضافه می‌شود.'
               : status === 'pending'
-                ? 'در بخش «در انتظار انتقال» رزرو می‌شود و پس از تایید به واریز موفق تبدیل می‌گردد.'
+                ? 'در بخش «در انتظار واریز» رزرو می‌شود و پس از تایید به واریز موفق تبدیل می‌گردد.'
                 : 'مبلغی از موجودی ریالی صرافی کسر نمی‌شود و در سوابق ناموفق ثبت می‌ماند.'}
           </p>
         </div>
@@ -430,15 +432,15 @@ export function AddLotSheet({
     <Sheet
       open={open}
       onClose={onClose}
-      title={editing ? 'ویرایش ورود تتر' : 'افزودن دستی تتر به صندوق'}
-      description="افزایش اختیاری و یک‌باره موجودی تتر صرافی صندوق حمایتی خانواده (بدون یادآور یا انتقال ماهانه)."
+      title={editing ? 'ویرایش ورود تتر' : 'افزودن دستی تتر'}
+      description="افزایش اختیاری موجودی تتر صرافی صندوق حمایتی خانواده (بدون یادآور یا انتقال ماهانه)."
       size="sm"
       footer={
         <div className="flex items-center gap-2">
           <Button variant="ghost" onClick={onClose} className="flex-1">
             انصراف
           </Button>
-          <Button onClick={handleSubmit} className="flex-[2] bg-violet-600 text-white hover:bg-violet-700">
+          <Button onClick={handleSubmit} className="flex-[2] rounded-xl bg-teal-600 text-white hover:bg-teal-700">
             {editing ? 'ذخیره تغییرات' : 'افزودن به صندوق'}
           </Button>
         </div>
@@ -493,10 +495,10 @@ export function AddLotSheet({
           />
         </Field>
 
-        <div className="grid grid-cols-2 gap-2 rounded-xl bg-violet-500/8 p-3 text-xs dark:bg-violet-400/10">
+        <div className={cn(previewPanelClass, 'grid grid-cols-2 gap-2 text-xs')}>
           <div>
             <span className="block text-[10px] text-muted">خالص اضافه‌شده</span>
-            <span className="mt-0.5 block whitespace-nowrap font-bold tabular-nums text-violet-700 dark:text-violet-300">
+            <span className="mt-0.5 block whitespace-nowrap font-bold tabular-nums text-teal-700 dark:text-teal-300">
               {fmtUsdt(net)}
             </span>
           </div>

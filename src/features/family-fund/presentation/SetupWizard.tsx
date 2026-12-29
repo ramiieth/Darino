@@ -7,14 +7,16 @@ import { SmartDateField } from '@/shared/components/ui/SmartDateField';
 import { cn } from '@/shared/lib/cn';
 import type { SetupMode } from '../domain/types';
 import type { SetupFundInput } from '../data/familyFundStore';
+import { TetherLogo, UsdcLogo } from './CurrencyLogos';
 import {
   fmtTomanAmount,
   fmtUsdt,
-  hairlineCardClass,
   isoToTs,
   parseNumericInput,
+  previewPanelClass,
   todayIso,
-  tsToIso
+  tsToIso,
+  whiteFrameCardClass
 } from './format';
 
 export function SetupWizard({
@@ -68,20 +70,30 @@ export function SetupWizard({
 
   return (
     <div className="mx-auto w-full max-w-xl space-y-4">
-      <div className={cn(hairlineCardClass, 'p-4 sm:p-5')}>
+      <div className={cn(whiteFrameCardClass, 'p-4 sm:p-5')}>
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/90 bg-teal-500/10 text-teal-700 shadow-[0_1px_8px_rgba(15,23,42,0.04)] dark:border-white/15 dark:bg-teal-400/15 dark:text-teal-300">
             <HeartHandshake className="h-5 w-5" />
           </div>
           <div className="min-w-0 flex-1">
-            <h1 className="text-base font-bold text-ink">راه‌اندازی صندوق حمایتی خانواده</h1>
-            <p className="mt-1 text-xs leading-relaxed text-muted">
-              تترهای منتقل‌شده به صرافی صندوق حمایتی خانواده را به‌عنوان نقطهٔ شروع ثبت کنید. این بخش کاملاً مستقل از دارایی‌های شخصی و حساب‌های بانکی شماست.
+            <h1 className="text-[15px] font-bold text-ink sm:text-base">راه‌اندازی صندوق حمایتی خانواده</h1>
+            <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+              تترهای منتقل‌شده به صرافی صندوق حمایتی خانواده را به‌عنوان نقطهٔ شروع ثبت کنید. این بخش کاملاً مستقل از دارایی‌های شخصی شماست.
             </p>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface-2/80 px-2 py-0.5 text-[10px] font-semibold text-ink">
+                <TetherLogo size={13} />
+                تتر
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface-2/80 px-2 py-0.5 text-[10px] font-semibold text-muted">
+                <UsdcLogo size={13} />
+                یواس‌دی کوین (به‌زودی)
+              </span>
+            </div>
           </div>
         </div>
 
-        <div className="mt-3 flex items-center gap-2 rounded-xl bg-sky-500/8 px-3 py-2 text-[11px] text-sky-800 dark:bg-sky-400/10 dark:text-sky-200">
+        <div className="mt-3.5 flex items-center gap-2 rounded-xl border border-white/80 bg-teal-500/7 px-3 py-2 text-[11px] text-teal-900 dark:border-white/10 dark:bg-teal-400/10 dark:text-teal-200">
           <ShieldCheck className="h-4 w-4 shrink-0" />
           <span>هیچ رمز عبور، کد پیامکی یا کلید API صرافی در این برنامه ذخیره نمی‌شود.</span>
         </div>
@@ -103,11 +115,11 @@ export function SetupWizard({
         <p className="mt-2.5 text-[11px] leading-relaxed text-muted">
           {mode === 'from_scratch'
             ? 'موجودی اولیهٔ تتر را ثبت کنید و سپس فروش‌ها و واریزهای قبلی را اضافه کنید تا تاریخچهٔ کامل ساخته شود.'
-            : 'فقط موجودی فعلی صرافی صندوق حمایتی خانواده و مجموع واریزهای قبلی به بانک را وارد کنید؛ نیازی به بازنویسی سوابق گذشته نیست.'}
+            : 'فقط موجودی فعلی صرافی و مجموع واریزهای قبلی به بانک را وارد کنید؛ نیازی به بازنویسی سوابق گذشته نیست.'}
         </p>
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Field label={mode === 'from_scratch' ? 'مقدار کل تتر منتقل‌شده' : 'موجودی فعلی تتر در صرافی صندوق حمایتی خانواده'}>
+          <Field label={mode === 'from_scratch' ? 'مقدار کل تتر منتقل‌شده' : 'موجودی فعلی تتر در صرافی'}>
             <Input
               dir="ltr"
               inputMode="decimal"
@@ -147,7 +159,7 @@ export function SetupWizard({
               />
             </Field>
           ) : (
-            <Field label="موجودی فعلی تومانی صرافی صندوق حمایتی خانواده">
+            <Field label="موجودی فعلی تومانی صرافی">
               <Input
                 dir="ltr"
                 inputMode="numeric"
@@ -160,7 +172,7 @@ export function SetupWizard({
           )}
 
           {mode === 'current_balance' && (
-            <Field label="مجموع واریزهای قبلی به بانک صندوق حمایتی خانواده" className="sm:col-span-2">
+            <Field label="مجموع واریزهای قبلی به بانک صندوق" className="sm:col-span-2">
               <Input
                 dir="ltr"
                 inputMode="numeric"
@@ -182,10 +194,10 @@ export function SetupWizard({
         </div>
 
         {(grossUsdt > 0 || initialTomanValue !== null) && (
-          <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-surface-2/70 p-3 text-xs">
+          <div className={cn(previewPanelClass, 'mt-4 grid grid-cols-2 gap-2 text-xs')}>
             <div>
               <span className="block text-[10px] text-muted">خالص تتر قابل فروش</span>
-              <span className="mt-0.5 block whitespace-nowrap font-bold tabular-nums text-sky-700 dark:text-sky-300">
+              <span className="mt-0.5 block whitespace-nowrap font-bold tabular-nums text-teal-700 dark:text-teal-300">
                 {fmtUsdt(netUsdt)}
               </span>
             </div>
@@ -206,7 +218,7 @@ export function SetupWizard({
 
         <Button
           onClick={handleSave}
-          className="mt-4 w-full bg-violet-600 text-white hover:bg-violet-700"
+          className="mt-4 w-full rounded-xl bg-teal-600 text-white shadow-[0_2px_10px_rgba(13,148,136,0.22)] hover:bg-teal-700"
           icon={<CheckCircle2 className="h-4 w-4" />}
         >
           ذخیره و ورود به صندوق حمایتی
