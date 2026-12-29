@@ -42,7 +42,7 @@ export function fmtUsdt(amount: number | null | undefined, maxDecimals = 2): str
     minimumFractionDigits: 0,
     maximumFractionDigits: maxDecimals
   });
-  return `${toFaDigits(formatted)}\u00A0USDT`;
+  return `${toFaDigits(formatted)}\u00A0تتر`;
 }
 
 export function fmtTomanSigned(amount: number | null | undefined): string {

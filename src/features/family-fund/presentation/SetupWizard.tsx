@@ -112,7 +112,7 @@ export function SetupWizard({
               dir="ltr"
               inputMode="decimal"
               placeholder="10000"
-              suffix="USDT"
+              suffix="تتر"
               value={grossUsdtStr}
               onChange={(e) => setGrossUsdtStr(e.target.value)}
             />
@@ -141,7 +141,7 @@ export function SetupWizard({
                 dir="ltr"
                 inputMode="decimal"
                 placeholder="0"
-                suffix="USDT"
+                suffix="تتر"
                 value={feeUsdtStr}
                 onChange={(e) => setFeeUsdtStr(e.target.value)}
               />

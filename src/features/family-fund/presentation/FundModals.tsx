@@ -126,7 +126,7 @@ export function SaleSheet({
             dir="ltr"
             inputMode="decimal"
             placeholder="1000"
-            suffix="USDT"
+            suffix="تتر"
             value={usdtStr}
             onChange={(e) => setUsdtStr(e.target.value)}
           />
@@ -457,7 +457,7 @@ export function AddLotSheet({
               dir="ltr"
               inputMode="decimal"
               placeholder="1000"
-              suffix="USDT"
+              suffix="تتر"
               value={grossStr}
               onChange={(e) => setGrossStr(e.target.value)}
             />
@@ -467,7 +467,7 @@ export function AddLotSheet({
               dir="ltr"
               inputMode="decimal"
               placeholder="0"
-              suffix="USDT"
+              suffix="تتر"
               value={feeStr}
               onChange={(e) => setFeeStr(e.target.value)}
             />
