@@ -59,6 +59,10 @@
       "destination": "/api/data?__fn=founderLab"
     },
     {
+      "source": "/api/familyFund",
+      "destination": "/api/data?__fn=familyFund"
+    },
+    {
       "source": "/api/cg",
       "destination": "/api/markets?__fn=cg"
     },

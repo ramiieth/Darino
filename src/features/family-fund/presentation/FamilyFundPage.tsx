@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDownLeft,
   ArrowLeft,
@@ -13,7 +13,7 @@ import {
   TrendingUp,
   Upload
 } from 'lucide-react';
-import { Badge } from '@/shared/components/ui/Badge';
+import { Badge, StatusDot } from '@/shared/components/ui/Badge';
 import { Button } from '@/shared/components/ui/Button';
 import { Field, Select } from '@/shared/components/ui/Input';
 import { Dialog } from '@/shared/components/ui/Sheet';
@@ -68,6 +68,8 @@ const EVENT_TYPE_BADGE: Record<HistoryEventType, string> = {
 export function FamilyFundPage() {
   const {
     data,
+    syncStatus,
+    syncFromServer,
     setupFund,
     addUsdtLot,
     updateUsdtLot,
@@ -81,6 +83,19 @@ export function FamilyFundPage() {
     resetFund,
     importData
   } = useFamilyFundStore();
+
+  useEffect(() => {
+    void syncFromServer();
+    const onWake = () => {
+      void syncFromServer();
+    };
+    window.addEventListener('focus', onWake);
+    window.addEventListener('online', onWake);
+    return () => {
+      window.removeEventListener('focus', onWake);
+      window.removeEventListener('online', onWake);
+    };
+  }, [syncFromServer]);
 
   const [tab, setTab] = useState<MainTab>('dashboard');
   const [saleSheetOpen, setSaleSheetOpen] = useState(false);
@@ -291,6 +306,33 @@ export function FamilyFundPage() {
                 </h1>
                 <span className="inline-flex items-center rounded-full border border-white/90 bg-card/80 px-2 py-0.5 text-[9.5px] font-semibold text-muted ring-1 ring-slate-900/[0.04] dark:border-white/10">
                   مستقل
+                </span>
+                <span className="inline-flex items-center rounded-full border border-white/90 bg-card/80 px-2 py-0.5 text-[9.5px] font-semibold text-muted ring-1 ring-slate-900/[0.04] dark:border-white/10">
+                  <StatusDot
+                    tone={
+                      syncStatus === 'synced'
+                        ? 'gain'
+                        : syncStatus === 'syncing'
+                          ? 'warn'
+                          : syncStatus === 'error'
+                            ? 'loss'
+                            : 'neutral'
+                    }
+                    pulse={syncStatus === 'syncing'}
+                    label={
+                      syncStatus === 'synced'
+                        ? 'همگام'
+                        : syncStatus === 'syncing'
+                          ? 'در حال همگام‌سازی'
+                          : syncStatus === 'unauth'
+                            ? 'محلی'
+                            : syncStatus === 'offline'
+                              ? 'آفلاین'
+                              : syncStatus === 'error'
+                                ? 'خطای همگام‌سازی'
+                                : 'آماده'
+                    }
+                  />
                 </span>
               </div>
             </div>
