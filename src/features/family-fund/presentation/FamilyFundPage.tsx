@@ -41,6 +41,7 @@ import {
   fmtTomanAmount,
   fmtTomanSigned,
   fmtUsdt,
+  fmtUsdtSigned,
   hairlineCardClass,
   isoToTs,
   JALALI_MONTHS,
@@ -51,8 +52,9 @@ import {
 import { AddLotSheet, SaleSheet, TransferSheet } from './FundModals';
 import { SetupWizard } from './SetupWizard';
 import { TetherLogo, TomanLogo, UsdcLogo } from './CurrencyLogos';
+import { AnalyticsTab } from './AnalyticsTab';
 
-type MainTab = 'dashboard' | 'operations' | 'history' | 'reports';
+type MainTab = 'dashboard' | 'operations' | 'history' | 'reports' | 'analytics';
 
 const EVENT_TYPE_BADGE: Record<HistoryEventType, string> = {
   initial: 'موجودی اولیه',
@@ -282,18 +284,19 @@ export function FamilyFundPage() {
         </div>
       )}
 
-      {/* ۲. نوار ۴ تب مرتب و کاملاً جاگیر در PWA بدون بریدگی */}
+      {/* ۲. نوار ۵ تب مرتب و کاملاً جاگیر در PWA بدون بریدگی */}
       <div
         role="tablist"
         aria-label="بخش‌های صندوق حمایتی"
-        className="grid grid-cols-4 gap-1 rounded-2xl border border-white/80 bg-surface-2/85 p-1 shadow-[0_1px_8px_rgba(15,23,42,0.03)] dark:border-white/10"
+        className="grid grid-cols-5 gap-1 rounded-2xl border border-white/80 bg-surface-2/85 p-1 shadow-[0_1px_8px_rgba(15,23,42,0.03)] dark:border-white/10"
       >
         {(
           [
             { id: 'dashboard', label: 'داشبورد' },
             { id: 'operations', label: 'عملیات' },
             { id: 'history', label: 'تاریخچه', badge: allEvents.length },
-            { id: 'reports', label: 'گزارش' }
+            { id: 'reports', label: 'گزارش' },
+            { id: 'analytics', label: 'تحلیل' }
           ] as { id: MainTab; label: string; badge?: number }[]
         ).map((item) => {
           const active = tab === item.id;
@@ -305,7 +308,7 @@ export function FamilyFundPage() {
               aria-selected={active}
               onClick={() => setTab(item.id)}
               className={cn(
-                'flex h-8 min-w-0 items-center justify-center gap-1 rounded-xl px-1.5 text-[11px] font-semibold transition-all sm:h-9 sm:text-xs',
+                'flex h-8 min-w-0 items-center justify-center gap-1 rounded-xl px-1 text-[10.5px] font-semibold transition-all sm:h-9 sm:px-1.5 sm:text-xs',
                 active
                   ? 'bg-card text-ink shadow-sm'
                   : 'text-muted hover:text-ink'
@@ -755,6 +758,9 @@ export function FamilyFundPage() {
         </div>
       )}
 
+      {/* ======================== تب تحلیل ======================== */}
+      {tab === 'analytics' && <AnalyticsTab data={data} summary={summary} />}
+
       {/* مودال‌های عملیاتی */}
       <SaleSheet
         open={saleSheetOpen}
@@ -967,13 +973,12 @@ function EventRow({
                 event.usdtDelta > 0 ? 'text-violet-700 dark:text-violet-300' : 'text-sky-700 dark:text-sky-300'
               )}
             >
-              {event.usdtDelta > 0 ? '+' : '-'}
-              {fmtUsdt(Math.abs(event.usdtDelta))}
+              {fmtUsdtSigned(event.usdtDelta)}
             </span>
           )}
           {event.type === 'sale' && event.rawSale && (
             <span className="whitespace-nowrap text-[11px] font-bold tabular-nums text-ink">
-              +{fmtTomanAmount(event.rawSale.netToman)}
+              {fmtTomanSigned(event.rawSale.netToman)}
             </span>
           )}
           {event.type === 'transfer' && event.rawTransfer && (

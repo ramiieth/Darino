@@ -3,6 +3,11 @@ import { formatGregorianIso, formatJalali, parseIsoToTs } from '@/shared/utils/j
 
 export { fmtTomanAmount, toFaDigits };
 
+/** نشانه‌های جداسازی جهت یونیکد برای نمایش صحیح علامت + و - سمت چپ عدد در متن راست‌به‌چپ */
+const RLI = '\u2067';
+const LRI = '\u2066';
+const PDI = '\u2069';
+
 export const JALALI_MONTHS = [
   { value: '01', label: 'فروردین' },
   { value: '02', label: 'اردیبهشت' },
@@ -45,10 +50,32 @@ export function fmtUsdt(amount: number | null | undefined, maxDecimals = 2): str
   return `${toFaDigits(formatted)}\u00A0تتر`;
 }
 
+/** نمایش علامت‌دار تتر با علامت همیشه در سمت چپ عدد (بدون برعکس‌شدن در RTL) */
+export function fmtUsdtSigned(amount: number | null | undefined, maxDecimals = 2): string {
+  if (amount === null || amount === undefined || !Number.isFinite(amount)) return '—';
+  const abs = Math.abs(amount);
+  const formatted = abs.toLocaleString('en-US', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: maxDecimals
+  });
+  const sign = amount > 0 ? '+' : amount < 0 ? '-' : '';
+  return `${RLI}${LRI}${sign}${toFaDigits(formatted)}${PDI}\u00A0تتر${PDI}`;
+}
+
+/** نمایش علامت‌دار تومان با علامت همیشه در سمت چپ عدد (بدون برعکس‌شدن در RTL) */
 export function fmtTomanSigned(amount: number | null | undefined): string {
   if (amount === null || amount === undefined || !Number.isFinite(amount)) return '—';
   const sign = amount > 0 ? '+' : amount < 0 ? '-' : '';
-  return `${sign}${fmtTomanAmount(Math.abs(amount))}`;
+  const num = toFaDigits(Math.round(Math.abs(amount)).toLocaleString('en-US'));
+  return `${RLI}${LRI}${sign}${num}${PDI}\u00A0تومان${PDI}`;
+}
+
+/** نمایش علامت‌دار درصد با علامت همیشه در سمت چپ عدد */
+export function fmtPctSigned(pct: number | null | undefined, maxDecimals = 1): string {
+  if (pct === null || pct === undefined || !Number.isFinite(pct)) return '—';
+  const sign = pct > 0 ? '+' : pct < 0 ? '-' : '';
+  const num = toFaDigits(Math.abs(pct).toLocaleString('en-US', { maximumFractionDigits: maxDecimals }));
+  return `${LRI}${sign}${num}٪${PDI}`;
 }
 
 /** تبدیل ورودی فارسی/انگلیسی با کاما به عدد معتبر */
