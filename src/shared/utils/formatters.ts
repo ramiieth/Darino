@@ -156,10 +156,10 @@ export function fmtToman(usd: number | null | undefined, rateToman: number | nul
   if (bad(usd)) return NA;
   if (!rateToman || !(rateToman > 0)) return NA;
   const toman = usd * rateToman;
-  if (toman >= 1e9) return `≈ ${toFaDigits(dec2.format(toman / 1e9))} میلیارد تومان`;
-  if (toman >= 1e6) return `≈ ${toFaDigits(dec2.format(toman / 1e6))} میلیون تومان`;
-  if (toman >= 1e3) return `≈ ${toFaDigits(int0.format(toman / 1e3))} هزار تومان`;
-  return `≈ ${toFaDigits(dec2.format(toman))} تومان`;
+  if (toman >= 1e9) return `≈ ${toFaDigits(dec2.format(toman / 1e9))} میلیارد\u00A0تومان`;
+  if (toman >= 1e6) return `≈ ${toFaDigits(dec2.format(toman / 1e6))} میلیون\u00A0تومان`;
+  if (toman >= 1e3) return `≈ ${toFaDigits(int0.format(toman / 1e3))} هزار\u00A0تومان`;
+  return `≈ ${toFaDigits(dec2.format(toman))}\u00A0تومان`;
 }
 
 /** تبدیل ارقام فارسی/عربی به لاتین — برای جستجو */
@@ -211,10 +211,10 @@ export function fmtDateTime(ts: number): string {
   }
 }
 
-/** مبلغ تومانی کامل — «۱۲,۵۰۰,۰۰۰,۰۰۰ تومان» */
+/** مبلغ تومانی کامل — «۱۲,۵۰۰,۰۰۰,۰۰۰ تومان» (فاصله نشکن برای جلوگیری از افتادن تومان به خط بعد) */
 export function fmtTomanAmount(toman: number | null | undefined): string {
   if (bad(toman)) return NA;
-  return `${toFaDigits(int0.format(toman))} تومان`;
+  return `${toFaDigits(int0.format(toman))}\u00A0تومان`;
 }
 
 /** سن نسبی داده — «همین الان»، «۴۵ ثانیه پیش»، «۳ دقیقه پیش»… (ارقام فارسی) */

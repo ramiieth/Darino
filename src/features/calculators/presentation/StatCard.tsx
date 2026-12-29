@@ -27,8 +27,8 @@ export function CalcShell({
   return (
     <div className="grid gap-5 lg:grid-cols-12 lg:gap-7">
       {top && <div className="min-w-0 lg:col-span-12">{top}</div>}
-      <section aria-label={inputTitle} className="min-w-0 lg:col-span-5">
-        <Surface className="space-y-5 border-divider/90 p-4 md:p-5 lg:sticky lg:top-8">
+      <section aria-label={inputTitle} className="min-w-0 lg:col-span-4">
+        <Surface className="space-y-4 border-divider/90 p-3.5 sm:p-4 lg:sticky lg:top-8">
           <div className="flex items-center gap-2 border-b border-divider/70 pb-3">
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-accent/10 text-accent">
               <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
@@ -38,7 +38,7 @@ export function CalcShell({
           {inputs}
         </Surface>
       </section>
-      <section aria-label="نتیجه" aria-live="polite" className="min-w-0 space-y-5 lg:col-span-7">
+      <section aria-label="نتیجه" aria-live="polite" className="min-w-0 space-y-4 sm:space-y-5 lg:col-span-8">
         {children}
       </section>
     </div>

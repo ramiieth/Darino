@@ -163,7 +163,7 @@ function ProductPriceLadder({
   ];
 
   return (
-    <ol className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-6" aria-label="نردبان ۶ مرحله‌ای قیمت کالا">
+    <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="نردبان ۶ مرحله‌ای قیمت کالا">
       {steps.map((step) => {
         const activeClasses =
           step.tone === 'loss'
@@ -1128,7 +1128,7 @@ export function SalesProfitCalculator({
                             </Notice>
                           )}
 
-                          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                          <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
                             <div>
                               <span className="block text-muted">سود خرید اولیه (هر واحد)</span>
                               <SignedToman value={res.historicalUnitGrossProfit} className={(res.historicalUnitGrossProfit ?? 0) >= 0 ? 'font-bold text-positive' : 'font-bold text-negative'} />
@@ -1148,7 +1148,7 @@ export function SalesProfitCalculator({
                           </div>
 
                           {res.soldUnitsCount !== null && (
-                            <div className="grid grid-cols-2 gap-3 rounded-lg border border-divider/60 bg-card/60 p-2.5 lg:grid-cols-4">
+                            <div className="grid grid-cols-1 items-end gap-3 rounded-lg border border-divider/60 bg-card/60 p-2.5 sm:grid-cols-2">
                               <div>
                                 <span className="block text-muted">فروش کل ({toFaDigits(res.soldUnitsCount)} عدد)</span>
                                 <span className="font-semibold text-ink">{tomanExact(res.totalSoldRevenue)}</span>
@@ -1168,7 +1168,7 @@ export function SalesProfitCalculator({
                             </div>
                           )}
 
-                          <div className="grid grid-cols-2 gap-2.5 border-t border-divider/50 pt-2.5 lg:grid-cols-4">
+                          <div className="grid grid-cols-1 gap-2.5 border-t border-divider/50 pt-2.5 sm:grid-cols-2">
                             <Field label="قیمت جایگزینی امروز" hint={REPLACEMENT_BASIS_LABEL[res.replacementBasisUsed]}>
                               <FaTomanInput value={row.replacementPrice} onChange={(v) => updateProduct(row.id, { replacementPrice: v })} placeholder="خودکار" suffix="" />
                             </Field>

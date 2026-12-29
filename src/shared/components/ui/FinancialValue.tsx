@@ -269,12 +269,12 @@ export function Metric({
 }) {
   const valueCls =
     size === 'hero'
-      ? 'text-lg font-extrabold tracking-tight sm:text-2xl md:text-3xl'
+      ? 'text-base font-extrabold tracking-tight sm:text-xl md:text-2xl'
       : size === 'lg'
-        ? 'text-[13px] font-extrabold tracking-tight sm:text-xl'
+        ? 'text-[12.5px] font-extrabold tracking-tight sm:text-lg'
         : size === 'md'
-          ? 'text-[12px] font-bold leading-snug sm:text-base'
-          : 'text-[11px] font-semibold sm:text-xs';
+          ? 'text-[11.5px] font-bold leading-snug sm:text-[14.5px]'
+          : 'text-[10.5px] font-semibold sm:text-xs';
   return (
     <div
       className={cn(
@@ -342,11 +342,11 @@ export function KeyValueList({
             r.emphasis && 'font-semibold'
           )}
         >
-          <dt className={cn('min-w-0 text-[11px] sm:text-sm', r.emphasis ? 'text-ink' : 'text-muted')}>
+          <dt className={cn('min-w-0 text-[10.5px] sm:text-xs', r.emphasis ? 'font-semibold text-ink' : 'text-muted')}>
             {r.label}
-            {r.hint && <span className="block text-[10px] text-subtle sm:text-xs">{r.hint}</span>}
+            {r.hint && <span className="block text-[9.5px] text-subtle sm:text-[11px]">{r.hint}</span>}
           </dt>
-          <dd className={cn('min-w-0 shrink-0 max-w-[65%] text-end text-[11px] sm:text-sm', r.emphasis ? 'text-xs font-bold text-ink sm:text-base' : 'font-semibold text-ink')}>
+          <dd className={cn('min-w-0 shrink-0 max-w-[65%] whitespace-nowrap text-end tabular-nums text-[10.5px] sm:text-xs', r.emphasis ? 'text-[11.5px] font-bold text-ink sm:text-sm' : 'font-semibold text-ink')}>
             {r.value}
           </dd>
         </div>
