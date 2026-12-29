@@ -8,5 +8,6 @@ export default groupHandler<'data'>({
   dashboard: () => import('./_dashboardRoute.js'),
   custody: () => import('./_custodyRoute.js'),
   health: () => import('./_healthRoute.js'),
-  founderLab: () => import('./_founderLabRoute.js')
+  founderLab: () => import('./_founderLabRoute.js'),
+  familyFund: () => import('./_familyFundRoute.js')
 });

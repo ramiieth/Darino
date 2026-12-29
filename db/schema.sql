@@ -359,3 +359,13 @@ CREATE TABLE IF NOT EXISTS "founderLabProjects" (
   PRIMARY KEY ("userId", id)
 );
 CREATE INDEX IF NOT EXISTS idx_founderLabProjects_updated ON "founderLabProjects" ("userId", "updatedAt" DESC);
+
+-- ------------------------------------------------------------
+-- صندوق حمایتی خانواده (Family Fund) — همگام‌سازی بین PWA موبایل و وب
+--   کاملاً مستقل از دارایی‌های شخصی و دفتر کل اصلی؛ ایزوله با userId
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS "familyFundState" (
+  "userId"    TEXT PRIMARY KEY,
+  payload     JSONB NOT NULL,
+  "updatedAt" BIGINT NOT NULL
+);
