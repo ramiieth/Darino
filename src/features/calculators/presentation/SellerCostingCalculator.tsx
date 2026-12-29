@@ -333,7 +333,7 @@ export function SellerCostingCalculator({
         <Surface className="space-y-3 border-accent/35 bg-accent/[0.03] p-4">
           <p className="text-xs font-extrabold text-ink">ثبت خرید یا کالای جدید (مربوط به بخش ۱: بهای تمام‌شده هر کالا)</p>
           <form onSubmit={handleAddProduct} className="space-y-3">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
               <Field label="نام کالا *">
                 <Input
                   value={newName}
@@ -445,7 +445,7 @@ export function SellerCostingCalculator({
           </>
         }
       >
-        <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <MetricGrid cols={2} className="grid-cols-1 sm:grid-cols-2">
           <Metric
             label="جمع قیمت خرید کالاها"
             value={tomanExact(summary.totalNetPurchaseCost)}
@@ -703,7 +703,7 @@ export function SellerCostingCalculator({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
           <Field label="ارزش موجودی کالا در ابتدای دوره">
             <Input
               dir="ltr"
@@ -778,7 +778,7 @@ export function SellerCostingCalculator({
 
         <MetricGrid
           cols={periodCogs.grossProfit !== null ? 4 : 3}
-          className={periodCogs.grossProfit === null ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'}
+          className={periodCogs.grossProfit === null ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'}
         >
           <Metric
             label="خرید خالص این دوره"

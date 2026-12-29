@@ -328,7 +328,7 @@ export function ProductPriceUpdateCalculator() {
         <Surface className="space-y-3 border-accent/35 bg-accent/[0.03] p-4">
           <p className="text-xs font-extrabold text-ink">ثبت تغییر قیمت جدید</p>
           <form onSubmit={handleAddRule} className="space-y-3">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
               <Field label="تاریخ شمسی *">
                 <Input
                   dir="ltr"
@@ -398,7 +398,7 @@ export function ProductPriceUpdateCalculator() {
         <Surface className="space-y-3 border-accent/35 bg-accent/[0.03] p-4">
           <p className="text-xs font-extrabold text-ink">افزودن کالای جدید به لیست قیمت</p>
           <form onSubmit={handleAddProduct} className="space-y-3">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
               <Field label="نام کالا *">
                 <Input
                   value={newProdName}
@@ -462,7 +462,7 @@ export function ProductPriceUpdateCalculator() {
           </>
         }
       >
-        <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <MetricGrid cols={2} className="grid-cols-1 sm:grid-cols-2">
           <Metric
             label="جمع قیمت خرید اولیه"
             value={tomanExact(summary.totalBaseBuyValue)}
