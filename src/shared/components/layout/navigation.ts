@@ -14,7 +14,7 @@
  *   تنظیمات و اتصال‌ها wallets, alerts and security (setup, not daily destinations)
  * Pages inside one section share a SectionTabs bar; old URLs keep working.
  */
-import { ArrowLeftRight, BarChart3, Bell, BookOpenCheck, Boxes, Calculator, CandlestickChart, Car, Coins, FlaskConical, Home, Landmark, LayoutDashboard, LineChart, Palette, Percent, Scale, ShieldCheck, ShoppingBag, Sparkles, Telescope, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, BarChart3, Bell, BookOpenCheck, Boxes, Calculator, CandlestickChart, Car, Coins, FlaskConical, HeartHandshake, Home, Landmark, LayoutDashboard, LineChart, Palette, Percent, Scale, ShieldCheck, ShoppingBag, Sparkles, Telescope, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
 
 export interface NavItem {
   id: string;
@@ -217,6 +217,20 @@ export const NAV_GROUPS: NavGroup[] = [
         description: 'کالا، غذا، سفر، پزشک و کتاب از چند سایت ایرانی — مقایسه و پیشنهاد برتر',
         icon: ShoppingBag,
         match: ['/digikala']
+      }
+    ]
+  },
+  {
+    id: 'family',
+    label: 'صندوق حمایتی خانواده',
+    items: [
+      {
+        id: 'family-fund',
+        to: '/family-fund',
+        label: 'صندوق حمایتی خانواده',
+        title: 'صندوق حمایتی خانواده',
+        description: 'مدیریت مستقل تتر و واریز به حساب بانکی صندوق حمایتی خانواده در صرافی صندوق حمایتی خانواده — جدا از دارایی شخصی',
+        icon: HeartHandshake
       }
     ]
   },

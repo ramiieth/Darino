@@ -40,6 +40,7 @@ const IrExchangesPage = lazy(() => import('@/features/intel/presentation/IrExcha
 const IranBoursePage = lazy(() => import('@/features/iran-desk/presentation/IranBoursePage').then((m) => ({ default: m.IranBoursePage })));
 const FounderLabPage = lazy(() => import('@/features/founder-lab/presentation/FounderLabPage').then((m) => ({ default: m.FounderLabPage })));
 const TaxGuidePage = lazy(() => import('@/features/tax-guide/presentation/TaxGuidePage').then((m) => ({ default: m.TaxGuidePage })));
+const FamilyFundPage = lazy(() => import('@/features/family-fund/presentation/FamilyFundPage').then((m) => ({ default: m.FamilyFundPage })));
 
 /** صفحهٔ «دارایی من» — فقط پس از ورود با Passkey (کنترل واقعی روی سرور است) */
 /** /intel و /traders (نام قبلی میز معامله) ← /desk با همان پارامترها؛ تب طلای قبلی ← صفحهٔ مستقل /gold */
@@ -145,6 +146,14 @@ export function App() {
             element={
               <Lazy label="مرجع تشخیص درآمد و غیردرآمد">
                 <TaxGuidePage />
+              </Lazy>
+            }
+          />
+          <Route
+            path="/family-fund"
+            element={
+              <Lazy label="صندوق حمایتی خانواده">
+                <FamilyFundPage />
               </Lazy>
             }
           />

@@ -3,14 +3,14 @@ import { ALL_NAV_ITEMS, NAV_GROUPS, PRIMARY_MOBILE, navItemForPath } from './nav
 import { FUNDING_TABS, isSectionTabActive, VENUE_TABS } from './SectionTabs';
 
 describe('منو پس از ساده‌سازی (آبان ۱۴۰۵)', () => {
-  it('ترتیب گروه‌ها: دارایی من، معامله، ابزارها، بازارها، بازار ایران، خرید، تنظیمات', () => {
-    expect(NAV_GROUPS.map((g) => g.label)).toEqual(['دارایی من', 'معامله', 'ابزارها', 'بازارها', 'بازار ایران', 'خرید', 'تنظیمات و اتصال‌ها']);
+  it('ترتیب گروه‌ها: دارایی من، معامله، ابزارها، بازارها، بازار ایران، خرید، صندوق حمایتی خانواده، تنظیمات', () => {
+    expect(NAV_GROUPS.map((g) => g.label)).toEqual(['دارایی من', 'معامله', 'ابزارها', 'بازارها', 'بازار ایران', 'خرید', 'صندوق حمایتی خانواده', 'تنظیمات و اتصال‌ها']);
     expect(NAV_GROUPS.find((g) => g.id === 'trade')!.items.map((i) => i.id)).toEqual(['desk', 'funding', 'journal', 'venues']);
   });
 
-  it('۱۹ آیتم اصلی + ۳ تنظیم در انتهای منو، بدون تکرار؛ سیستم طراحی فقط در جست‌وجو', () => {
+  it('۲۰ آیتم اصلی + ۳ تنظیم در انتهای منو، بدون تکرار؛ سیستم طراحی فقط در جست‌وجو', () => {
     const ids = NAV_GROUPS.flatMap((g) => g.items.map((i) => i.id));
-    expect(NAV_GROUPS.filter((g) => g.id !== 'settings').flatMap((g) => g.items)).toHaveLength(19);
+    expect(NAV_GROUPS.filter((g) => g.id !== 'settings').flatMap((g) => g.items)).toHaveLength(20);
     expect(NAV_GROUPS.find((g) => g.id === 'settings')!.items.map((i) => i.id)).toEqual(['wallets', 'alerts', 'security']);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).not.toContain('design-system');
@@ -25,7 +25,7 @@ describe('منو پس از ساده‌سازی (آبان ۱۴۰۵)', () => {
       '/journal': 'journal',
       '/lighter': 'venues', '/lighter-robinhood': 'venues', '/arcus': 'venues', '/txflow': 'venues', '/variational': 'venues', '/ondo-perps': 'venues',
       '/dashboard': 'dashboard', '/holdings': 'dashboard', '/performance': 'performance', '/assistant': 'assistant',
-      '/calculators': 'calculators', '/simulation': 'simulation', '/simulation/compare': 'simulation', '/founder-lab': 'founder-lab', '/tax-guide': 'tax-guide',
+      '/calculators': 'calculators', '/simulation': 'simulation', '/simulation/compare': 'simulation', '/founder-lab': 'founder-lab', '/tax-guide': 'tax-guide', '/family-fund': 'family-fund',
       '/iran-stocks': 'iran-stocks', '/bourse': 'iran-stocks', '/iran-desk': 'iran-stocks',
       '/gold': 'gold', '/exchanges': 'exchanges', '/vehicle': 'vehicle', '/realestate': 'realestate', '/property-market': 'realestate',
       '/shopping': 'shopping', '/digikala': 'shopping', '/wallets': 'wallets', '/alerts': 'alerts', '/security': 'security'
