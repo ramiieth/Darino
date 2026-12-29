@@ -15,6 +15,7 @@ import { useUsdRate } from '@/shared/store/usdtStore';
 import { fmtRelativeAge, fmtTomanAmount, fmtUSD, toEnDigits, toFaDigits } from '@/shared/utils/formatters';
 import { cn } from '@/shared/lib/cn';
 import {
+  buildExecutiveEconomicSummary,
   calcInventoryPreservation,
   calcShopBreakEven,
   calcThreeTierBreakEven,
@@ -28,6 +29,7 @@ import {
   SHOP_FX_PRESETS
 } from '@/features/calculators/domain';
 import { CalcShell, ResultPlaceholder } from './StatCard';
+import { ExecutiveVerdictCard } from './ExecutiveVerdictCard';
 import { StartupCapitalSection } from './StartupCapitalSection';
 import { ReplacementInventorySection } from './ReplacementInventorySection';
 import { numOr } from './parse';
@@ -346,6 +348,12 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
     currentGold18kPrice: numOr(benchGoldNow)
   });
 
+  const executiveSummary = buildExecutiveEconomicSummary({
+    actualMonthlySales: numOr(actualSales),
+    threeTier,
+    status: beStatus
+  });
+
   const daysFa = toFaDigits(threeTier.operatingDaysPerMonth);
   const statusTone =
     beStatus.kind === 'economic_profit' || beStatus.kind === 'at_economic_be'
@@ -356,6 +364,8 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
 
   return (
     <CalcShell inputs={inputs}>
+      <ExecutiveVerdictCard summary={executiveSummary} actualMonthlySales={numOr(actualSales)} />
+
       {/* بخش ۱: حداقل فروش لازم برای ضرر نکردن (سه سطح سربه‌سر) */}
       <ResultCard
         icon={<TrendingUp aria-hidden />}

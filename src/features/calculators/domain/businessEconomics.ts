@@ -1029,3 +1029,274 @@ export function calcInventoryReplacementSummary(
     items: results
   };
 }
+
+// ---------------------------------------------------------------------------
+// جمع‌بندی اجرایی نهایی و ممیزی دوباره‌شماری (مرحله هفتم و نهم)
+// ---------------------------------------------------------------------------
+
+export interface DoubleCountAuditItem {
+  code:
+    | 'owner_labor_overlap'
+    | 'missing_historical_usd'
+    | 'missing_historical_gold'
+    | 'paper_profit_restock_shortfall'
+    | 'negative_contribution_margin'
+    | 'tier_order_anomaly';
+  severity: 'info' | 'warn';
+  message: string;
+}
+
+export interface ExecutiveEconomicSummaryInput {
+  actualMonthlySales: number;
+  threeTier: ThreeTierBreakEvenResult;
+  status: BreakEvenStatusResult;
+  /** نتیجه مقایسه سرمایه اولیه با دلار و طلا (اختیاری) */
+  benchmark?: CapitalBenchmarkResult | null;
+  /** آیا عملکرد تجمعی کامل شامل برداشت‌ها و سرمایه‌گذاری‌های بعدی وارد شده؟ */
+  hasFullCashFlowLedger?: boolean;
+  /** نتیجه تحلیل بهای جایگزینی کالا (اختیاری) */
+  replacement?: InventoryReplacementSummary | null;
+  /** نتیجه فروش لازم برای جبران عقب‌ماندگی (اختیاری) */
+  catchUp?: CapitalCatchUpResult | null;
+  /** آیا نرخ‌های تاریخی دلار/طلا موجودند؟ */
+  usdShortfallLabel?: string;
+}
+
+export interface ExecutiveEconomicSummaryResult {
+  operatingStatusLabel: string;
+  operatingStatusKind: BreakEvenStatusKind;
+  capitalComparisonTitle: string;
+  capitalStatusLabel: string;
+  /** پاسخ‌های کلیدی ۱۰گانه */
+  totalStartupCapital: number | null;
+  recoverableAssetsValue: number | null;
+  netRecoverableValue: number | null;
+  sunkCostsTotal: number | null;
+  financialLiabilitiesTotal: number | null;
+  usdGapTomans: number | null;
+  goldGapTomans: number | null;
+  cashBreakEvenMonthly: number | null;
+  cashBreakEvenDaily: number | null;
+  accountingBreakEvenMonthly: number | null;
+  accountingBreakEvenDaily: number | null;
+  economicBreakEvenMonthly: number | null;
+  economicBreakEvenDaily: number | null;
+  extraMonthlyNeededForEconomicBE: number | null;
+  extraDailyNeededForEconomicBE: number | null;
+  catchUpTotalMonthlySales: number | null;
+  catchUpExtraDailySales: number | null;
+  /** متن توضیحی پویا به زبان ساده بر اساس اعداد واقعی کاربر */
+  narrativeLines: string[];
+  /** گزارش ممیزی خودکار دوباره‌شماری و کمبود داده */
+  auditItems: DoubleCountAuditItem[];
+}
+
+function fmtTomanFa(v: number): string {
+  const abs = Math.round(Math.abs(v)).toLocaleString('en-US');
+  const fa = abs.replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+  return `${v < 0 ? '-' : ''}${fa} تومان`;
+}
+
+export function auditDoubleCounting(
+  input: ExecutiveEconomicSummaryInput
+): DoubleCountAuditItem[] {
+  const items: DoubleCountAuditItem[] = [];
+
+  if (input.threeTier.ownerLaborDoubleCountPrevented) {
+    items.push({
+      code: 'owner_labor_overlap',
+      severity: 'info',
+      message:
+        'دستمزد واقعی پرداختی به مالک از ارزش فرصت کار او کسر شد تا کار مالک دو بار شمرده نشود.'
+    });
+  }
+
+  if (input.benchmark?.hasMissingUsdRates) {
+    items.push({
+      code: 'missing_historical_usd',
+      severity: 'warn',
+      message:
+        'نرخ تاریخی دلار برای برخی سرمایه‌گذاری‌ها وارد نشده است؛ مقایسه دلاری فقط روی اقلام دارای نرخ انجام شد.'
+    });
+  }
+
+  if (input.benchmark?.hasMissingGoldRates) {
+    items.push({
+      code: 'missing_historical_gold',
+      severity: 'warn',
+      message:
+        'قیمت تاریخی طلای ۱۸ عیار برای برخی سرمایه‌گذاری‌ها وارد نشده است؛ مقایسه طلایی فقط روی اقلام دارای قیمت انجام شد.'
+    });
+  }
+
+  if (input.replacement?.hasPaperProfitButShortfall) {
+    items.push({
+      code: 'paper_profit_restock_shortfall',
+      severity: 'warn',
+      message:
+        'سود بر اساس قیمت خرید اولیه مثبت است، اما به دلیل رشد قیمت جایگزینی، پول فروش برای خرید مجدد همان تعداد کالا کافی نیست.'
+    });
+  }
+
+  if (input.threeTier.contributionMarginRatioPercent <= 0) {
+    items.push({
+      code: 'negative_contribution_margin',
+      severity: 'warn',
+      message:
+        'حاشیه مشارکت صفر یا منفی است؛ افزایش فروش در این ساختار قیمتی زیان را کاهش نمی‌دهد.'
+    });
+  }
+
+  if (!input.threeTier.tierOrderValid) {
+    items.push({
+      code: 'tier_order_anomaly',
+      severity: 'warn',
+      message:
+        'ترتیب سه سطح سربه‌سر غیرمعمول است؛ مبنای هزینه‌های ثابت و استهلاک را بررسی کنید.'
+    });
+  }
+
+  return items;
+}
+
+export function buildExecutiveEconomicSummary(
+  input: ExecutiveEconomicSummaryInput
+): ExecutiveEconomicSummaryResult {
+  const { threeTier, status, benchmark, replacement, catchUp } = input;
+  const days = Math.max(1, threeTier.operatingDaysPerMonth || DEFAULT_OPERATING_DAYS_PER_MONTH);
+  const actual = Math.max(0, input.actualMonthlySales || 0);
+
+  const econMonthly = threeTier.economic.monthlyRequiredSales;
+  const extraEconMonthly =
+    econMonthly !== null && actual < econMonthly ? round12(D(econMonthly).minus(D(actual))) : 0;
+  const extraEconDaily =
+    extraEconMonthly !== null && extraEconMonthly > 0
+      ? round12(D(extraEconMonthly).div(D(days)))
+      : 0;
+
+  const capitalComparisonTitle = input.hasFullCashFlowLedger
+    ? 'بازده تجمعی کل کسب‌وکار در مقایسه با دلار و طلا'
+    : 'مقایسه ارزش سرمایه‌گذاری اولیه با دلار و طلا';
+
+  let capitalStatusLabel = 'در انتظار ورود نرخ‌های تاریخی';
+  let usdGap: number | null = null;
+  let goldGap: number | null = null;
+
+  if (benchmark) {
+    const hasUsd = benchmark.totalUsdValueTodayToman > 0;
+    const hasGold = benchmark.totalGoldValueTodayToman > 0;
+    usdGap = hasUsd ? benchmark.usdNetGapToman : null;
+    goldGap = hasGold ? benchmark.goldNetGapToman : null;
+
+    if (hasUsd && hasGold) {
+      if (benchmark.usdNetGapToman >= 0 && benchmark.goldNetGapToman >= 0) {
+        capitalStatusLabel = 'جلوتر از دلار و طلا';
+      } else if (benchmark.usdNetGapToman < 0 && benchmark.goldNetGapToman < 0) {
+        capitalStatusLabel = 'عقب‌تر از دلار و طلا';
+      } else {
+        capitalStatusLabel =
+          benchmark.usdNetGapToman < 0 ? 'عقب‌تر از دلار، جلوتر از طلا' : 'جلوتر از دلار، عقب‌تر از طلا';
+      }
+    } else if (hasUsd) {
+      capitalStatusLabel = benchmark.usdNetGapToman >= 0 ? 'جلوتر از دلار' : 'عقب‌تر از دلار';
+    } else if (hasGold) {
+      capitalStatusLabel = benchmark.goldNetGapToman >= 0 ? 'جلوتر از طلا' : 'عقب‌تر از طلا';
+    }
+  }
+
+  const narrativeLines: string[] = [];
+
+  // ۱. وضعیت فعالیت جاری
+  if (threeTier.contributionMarginRatioPercent <= 0) {
+    narrativeLines.push(
+      'با ترکیب فعلی قیمت و هزینه‌های متغیر، حاشیه مشارکت صفر یا منفی است؛ پیش از افزایش فروش باید قیمت‌گذاری یا بهای خرید اصلاح شود.'
+    );
+  } else if (status.kind === 'cash_loss') {
+    narrativeLines.push(
+      `با فروش ماهانه فعلی (${fmtTomanFa(actual)})، درآمد حتی هزینه‌های نقدی و جاری را پوشش نمی‌دهد و فعالیت با کسری نقدینگی روبه‌رو است.`
+    );
+  } else if (status.kind === 'at_cash_be' || status.kind === 'cash_surplus_accounting_loss') {
+    narrativeLines.push(
+      `فروش فعلی (${fmtTomanFa(actual)}) هزینه‌های نقدی را پوشش می‌دهد، اما پس از احتساب استهلاک هنوز به سربه‌سر حسابداری نرسیده است.`
+    );
+  } else if (status.kind === 'at_accounting_be' || status.kind === 'accounting_profit_economic_loss') {
+    narrativeLines.push(
+      `کسب‌وکار از نظر حسابداری در محدوده سربه‌سر یا سود است، اما هنوز ارزش کار مالک و هزینه فرصت سرمایه به‌طور کامل جبران نشده است.`
+    );
+  } else {
+    narrativeLines.push(
+      `فروش ماهانه فعلی (${fmtTomanFa(actual)}) تمام هزینه‌های نقدی، استهلاک، ارزش کار مالک و هزینه فرصت سرمایه را پوشش داده است.`
+    );
+  }
+
+  // ۲. فاصله تا سربه‌سر اقتصادی
+  if (econMonthly !== null && extraEconMonthly > 0) {
+    narrativeLines.push(
+      `برای رسیدن به سربه‌سر اقتصادی، باید فروش ماهانه به ${fmtTomanFa(econMonthly)} برسد (افزایش ${fmtTomanFa(extraEconMonthly)} در ماه یا ${fmtTomanFa(extraEconDaily)} در روز).`
+    );
+  }
+
+  // ۳. مقایسه سرمایه اولیه با دلار و طلا
+  if (usdGap !== null || goldGap !== null) {
+    const parts: string[] = [];
+    if (usdGap !== null) {
+      parts.push(
+        usdGap >= 0
+          ? `${fmtTomanFa(usdGap)} جلوتر از دلار`
+          : `${fmtTomanFa(Math.abs(usdGap))} عقب‌تر از دلار`
+      );
+    }
+    if (goldGap !== null) {
+      parts.push(
+        goldGap >= 0
+          ? `${fmtTomanFa(goldGap)} جلوتر از طلای ۱۸ عیار`
+          : `${fmtTomanFa(Math.abs(goldGap))} عقب‌تر از طلای ۱۸ عیار`
+      );
+    }
+    narrativeLines.push(`ارزش خالص قابل بازیابی سرمایه در حال حاضر ${parts.join(' و ')} است.`);
+  } else if (benchmark) {
+    narrativeLines.push(
+      'برای مقایسه دقیق سرمایه با دلار و طلای ۱۸ عیار، نرخ خرید در تاریخ پرداخت‌ها را وارد کنید.'
+    );
+  }
+
+  // ۴. هشدار بهای جایگزینی
+  if (replacement?.hasPaperProfitButShortfall) {
+    narrativeLines.push(
+      `توجه: سود بر اساس خرید اولیه ${fmtTomanFa(replacement.totalHistoricalGrossProfit)} است، اما برای خرید مجدد همان تعداد کالا ${fmtTomanFa(Math.abs(replacement.totalRestockCapitalGap))} کسری سرمایه دارید.`
+    );
+  }
+
+  // ۵. هدف جبران عقب‌ماندگی
+  if (catchUp && catchUp.totalMonthlySalesWithEconomicBE !== null && (catchUp.extraMonthlySales ?? 0) > 0) {
+    narrativeLines.push(
+      `برای پوشش کامل هزینه‌های اقتصادی و جبران عقب‌ماندگی در دوره انتخاب‌شده، به فروش ماهانه ${fmtTomanFa(catchUp.totalMonthlySalesWithEconomicBE)} نیاز دارید.`
+    );
+  }
+
+  return {
+    operatingStatusLabel: status.label,
+    operatingStatusKind: status.kind,
+    capitalComparisonTitle,
+    capitalStatusLabel,
+    totalStartupCapital: benchmark ? benchmark.totalPaidCapital : null,
+    recoverableAssetsValue: benchmark ? benchmark.totalRecoverablePrincipal : null,
+    netRecoverableValue: benchmark ? benchmark.netRecoverableValue : null,
+    sunkCostsTotal: benchmark ? benchmark.sunkCostsTotal : null,
+    financialLiabilitiesTotal: benchmark ? benchmark.financialLiabilitiesTotal : null,
+    usdGapTomans: usdGap,
+    goldGapTomans: goldGap,
+    cashBreakEvenMonthly: threeTier.cash.monthlyRequiredSales,
+    cashBreakEvenDaily: threeTier.cash.dailyRequiredSales,
+    accountingBreakEvenMonthly: threeTier.accounting.monthlyRequiredSales,
+    accountingBreakEvenDaily: threeTier.accounting.dailyRequiredSales,
+    economicBreakEvenMonthly: econMonthly,
+    economicBreakEvenDaily: threeTier.economic.dailyRequiredSales,
+    extraMonthlyNeededForEconomicBE: extraEconMonthly,
+    extraDailyNeededForEconomicBE: extraEconDaily,
+    catchUpTotalMonthlySales: catchUp?.totalMonthlySalesWithEconomicBE ?? null,
+    catchUpExtraDailySales: catchUp?.extraDailySales ?? null,
+    narrativeLines,
+    auditItems: auditDoubleCounting(input)
+  };
+}
