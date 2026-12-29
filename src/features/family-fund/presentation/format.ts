@@ -86,6 +86,14 @@ export function parseNumericInput(raw: string): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** کلاس مشترک کارت‌های ظریف دارینو */
+/** کلاس واحد کارت‌های شیشه‌ای با حاشیه سفید ظریف دورتادور برای نسخه PWA و وب */
+export const whiteFrameCardClass =
+  'min-w-0 rounded-2xl border border-white/95 bg-card/88 shadow-[0_2px_14px_rgba(15,23,42,0.045)] ring-1 ring-slate-900/[0.045] backdrop-blur-md dark:border-white/15 dark:bg-card/80 dark:shadow-[0_2px_16px_rgba(0,0,0,0.28)] dark:ring-white/[0.05]';
+
+/** کلاس مشترک کارت‌های ظریف داخلی/ثانویه ماژول صندوق حمایتی */
 export const hairlineCardClass =
-  'rounded-2xl border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70';
+  'min-w-0 rounded-2xl border border-white/85 bg-card/78 shadow-[0_1px_10px_rgba(15,23,42,0.03)] ring-1 ring-slate-900/[0.035] backdrop-blur-md dark:border-white/12 dark:bg-card/70 dark:ring-white/[0.04]';
+
+/** پنل پیش‌نمایش عددی ظریف داخل مودال‌ها و ویزارد */
+export const previewPanelClass =
+  'rounded-xl border border-white/90 bg-surface-2/65 p-3 ring-1 ring-slate-900/[0.035] dark:border-white/10 dark:bg-surface-2/50 dark:ring-white/[0.04]';
