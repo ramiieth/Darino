@@ -570,7 +570,7 @@ export function StartupCapitalSection({
           <p className="font-bold text-ink">مقایسه با دلار (مستقل)</p>
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
             <span className="text-muted">ارزش معادل امروز در دلار</span>
-            <span className="min-w-0 font-extrabold text-ink">{toman(benchmark.totalUsdValueTodayToman)}</span>
+            <span className="min-w-0 whitespace-nowrap font-extrabold tabular-nums text-ink">{toman(benchmark.totalUsdValueTodayToman)}</span>
           </div>
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
             <span className="text-muted">اختلاف با ارزش خالص قابل بازیابی</span>
@@ -598,7 +598,7 @@ export function StartupCapitalSection({
           <p className="font-bold text-ink">مقایسه با طلای ۱۸ عیار (مستقل)</p>
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
             <span className="text-muted">ارزش معادل امروز در طلا</span>
-            <span className="min-w-0 font-extrabold text-ink">{toman(benchmark.totalGoldValueTodayToman)}</span>
+            <span className="min-w-0 whitespace-nowrap font-extrabold tabular-nums text-ink">{toman(benchmark.totalGoldValueTodayToman)}</span>
           </div>
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
             <span className="text-muted">اختلاف با ارزش خالص قابل بازیابی</span>

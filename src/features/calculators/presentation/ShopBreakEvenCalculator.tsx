@@ -199,7 +199,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-field bg-surface-2 px-3.5 py-2.5">
       <span className="text-xs font-semibold text-muted">نرخ زنده تتر در برنامه</span>
       <span className="flex items-center gap-2">
-        <span className="text-sm font-bold text-ink">{live.rate !== null ? toman(live.rate) : '—'}</span>
+        <span className="whitespace-nowrap text-sm font-bold tabular-nums text-ink">{live.rate !== null ? toman(live.rate) : '—'}</span>
         <StatusDot
           tone={liveTone}
           pulse={live.kind === 'live'}
@@ -702,7 +702,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
           <KeyValueList
             dense
             rows={[
-              { label: 'مانده بدهی خرید چکی', value: toman(r.creditDebtTomans) },
+              { label: 'مانده بدهی خرید چکی', value: <span className="whitespace-nowrap tabular-nums">{toman(r.creditDebtTomans)}</span> },
               {
                 label: 'بازده خالص خرید چکی پس از کسر کارمزد',
                 hint: 'تفاوت رشد دلار با کارمزد خرید چکی',
@@ -710,7 +710,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
               },
               {
                 label: 'مبلغی که تاکنون از طریق خرید چکی جبران شده',
-                value: <span className="text-positive">{toman(r.creditShieldTomans)}</span>
+                value: <span className="whitespace-nowrap tabular-nums text-positive">{toman(r.creditShieldTomans)}</span>
               },
               {
                 label: 'مبلغ باقی‌مانده برای جبران از طریق سود فروش',
