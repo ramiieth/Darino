@@ -297,7 +297,7 @@ export function validateSale(
   if (d(input.usdtSold).gt(available)) {
     return {
       ok: false,
-      error: `موجودی تتر کافی نیست. حداکثر قابل فروش: ${num(available, 6)} USDT`
+      error: `موجودی تتر کافی نیست. حداکثر قابل فروش: ${num(available, 6)} تتر`
     };
   }
 
@@ -353,7 +353,7 @@ export function validateLotMutation(
   if (projectedIn.lt(totalSold)) {
     return {
       ok: false,
-      error: `با این تغییر، موجودی تتر منفی می‌شود (مجموع فروش‌های ثبت‌شده: ${num(totalSold, 6)} USDT). ابتدا فروش‌های وابسته را اصلاح کنید.`
+      error: `با این تغییر، موجودی تتر منفی می‌شود (مجموع فروش‌های ثبت‌شده: ${num(totalSold, 6)} تتر). ابتدا فروش‌های وابسته را اصلاح کنید.`
     };
   }
   if (data.sales.length > 0) {
