@@ -577,7 +577,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
             </Badge>
           </div>
 
-          <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5" aria-label="پله‌های وضعیت کل کسب‌وکار">
+          <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="پله‌های وضعیت کل کسب‌وکار">
             {[
               {
                 key: 'cash_loss',

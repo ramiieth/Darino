@@ -459,7 +459,7 @@ export function StartupCapitalSection({
       </div>
 
       {/* نرخ‌های مرجع امروز و دکور پایه */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 items-end gap-2.5 sm:grid-cols-2">
         <Field
           label="قیمت فعلی دلار"
           hint="برای ارزیابی امروز"
@@ -514,7 +514,7 @@ export function StartupCapitalSection({
       </div>
 
       {/* تفکیک مجموع بر اساس ماهیت اقتصادی */}
-      <MetricGrid cols={4} className="grid-cols-1 border-t border-divider/60 pt-3 sm:grid-cols-2 lg:grid-cols-4">
+      <MetricGrid cols={2} className="grid-cols-1 border-t border-divider/60 pt-3 sm:grid-cols-2">
         <Metric
           label="کل سرمایه‌گذاری اولیه"
           value={<TomanAmount value={benchmark.totalPaidCapital} />}
@@ -670,7 +670,7 @@ export function StartupCapitalSection({
                       </button>
                     )}
                   </div>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+                  <div className="grid grid-cols-1 items-end gap-2.5 sm:grid-cols-2">
                     <Field label="مبلغ پرداختی (تومان)">
                       <Input
                         dir="ltr"
@@ -740,7 +740,7 @@ export function StartupCapitalSection({
       {/* عملکرد واقعی سرمایه‌گذاری (اختیاری) */}
       <Disclosure summary="عملکرد واقعی سرمایه‌گذاری (در صورت ورود جریان‌های مالی بعدی)">
         <div className="space-y-3 pt-2">
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 items-end gap-2.5 sm:grid-cols-2">
             <Field label="سرمایه‌گذاری‌های بعدی (تومان)">
               <Input
                 dir="ltr"
@@ -811,7 +811,7 @@ export function StartupCapitalSection({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
             <p className="text-xs font-semibold text-muted">مبنای جبران</p>
             <SegmentedControl<'usd' | 'gold'>
@@ -888,7 +888,7 @@ export function StartupCapitalSection({
           </div>
         </div>
 
-        <MetricGrid cols={4} className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <MetricGrid cols={2} className="grid-cols-1 sm:grid-cols-2">
           <Metric
             label="مبلغ عقب‌ماندگی هدف"
             value={toman(catchUp.targetShortfallToman)}
