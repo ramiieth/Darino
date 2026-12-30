@@ -88,9 +88,9 @@ export function WorkforceDoughnutChart() {
     <div className="relative mx-auto h-56 w-56 sm:h-60 sm:w-60">
       <Doughnut data={data} options={options} />
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-[11px] font-semibold text-muted">جمعیت در سن کار</span>
+        <span className="text-xs font-semibold text-muted">جمعیت در سن کار</span>
         <span className="mt-0.5 text-xl font-extrabold text-ink">{toFaDigits('66.09')}</span>
-        <span className="text-[11px] font-semibold text-muted">میلیون نفر</span>
+        <span className="text-xs font-semibold text-muted">میلیون نفر</span>
       </div>
     </div>
   );
@@ -323,9 +323,9 @@ export function AtiyehAllocationDoughnutChart() {
     <div className="relative mx-auto h-56 w-56 sm:h-60 sm:w-60">
       <Doughnut data={data} options={options} />
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-[11px] font-semibold text-muted">صندوق آتیه مفید</span>
+        <span className="text-xs font-semibold text-muted">صندوق آتیه مفید</span>
         <span className="mt-0.5 text-lg font-extrabold text-ink">صدور و ابطال</span>
-        <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">مالیات ۰٪</span>
+        <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">مالیات ۰٪</span>
       </div>
     </div>
   );

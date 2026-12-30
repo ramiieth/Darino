@@ -633,7 +633,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
               </div>
 
               {athRangeInfo && (
-                <div className="flex flex-wrap gap-1.5 text-[11px]">
+                <div className="flex flex-wrap gap-1.5 text-xs">
                   <span className="rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 font-bold text-rose-600 dark:text-rose-300">
                     سقف تاریخی: {athRangeInfo.athPriceFa} ({athRangeInfo.drawdownClearFa})
                   </span>
@@ -689,12 +689,12 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
 
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               <div className="rounded-control bg-surface-2/60 px-2.5 py-2">
-                <p className="text-[10px] text-muted">موجودی فعلی این ارز</p>
+                <p className="text-2xs text-muted">موجودی فعلی این ارز</p>
                 <p className="mt-0.5 text-xs font-extrabold text-ink">
                   {effectiveQty > 0 ? (
                     <>
                       <span dir="ltr">{fmtQty(effectiveQty)}</span>{' '}
-                      <span className="text-[10px] font-semibold text-subtle">
+                      <span className="text-2xs font-semibold text-subtle">
                         (<MoneyValue value={effectiveQty * livePrice} />)
                       </span>
                     </>
@@ -704,13 +704,13 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                 </p>
               </div>
               <div className="rounded-control bg-surface-2/60 px-2.5 py-2">
-                <p className="text-[10px] text-muted">میانگین خرید فعلی شما</p>
+                <p className="text-2xs text-muted">میانگین خرید فعلی شما</p>
                 <p className="mt-0.5 text-xs font-extrabold text-ink">
                   {hasEffectivePosition ? (
                     <>
                       <MoneyValue value={effectiveAvgCost} />
                       {distFromAvgPct !== null && (
-                        <span className={cn('ms-1 text-[10px] font-bold', distFromAvgPct >= 0 ? 'text-positive' : 'text-negative')}>
+                        <span className={cn('ms-1 text-2xs font-bold', distFromAvgPct >= 0 ? 'text-positive' : 'text-negative')}>
                           ({fmtPct(distFromAvgPct, 1)})
                         </span>
                       )}
@@ -721,18 +721,18 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                 </p>
               </div>
               <div className="rounded-control bg-surface-2/60 px-2.5 py-2">
-                <p className="text-[10px] text-muted">نقدینگی آزاد (استیبل‌کوین)</p>
+                <p className="text-2xs text-muted">نقدینگی آزاد (استیبل‌کوین)</p>
                 <p className="mt-0.5 text-xs font-extrabold text-ink">
                   {walletPos.stableCashUsd > 0 ? <MoneyValue value={walletPos.stableCashUsd} /> : '—'}
                 </p>
               </div>
               <div className="rounded-control bg-accent-soft/45 px-2.5 py-2">
-                <p className="text-[10px] text-muted">میانگین جدید (پر شدن ۳ پله)</p>
+                <p className="text-2xs text-muted">میانگین جدید (پر شدن ۳ پله)</p>
                 <p className="mt-0.5 text-xs font-extrabold text-accent">
                   {fullFillPostAvg ? (
                     <>
                       <MoneyValue value={fullFillPostAvg.newAvgCost} />{' '}
-                      <span className="text-[10px] font-bold">
+                      <span className="text-2xs font-bold">
                         ({fmtPct(fullFillPostAvg.deltaPct, 1)})
                       </span>
                     </>
@@ -767,7 +767,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                   <p className="text-xs font-extrabold text-ink">۱. لنگر + شکار ریزش</p>
                   <Badge tone="gain">شارپ ۲.۰۸</Badge>
                 </div>
-                <p className="mt-0.5 text-[11px] leading-5 text-muted">
+                <p className="mt-0.5 text-xs leading-5 text-muted">
                   ۳۰٪ ورود پایه در T-3 + ۷۰٪ سفارش لیمیت روی ریزش و خروج پایان ماه
                 </p>
               </div>
@@ -792,7 +792,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                   <p className="text-xs font-extrabold text-ink">۲. شکارچی خالص ریزش</p>
                   <Badge tone="info">برد ۸۰.۵٪</Badge>
                 </div>
-                <p className="mt-0.5 text-[11px] leading-5 text-muted">
+                <p className="mt-0.5 text-xs leading-5 text-muted">
                   هر ۳ پله لیمیت زیر قیمت فعلی برای کاهش حداکثری میانگین خرید
                 </p>
               </div>
@@ -814,7 +814,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
               <Sparkles className={cn('mt-0.5 h-4 w-4 shrink-0', mode === 'holder-monthly-dca' ? 'text-accent' : 'text-muted')} />
               <div>
                 <p className="text-xs font-extrabold text-ink">۳. خرید هولدرها (بدون فروش)</p>
-                <p className="mt-0.5 text-[11px] leading-5 text-muted">
+                <p className="mt-0.5 text-xs leading-5 text-muted">
                   خرید پله‌ای در ارزان‌ترین روزهای پیش از رالی پایان ماه برای هولد
                 </p>
               </div>
@@ -867,7 +867,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                         <p className="truncate text-xs font-extrabold text-ink" dir="ltr">
                           {a.symbolDisplay}
                         </p>
-                        <p className="truncate text-[10px] text-muted">{a.nameFa.split('(')[0].trim()}</p>
+                        <p className="truncate text-2xs text-muted">{a.nameFa.split('(')[0].trim()}</p>
                       </div>
                     </button>
                   );
@@ -893,8 +893,8 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                 >
                   <VenueBadgeLogo venueId={v.id} label={v.shortFa} size={22} />
                   <div className="min-w-0">
-                    <p className="truncate text-[11px] font-extrabold text-ink">{v.shortFa}</p>
-                    <p className="truncate text-[10px] text-muted">{vis.tagFa}</p>
+                    <p className="truncate text-xs font-extrabold text-ink">{v.shortFa}</p>
+                    <p className="truncate text-2xs text-muted">{vis.tagFa}</p>
                   </div>
                 </button>
               );
@@ -1033,7 +1033,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                         </span>{' '}
                         <span
                           className={cn(
-                            'rounded-full px-2 py-0.5 text-[10px] font-bold',
+                            'rounded-full px-2 py-0.5 text-2xs font-bold',
                             tr.dipFromRefPct < 0
                               ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                               : 'bg-surface-2 text-muted'
@@ -1048,7 +1048,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                         <MoneyValue value={tr.amountUsd} /> ({toFaDigits(tr.sharePct)}٪)
                       </span>
                     </div>
-                    <p className="text-[11px] text-muted">{tr.noteFa}</p>
+                    <p className="text-xs text-muted">{tr.noteFa}</p>
                   </li>
                 ))}
               </ul>
@@ -1065,7 +1065,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
               </div>
 
               <div className="overflow-x-auto rounded-field border border-divider/70 bg-surface-2/40 p-2">
-                <table className="w-full text-right text-[11px]">
+                <table className="w-full text-right text-xs">
                   <thead>
                     <tr className="border-b border-divider text-muted">
                       <th className="pb-1.5">سناریو</th>
@@ -1094,7 +1094,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                             {postAvg ? (
                               <span>
                                 {fmtPriceSmart(postAvg.newAvgCost)} دلار{' '}
-                                <span className={cn('text-[10px]', postAvg.deltaPct <= 0 ? 'text-positive' : 'text-muted')}>
+                                <span className={cn('text-2xs', postAvg.deltaPct <= 0 ? 'text-positive' : 'text-muted')}>
                                   ({fmtPct(postAvg.deltaPct, 1)})
                                 </span>
                               </span>
@@ -1115,21 +1115,21 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
               {mode !== 'holder-monthly-dca' && (
                 <div className="grid grid-cols-3 gap-2 text-xs">
                   <div className="rounded-field bg-emerald-500/10 p-2">
-                    <p className="text-[10px] text-muted">هدف خروج T-0</p>
+                    <p className="text-2xs text-muted">هدف خروج T-0</p>
                     <p className="font-extrabold text-positive">{fmtPriceSmart(signalTicket.execution.targetPrice)} دلار</p>
                   </div>
                   <div className="rounded-field bg-rose-500/10 p-2">
-                    <p className="text-[10px] text-muted">حد ضرر اضطراری</p>
+                    <p className="text-2xs text-muted">حد ضرر اضطراری</p>
                     <p className="font-extrabold text-negative">{fmtPriceSmart(signalTicket.execution.stopLossPrice)} دلار</p>
                   </div>
                   <div className="rounded-field bg-surface-2/80 p-2">
-                    <p className="text-[10px] text-muted">حداکثر ریسک</p>
+                    <p className="text-2xs text-muted">حداکثر ریسک</p>
                     <p className="font-extrabold text-negative"><MoneyValue value={dcaPlan.worstCaseLossUsd} /></p>
                   </div>
                 </div>
               )}
 
-              <p className="rounded-field bg-amber-500/10 px-3 py-2 text-[11px] font-semibold leading-5 text-ink">
+              <p className="rounded-field bg-amber-500/10 px-3 py-2 text-xs font-semibold leading-5 text-ink">
                 {dcaPlan.warningFa}
               </p>
             </Surface>
@@ -1151,7 +1151,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                         type="button"
                         onClick={() => setGasUsdStr(String(g.gasUsdPerTx))}
                         className={cn(
-                          'rounded-full border px-2.5 py-1 text-[11px] font-bold',
+                          'rounded-full border px-2.5 py-1 text-xs font-bold',
                           Number(gasUsdStr) === g.gasUsdPerTx
                             ? 'border-accent bg-accent-soft text-accent'
                             : 'border-divider bg-card text-muted'
@@ -1269,7 +1269,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                     <p className={cn('font-mono font-extrabold', m.meanNetReturnPct > 0 ? 'text-positive' : 'text-negative')} dir="ltr">
                       {fmtPct(m.meanNetReturnPct, 2)}
                     </p>
-                    <p className="text-[10px] text-muted">برد: {toFaDigits(m.winRateNetPct)}٪</p>
+                    <p className="text-2xs text-muted">برد: {toFaDigits(m.winRateNetPct)}٪</p>
                   </div>
                 ))}
               </div>

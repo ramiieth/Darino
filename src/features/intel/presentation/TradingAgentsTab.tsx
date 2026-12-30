@@ -448,11 +448,11 @@ export function TradingAgentsTab({
                       </span>
                       <span
                         dir="ltr"
-                        className="rounded-md bg-card px-1.5 py-0.5 text-[11px] font-bold text-muted ring-1 ring-divider"
+                        className="rounded-md bg-card px-1.5 py-0.5 text-xs font-bold text-muted ring-1 ring-divider"
                       >
                         {activeVisual.ticker}
                       </span>
-                      <Badge tone={catMeta.tone} className="text-[10px]">
+                      <Badge tone={catMeta.tone} className="text-2xs">
                         {catMeta.short}
                       </Badge>
                     </div>
@@ -463,7 +463,7 @@ export function TradingAgentsTab({
                           value={selectedMarket.change24h}
                           digits={2}
                           className={cn(
-                            'rounded-md px-1.5 py-0.5 text-[11px] font-bold',
+                            'rounded-md px-1.5 py-0.5 text-xs font-bold',
                             selectedMarket.change24h >= 0
                               ? 'bg-gain/10 text-positive'
                               : 'bg-negative/10 text-negative'
@@ -590,7 +590,7 @@ export function TradingAgentsTab({
                 <Bot className="h-4 w-4 animate-pulse text-accent" aria-hidden />
                 <span>در حال برگزاری جلسهٔ تحلیل روی {activeVisual.nameFa}…</span>
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-muted">
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
                 <span className="rounded-full bg-card px-2.5 py-0.5 font-semibold text-ink ring-1 ring-divider">۱. بررسی نمودار و شاخص‌ها</span>
                 <span>←</span>
                 <span className="rounded-full bg-card px-2.5 py-0.5 font-semibold text-ink ring-1 ring-divider">۲. مناظره موافق و مخالف</span>
@@ -683,7 +683,7 @@ export function TradingAgentsTab({
                       <span>{t.label}</span>
                       <span
                         className={cn(
-                          'rounded-full px-2 py-0.5 text-[10px]',
+                          'rounded-full px-2 py-0.5 text-2xs',
                           selected ? 'bg-white/15 text-white' : 'bg-surface-2 text-subtle'
                         )}
                       >
@@ -926,7 +926,7 @@ function MarketPickerSheet({
                 <span>{cat.label}</span>
                 <span
                   className={cn(
-                    'rounded-full px-1.5 py-0.2 text-[10px]',
+                    'rounded-full px-1.5 py-0.2 text-2xs',
                     selected ? 'bg-white/20 text-white' : 'bg-card text-subtle'
                   )}
                 >
@@ -967,13 +967,13 @@ function MarketPickerSheet({
                         </span>
                         <span
                           dir="ltr"
-                          className="rounded bg-card px-1.5 py-0.5 text-[10px] font-bold text-muted ring-1 ring-divider"
+                          className="rounded bg-card px-1.5 py-0.5 text-2xs font-bold text-muted ring-1 ring-divider"
                         >
                           {v.ticker}
                         </span>
                       </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-subtle">
-                        <Badge tone={catMeta.tone} className="px-1.5 py-0 text-[9px]">
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-subtle">
+                        <Badge tone={catMeta.tone} className="px-1.5 py-0 text-2xs">
                           {catMeta.short}
                         </Badge>
                         <span>سقف اهرم {toFaDigits(m.maxLeverage)} برابر</span>
@@ -983,7 +983,7 @@ function MarketPickerSheet({
 
                   <div className="shrink-0 text-end">
                     <div className="text-xs font-extrabold text-ink sm:text-sm">
-                      <PriceUsd value={m.markPx} unitClassName="text-[10px] font-normal text-muted" />
+                      <PriceUsd value={m.markPx} unitClassName="text-2xs font-normal text-muted" />
                     </div>
                     {m.change24h !== null && (
                       <div className="mt-0.5">
@@ -1076,7 +1076,7 @@ function LiveQuantitativePreReadCard({
           </div>
 
           <div className={cn('rounded-2xl border px-4 py-2 text-center', scoreToneClass)}>
-            <span className="block text-[10px] font-bold opacity-80">امتیاز کلی بازار</span>
+            <span className="block text-2xs font-bold opacity-80">امتیاز کلی بازار</span>
             <div className="mt-0.5 flex items-baseline justify-center gap-1">
               <bdi dir="ltr" className="num-ltr text-2xl font-black">
                 {toFaDigits(baseline.sentimentScore.toFixed(1))}
@@ -1088,7 +1088,7 @@ function LiveQuantitativePreReadCard({
 
         {/* نوار دوقطبی امتیاز با نشانگر میانه */}
         <div className="mt-5 rounded-2xl bg-surface-2/60 p-3.5">
-          <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-muted">
+          <div className="mb-2 flex items-center justify-between text-xs font-bold text-muted">
             <span>فشار فروش (۰)</span>
             <span>تعادل (۵)</span>
             <span>قدرت خرید (۱۰)</span>
@@ -1103,16 +1103,16 @@ function LiveQuantitativePreReadCard({
           </div>
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-gain/10 px-2.5 py-0.5 text-[11px] font-bold text-positive">
+              <span className="inline-flex items-center gap-1 rounded-full bg-gain/10 px-2.5 py-0.5 text-xs font-bold text-positive">
                 {toFaDigits(bullCount)} نشانهٔ مثبت
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-negative/10 px-2.5 py-0.5 text-[11px] font-bold text-negative">
+              <span className="inline-flex items-center gap-1 rounded-full bg-negative/10 px-2.5 py-0.5 text-xs font-bold text-negative">
                 {toFaDigits(bearCount)} نشانهٔ منفی
               </span>
             </div>
-            <div className="flex items-center gap-1.5 text-[11px] text-muted">
+            <div className="flex items-center gap-1.5 text-xs text-muted">
               <span>فضای کلی بازارها:</span>
-              <Badge tone={macroMood.tone} className="text-[10px]">
+              <Badge tone={macroMood.tone} className="text-2xs">
                 {macroMood.label}
               </Badge>
             </div>

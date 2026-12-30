@@ -156,12 +156,12 @@ export default function BorosDashboard() {
                     <span className={cn('flex items-center gap-1.5 text-xs font-bold', active ? 'text-accent' : 'text-ink')}>
                       {label}
                       {value === 'opp' && activeMarkets.length > 0 && (
-                        <span className="rounded-full bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-muted tabular-nums">
+                        <span className="rounded-full bg-surface-2 px-1.5 py-0.5 text-2xs font-semibold text-muted tabular-nums">
                           {toFaDigits(activeMarkets.length)}
                         </span>
                       )}
                     </span>
-                    <span className="mt-0.5 block line-clamp-1 text-[11px] text-muted">{desc}</span>
+                    <span className="mt-0.5 block line-clamp-1 text-xs text-muted">{desc}</span>
                   </span>
                 </button>
               );

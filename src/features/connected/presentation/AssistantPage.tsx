@@ -374,7 +374,7 @@ export default function AssistantPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-5">
               <div>
-                <p className="text-[11px] font-semibold text-muted">ارزش کل پرتفولیو</p>
+                <p className="text-xs font-semibold text-muted">ارزش کل پرتفولیو</p>
                 <MoneyValue
                   value={p.total}
                   state={p.stale ? 'stale' : 'ready'}
@@ -384,7 +384,7 @@ export default function AssistantPage() {
 
               {portfolioSummary.stableCash >= 1 && (
                 <div className="border-s border-divider/70 ps-5">
-                  <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                  <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                     نقدینگی آزاد (استیبل‌کوین)
                   </p>
                   <MoneyValue
@@ -395,7 +395,7 @@ export default function AssistantPage() {
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <Badge tone={p.stale || p.partial ? 'warn' : 'gain'}>
                 {p.stale || p.partial ? 'داده ناقص / در حال همگام‌سازی' : 'متصل و به‌روز'}
               </Badge>
@@ -415,18 +415,18 @@ export default function AssistantPage() {
           {/* چیپ‌های دارایی‌های اصلی کیف پول با لوگو */}
           {portfolioSummary.topHoldings.length > 0 ? (
             <div className="flex flex-wrap items-center gap-1.5 border-t border-divider/60 pt-3">
-              <span className="flex items-center gap-1 text-[11px] font-bold text-muted">
+              <span className="flex items-center gap-1 text-xs font-bold text-muted">
                 <Wallet className="h-3.5 w-3.5 text-accent" />
                 دارایی‌های اصلی:
               </span>
               {portfolioSummary.topHoldings.map((h) => (
                 <span
                   key={h.symbol}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-card/90 py-0.5 pe-2.5 ps-1 text-[11px] font-bold text-ink ring-1 ring-divider/75"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-card/90 py-0.5 pe-2.5 ps-1 text-xs font-bold text-ink ring-1 ring-divider/75"
                 >
                   <MarketAssetLogo symbol={h.symbol} size={18} />
                   <span dir="ltr">{h.symbol}</span>
-                  <span className="text-[10px] font-semibold text-muted tabular-nums">
+                  <span className="text-2xs font-semibold text-muted tabular-nums">
                     <MoneyValue value={h.valueUsd} />
                   </span>
                 </span>
@@ -451,7 +451,7 @@ export default function AssistantPage() {
               <SlidersHorizontal className="h-4 w-4 text-accent" />
               <h3 className="text-sm font-extrabold text-ink">هدف، افق و ریسک‌پذیری شما</h3>
             </div>
-            <span className="text-[11px] text-muted">در هر تحلیل به دستیار یادآوری می‌شود</span>
+            <span className="text-xs text-muted">در هر تحلیل به دستیار یادآوری می‌شود</span>
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
@@ -471,7 +471,7 @@ export default function AssistantPage() {
                     type="button"
                     onClick={() => setProfile((x) => ({ ...x, horizon: preset }))}
                     className={cn(
-                      'rounded-full border px-2 py-0.5 text-[10px] font-bold transition',
+                      'rounded-full border px-2 py-0.5 text-2xs font-bold transition',
                       profile.horizon === preset
                         ? 'border-accent bg-accent-soft text-accent'
                         : 'border-divider bg-surface-2/60 text-muted hover:text-ink'
@@ -499,7 +499,7 @@ export default function AssistantPage() {
                     type="button"
                     onClick={() => setProfile((x) => ({ ...x, risk: preset }))}
                     className={cn(
-                      'rounded-full border px-2 py-0.5 text-[10px] font-bold transition',
+                      'rounded-full border px-2 py-0.5 text-2xs font-bold transition',
                       profile.risk === preset
                         ? 'border-accent bg-accent-soft text-accent'
                         : 'border-divider bg-surface-2/60 text-muted hover:text-ink'
@@ -562,7 +562,7 @@ export default function AssistantPage() {
                         <p className="text-xs font-extrabold text-ink group-hover:text-accent">
                           {sp.label}
                         </p>
-                        <p className="text-[11px] leading-5 text-muted">{sp.subtitle}</p>
+                        <p className="text-xs leading-5 text-muted">{sp.subtitle}</p>
                       </div>
                     </button>
                   );
@@ -587,7 +587,7 @@ export default function AssistantPage() {
                     <header className="mb-2.5 flex items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2">
                         {isUser ? (
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[10px] font-black text-card">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-2xs font-black text-card">
                             ش
                           </span>
                         ) : (
@@ -599,7 +599,7 @@ export default function AssistantPage() {
                           {isUser ? 'شما' : 'دستیار هوشمند دارینو'}
                         </span>
                         <time
-                          className="text-[10px] text-subtle"
+                          className="text-2xs text-subtle"
                           dateTime={new Date(m.at).toISOString()}
                         >
                           {new Date(m.at).toLocaleTimeString('fa-IR', {
@@ -613,7 +613,7 @@ export default function AssistantPage() {
                         <button
                           type="button"
                           onClick={() => void copyAnswer(m.text, i)}
-                          className="inline-flex items-center gap-1 rounded-full bg-surface-2/80 px-2.5 py-1 text-[10px] font-bold text-muted transition hover:text-ink"
+                          className="inline-flex items-center gap-1 rounded-full bg-surface-2/80 px-2.5 py-1 text-2xs font-bold text-muted transition hover:text-ink"
                         >
                           {copiedIdx === i ? (
                             <>
@@ -648,7 +648,7 @@ export default function AssistantPage() {
                       type="button"
                       disabled={!status}
                       onClick={() => void ask(sp.text)}
-                      className="rounded-full border border-divider/80 bg-surface-2/60 px-2.5 py-1 text-[11px] font-bold text-muted transition hover:border-accent/50 hover:text-ink"
+                      className="rounded-full border border-divider/80 bg-surface-2/60 px-2.5 py-1 text-xs font-bold text-muted transition hover:border-accent/50 hover:text-ink"
                     >
                       {sp.label}
                     </button>
@@ -669,7 +669,7 @@ export default function AssistantPage() {
               </span>
               <div className="space-y-0.5">
                 <p>در حال بررسی پرتفولیو، نقدینگی آزاد و بازارهای دارینو…</p>
-                <p className="text-[11px] font-normal text-muted">پاسخ دقیق و مستند تا چند ثانیه دیگر آماده می‌شود</p>
+                <p className="text-xs font-normal text-muted">پاسخ دقیق و مستند تا چند ثانیه دیگر آماده می‌شود</p>
               </div>
             </div>
           )}
@@ -698,7 +698,7 @@ export default function AssistantPage() {
               placeholder="بپرسید… مثلاً: با نقدینگی آزادم چطور پله‌ای روی BTC، SOL و NVDA وارد شوم؟"
             />
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-divider/50 px-1.5 pt-2">
-              <span className="text-[10px] text-subtle">
+              <span className="text-2xs text-subtle">
                 ارسال سریع با <kbd dir="ltr" className="rounded bg-surface-2 px-1 py-0.5 font-mono">⌘/Ctrl + Enter</kbd>
               </span>
               <div className="flex items-center gap-1.5">
@@ -726,7 +726,7 @@ export default function AssistantPage() {
           </div>
 
           {/* شفافیت داده‌های مبنا و حریم خصوصی (فشرده و بدون شلوغی) */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-muted">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-muted">
             <span className="inline-flex items-center gap-1.5">
               <Lock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
               فقط خلاصه مالی ارسال می‌شود (بدون آدرس کیف پول، کلید خصوصی یا هش تراکنش)
@@ -736,13 +736,13 @@ export default function AssistantPage() {
               {lastContext && (
                 <Disclosure
                   summary={
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-ink">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-ink">
                       <Database className="h-3 w-3 text-accent" />
                       داده‌های مبنای پاسخ
                     </span>
                   }
                 >
-                  <ul className="mt-2 grid gap-1.5 text-[11px] sm:grid-cols-2 lg:grid-cols-3">
+                  <ul className="mt-2 grid gap-1.5 text-xs sm:grid-cols-2 lg:grid-cols-3">
                     {lastContext.sections
                       .filter((s) => s.status !== 'interface')
                       .map((s) => (

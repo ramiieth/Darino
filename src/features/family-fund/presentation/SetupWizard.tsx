@@ -77,15 +77,15 @@ export function SetupWizard({
           </div>
           <div className="min-w-0 flex-1">
             <h1 className="text-[15px] font-bold text-ink sm:text-base">راه‌اندازی صندوق حمایتی خانواده</h1>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+            <p className="mt-1 text-xs leading-relaxed text-muted">
               تترهای منتقل‌شده به صرافی صندوق حمایتی خانواده را به‌عنوان نقطهٔ شروع ثبت کنید. این بخش کاملاً مستقل از دارایی‌های شخصی شماست.
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-surface-2/80 px-2 py-0.5 text-[10px] font-semibold text-ink">
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface-2/80 px-2 py-0.5 text-2xs font-semibold text-ink">
                 <TetherLogo size={13} />
                 تتر
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-surface-2/80 px-2 py-0.5 text-[10px] font-semibold text-muted">
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface-2/80 px-2 py-0.5 text-2xs font-semibold text-muted">
                 <UsdcLogo size={13} />
                 یو اس دی کوین (به‌زودی)
               </span>
@@ -93,7 +93,7 @@ export function SetupWizard({
           </div>
         </div>
 
-        <div className="mt-3.5 flex items-center gap-2 rounded-xl border border-white/80 bg-teal-500/7 px-3 py-2 text-[11px] text-teal-900 dark:border-white/10 dark:bg-teal-400/10 dark:text-teal-200">
+        <div className="mt-3.5 flex items-center gap-2 rounded-xl border border-white/80 bg-teal-500/7 px-3 py-2 text-xs text-teal-900 dark:border-white/10 dark:bg-teal-400/10 dark:text-teal-200">
           <ShieldCheck className="h-4 w-4 shrink-0" />
           <span>هیچ رمز عبور، کد پیامکی یا کلید API صرافی در این برنامه ذخیره نمی‌شود.</span>
         </div>
@@ -112,7 +112,7 @@ export function SetupWizard({
           />
         </div>
 
-        <p className="mt-2.5 text-[11px] leading-relaxed text-muted">
+        <p className="mt-2.5 text-xs leading-relaxed text-muted">
           {mode === 'from_scratch'
             ? 'موجودی اولیهٔ تتر را ثبت کنید و سپس فروش‌ها و واریزهای قبلی را اضافه کنید تا تاریخچهٔ کامل ساخته شود.'
             : 'فقط موجودی فعلی صرافی و مجموع واریزهای قبلی به بانک را وارد کنید؛ نیازی به بازنویسی سوابق گذشته نیست.'}
@@ -196,13 +196,13 @@ export function SetupWizard({
         {(grossUsdt > 0 || initialTomanValue !== null) && (
           <div className={cn(previewPanelClass, 'mt-4 grid grid-cols-2 gap-2 text-xs')}>
             <div>
-              <span className="block text-[10px] text-muted">خالص تتر قابل فروش</span>
+              <span className="block text-2xs text-muted">خالص تتر قابل فروش</span>
               <span className="mt-0.5 block whitespace-nowrap font-bold tabular-nums text-teal-700 dark:text-teal-300">
                 {fmtUsdt(netUsdt)}
               </span>
             </div>
             <div>
-              <span className="block text-[10px] text-muted">ارزش تومانی اولیه</span>
+              <span className="block text-2xs text-muted">ارزش تومانی اولیه</span>
               <span className="mt-0.5 block whitespace-nowrap font-bold tabular-nums text-ink">
                 {initialTomanValue !== null ? fmtTomanAmount(initialTomanValue) : 'نامشخص (ثبت دستی)'}
               </span>

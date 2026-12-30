@@ -16,7 +16,7 @@ import { toFaDigits } from '@/shared/utils/formatters';
 import type { BorosDirection, BorosMarket } from '../domain/types';
 import { HttpError } from '@/repositories/remoteClient';
 import { forecastFloatingOf } from '../domain/engine/scenarioModels';
-const label=(fa:string,en:string)=><span className="flex flex-col gap-1"><span>{fa}</span><bdi dir="ltr" className="text-[10px] font-normal text-muted">{en}</bdi></span>;
+const label=(fa:string,en:string)=><span className="flex flex-col gap-1"><span>{fa}</span><bdi dir="ltr" className="text-2xs font-normal text-muted">{en}</bdi></span>;
 export function OfficialPreviewPanel({market,direction,size,onApply,marginMode,onMarginMode,appliedQuote}:{market:BorosMarket;direction:BorosDirection;size:string;appliedQuote?:OfficialPreview|null;marginMode?:string;onMarginMode?:(mode:string)=>void;onApply?:(preview:OfficialPreview)=>void}) {
  const s=useBorosAccount();const [localMode,setLocalMode]=useState('cross');const mode=marginMode??localMode;const setMode=onMarginMode??setLocalMode;
  const [slippage,setSlippage]=useState('0.5');const [result,setResult]=useState<OfficialPreview|null>(null);const [error,setError]=useState<string|null>(null);const [loading,setLoading]=useState(false);

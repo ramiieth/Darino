@@ -143,7 +143,7 @@ export function CheckTab({
                   className={cn('rounded-field px-2 py-2 text-center ring-offset-2 transition', TONE_SOFT[r.verdict === 'ok' && r.crashSurvives === false ? 'warn' : VERDICT_FA[r.verdict].tone], r.leverage === lev ? 'ring-2 ring-ink/70' : 'hover:ring-1 hover:ring-ink/20')}
                 >
                   <span className="block text-sm font-extrabold"><bdi dir="ltr">{toFaDigits(r.leverage)}x</bdi></span>
-                  <span className="block text-[10px] font-semibold">{r.crashSurvives === false ? 'آبشار می‌سوزد' : VERDICT_FA[r.verdict].short}</span>
+                  <span className="block text-2xs font-semibold">{r.crashSurvives === false ? 'آبشار می‌سوزد' : VERDICT_FA[r.verdict].short}</span>
                 </button>
               ))}
             </div>

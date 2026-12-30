@@ -137,7 +137,7 @@ function RegimeStrip({ d, onOpenEom }: { d: SwingPayload; onOpenEom: () => void 
         <div className="flex items-center gap-2">
           <span className={cn('h-2.5 w-2.5 shrink-0 rounded-full', dot)} aria-hidden />
           <h3 className="text-sm font-extrabold text-ink">{title}</h3>
-          <span className="text-[11px] text-subtle">· {fmtRelativeAge(d.fetchedAt)}</span>
+          <span className="text-xs text-subtle">· {fmtRelativeAge(d.fetchedAt)}</span>
         </div>
         <Button size="sm" variant="outline" icon={<Calendar className="h-3.5 w-3.5" />} onClick={onOpenEom}>
           ستاپ پایان ماه (EOM)
@@ -155,7 +155,7 @@ function RegimeStrip({ d, onOpenEom }: { d: SwingPayload; onOpenEom: () => void 
           value={up === null ? '—' : `${toFaDigits(up)} از ${toFaDigits(r.counted)}`}
         />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-divider/60 pt-2.5 text-[11px] text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-divider/60 pt-2.5 text-xs text-muted">
         <span>
           واقعیت بکتست ۳ ساله: آلت‌کوین‌ها در افق ۲۰ روزه فقط{' '}
           <strong className="text-ink">{pct(ALT_BEAT_BTC_20D.low)} تا {pct(ALT_BEAT_BTC_20D.high)}</strong> مواقع از نگه‌داشتن BTC بهتر بوده‌اند.
@@ -217,7 +217,7 @@ function OpportunityCard({ op, onAnalyze }: { op: SwingOpportunity; onAnalyze: (
             <div className="min-w-0">
               <p className="truncate text-sm font-extrabold text-ink">{info.name}</p>
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-subtle" dir="ltr">{op.symbol}</span>
+                <span className="text-xs font-semibold text-subtle" dir="ltr">{op.symbol}</span>
                 <Badge tone={badgeTone}>{op.verdictFa}</Badge>
               </div>
             </div>
@@ -226,9 +226,9 @@ function OpportunityCard({ op, onAnalyze }: { op: SwingOpportunity; onAnalyze: (
             <p className="whitespace-nowrap text-sm font-extrabold text-ink">
               <MoneyValue value={op.price} />
             </p>
-            <div className="mt-0.5 flex items-center justify-end gap-1.5 text-[11px]">
+            <div className="mt-0.5 flex items-center justify-end gap-1.5 text-xs">
               <PercentValue value={op.change24h} />
-              <span className="rounded-full bg-surface-2 px-1.5 py-0.5 text-[10px] font-bold text-ink">
+              <span className="rounded-full bg-surface-2 px-1.5 py-0.5 text-2xs font-bold text-ink">
                 امتیاز {toFaDigits(op.score)}
               </span>
             </div>
@@ -238,15 +238,15 @@ function OpportunityCard({ op, onAnalyze }: { op: SwingOpportunity; onAnalyze: (
         {/* سطوح ورود، حد زیان و هدف سوینگ */}
         <div className="grid grid-cols-3 gap-px overflow-hidden rounded-control border border-divider bg-divider text-center">
           <div className="bg-card px-2 py-1.5">
-            <p className="text-[10px] text-subtle">محدوده ورود</p>
+            <p className="text-2xs text-subtle">محدوده ورود</p>
             <p className="num-ltr text-xs font-bold text-ink">{fmtPrice(op.entry)}</p>
           </div>
           <div className="bg-card px-2 py-1.5">
-            <p className="text-[10px] text-subtle">حد زیان (-{toFaDigits(op.stopPct)}٪)</p>
+            <p className="text-2xs text-subtle">حد زیان (-{toFaDigits(op.stopPct)}٪)</p>
             <p className="num-ltr text-xs font-bold text-negative">{fmtPrice(op.stop)}</p>
           </div>
           <div className="bg-card px-2 py-1.5">
-            <p className="text-[10px] text-subtle">هدف ۲.۵R</p>
+            <p className="text-2xs text-subtle">هدف ۲.۵R</p>
             <p className="num-ltr text-xs font-bold text-positive">{fmtPrice(op.target2)}</p>
           </div>
         </div>
@@ -255,7 +255,7 @@ function OpportunityCard({ op, onAnalyze }: { op: SwingOpportunity; onAnalyze: (
       </div>
 
       <div className="flex items-center justify-between gap-2 border-t border-divider/60 pt-2.5">
-        <span className="text-[11px] text-subtle">هدف اول (۱.۵R): <b className="num-ltr text-ink">{fmtPrice(op.target1)}</b></span>
+        <span className="text-xs text-subtle">هدف اول (۱.۵R): <b className="num-ltr text-ink">{fmtPrice(op.target1)}</b></span>
         <Button size="sm" variant="outline" icon={<Bot className="h-3.5 w-3.5" />} onClick={onAnalyze}>
           تأیید با کمیته ایجنت‌ها
         </Button>
@@ -329,13 +329,13 @@ function CompactSizer() {
       {rel && (
         <div className="grid grid-cols-2 gap-2.5">
           <div className="rounded-control bg-surface-2/60 p-3">
-            <p className="text-[11px] text-muted">سقف حجم اسپات</p>
+            <p className="text-xs text-muted">سقف حجم اسپات</p>
             <p className="mt-0.5 text-sm font-extrabold text-ink">
               {num(rel.spotMaxUsd)}٪ سرمایه {r && <span className="font-normal text-muted">(<UsdShort value={r.spotMaxUsd} />)</span>}
             </p>
           </div>
           <div className="rounded-control bg-surface-2/60 p-3">
-            <p className="text-[11px] text-muted">سقف اهرم پرپ</p>
+            <p className="text-xs text-muted">سقف اهرم پرپ</p>
             <p className="mt-0.5 text-sm font-extrabold text-ink">
               <bdi dir="ltr">{num(rel.perpMaxLeverage)}x</bdi> {r && <span className="font-normal text-muted">(مارجین <UsdShort value={r.perpMarginUsd} />)</span>}
             </p>

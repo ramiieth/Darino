@@ -120,10 +120,10 @@ export function GoldPlatformLogo({
 
   const dims =
     size === 'sm'
-      ? 'h-7 w-7 rounded-lg text-[9px]'
+      ? 'h-7 w-7 rounded-lg text-2xs'
       : size === 'lg'
-        ? 'h-11 w-11 rounded-2xl text-[12px]'
-        : 'h-9 w-9 rounded-xl text-[10px]';
+        ? 'h-11 w-11 rounded-2xl text-2xs'
+        : 'h-9 w-9 rounded-xl text-2xs';
 
   return (
     <span
@@ -245,10 +245,10 @@ export function GoldEtfLogo({
   };
   const dims =
     size === 'sm'
-      ? 'h-8 w-8 rounded-lg text-[9px]'
+      ? 'h-8 w-8 rounded-lg text-2xs'
       : size === 'lg'
-        ? 'h-12 w-12 rounded-2xl text-[12px]'
-        : 'h-10 w-10 rounded-xl text-[10px]';
+        ? 'h-12 w-12 rounded-2xl text-2xs'
+        : 'h-10 w-10 rounded-xl text-2xs';
 
   return (
     <span

@@ -83,13 +83,13 @@ const SEGMENT_SHORT: Record<IranMarketSegment, string> = {
 function ReturnCell({ value, pill = false }: { value: number | null | undefined; pill?: boolean }) {
   const txt = fmtPct(value);
   if (!txt || value === null || value === undefined) {
-    return <span className="text-[11px] text-subtle">—</span>;
+    return <span className="text-xs text-subtle">—</span>;
   }
   const color = value > 0 ? 'text-positive' : value < 0 ? 'text-negative' : 'text-muted';
   if (pill) {
     const bg = value > 0 ? 'bg-gain/12' : value < 0 ? 'bg-negative/12' : 'bg-surface-2';
     return (
-      <span dir="ltr" className={cn('inline-flex rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums', color, bg)}>
+      <span dir="ltr" className={cn('inline-flex rounded-full px-2 py-0.5 text-xs font-bold tabular-nums', color, bg)}>
         {txt}
       </span>
     );
@@ -245,7 +245,7 @@ export function IranMarketTable() {
                 setLimit(PAGE_SIZE);
               }}
               className={cn(
-                'shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-bold transition',
+                'shrink-0 rounded-full border px-2.5 py-1 text-xs font-bold transition',
                 fundSubtype === sub
                   ? 'border-accent bg-accent-soft text-accent'
                   : 'border-divider/70 bg-card text-muted hover:text-ink'
@@ -270,7 +270,7 @@ export function IranMarketTable() {
         />
 
         <div className="no-scrollbar ms-auto flex items-center gap-1.5 overflow-x-auto">
-          <div className="flex items-center gap-0.5 rounded-control bg-surface-2/70 p-0.5 text-[11px]">
+          <div className="flex items-center gap-0.5 rounded-control bg-surface-2/70 p-0.5 text-xs">
             {(
               [
                 ['value', 'ارزش'],
@@ -351,13 +351,13 @@ export function IranMarketTable() {
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <span className="font-extrabold text-ink">{item.symbol}</span>
-                              <span className="rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-muted">
+                              <span className="rounded bg-surface-2 px-1.5 py-0.5 text-2xs font-semibold text-muted">
                                 {item.fundSubtype && item.segment === 'funds'
                                   ? IRAN_FUND_SUBTYPE_LABELS[item.fundSubtype]
                                   : SEGMENT_SHORT[item.segment]}
                               </span>
                             </div>
-                            <p className="max-w-[13rem] truncate text-[11px] text-muted">{item.nameFa}</p>
+                            <p className="max-w-[13rem] truncate text-xs text-muted">{item.nameFa}</p>
                           </div>
                         </div>
                       </td>
@@ -367,7 +367,7 @@ export function IranMarketTable() {
                           <div>
                             <span className="font-extrabold text-ink tabular-nums">{lastPx}</span>
                             {closePx && closePx !== lastPx && (
-                              <span className="block text-[10px] text-subtle">{closePx}</span>
+                              <span className="block text-2xs text-subtle">{closePx}</span>
                             )}
                           </div>
                         ) : (
@@ -440,13 +440,13 @@ export function IranMarketTable() {
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
                             <span className="truncate text-sm font-extrabold text-ink">{item.symbol}</span>
-                            <span className="shrink-0 rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-muted">
+                            <span className="shrink-0 rounded bg-surface-2 px-1.5 py-0.5 text-2xs font-semibold text-muted">
                               {item.fundSubtype && item.segment === 'funds'
                                 ? IRAN_FUND_SUBTYPE_LABELS[item.fundSubtype]
                                 : SEGMENT_SHORT[item.segment]}
                             </span>
                           </div>
-                          <p className="truncate text-[11px] text-muted">{item.nameFa}</p>
+                          <p className="truncate text-xs text-muted">{item.nameFa}</p>
                         </div>
                       </div>
 
@@ -465,14 +465,14 @@ export function IranMarketTable() {
                   <div className="grid grid-cols-6 gap-1 rounded-field bg-surface-2/45 px-1.5 py-1.5 text-center">
                     {RETURN_WINDOWS.map((w) => (
                       <div key={w.key} className="space-y-0.5">
-                        <span className="block text-[9px] text-subtle">{w.label}</span>
+                        <span className="block text-2xs text-subtle">{w.label}</span>
                         <ReturnCell value={item.live ? item[w.key] : null} />
                       </div>
                     ))}
                   </div>
 
                   {expanded && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-0.5 text-[11px] text-muted">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-0.5 text-xs text-muted">
                       <span>
                         {item.sectorFa}
                         {item.managerFa ? ` · ${item.managerFa}` : ''}

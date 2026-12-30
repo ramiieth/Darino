@@ -128,7 +128,7 @@ function SummaryCard({ d, s }: { d: IrxPayload; s: IrxSummary }) {
             <strong className="font-bold text-ink">{pct(s.gap)}</strong>
           </p>
         </div>
-        <Badge tone="neutral" className="shrink-0 text-[11px]">
+        <Badge tone="neutral" className="shrink-0 text-xs">
           به‌روز {fmtRelativeAge(d.fetchedAt)}
         </Badge>
       </div>
@@ -136,7 +136,7 @@ function SummaryCard({ d, s }: { d: IrxPayload; s: IrxSummary }) {
       {/* سه کارت KPI ریسپانسیو — بدون سرریز در PWA */}
       <dl className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
         <div className="min-w-0 overflow-hidden rounded-xl border border-gain/30 bg-gain/[0.06] p-3">
-          <dt className="flex items-center gap-1.5 text-[11px] font-bold text-positive">
+          <dt className="flex items-center gap-1.5 text-xs font-bold text-positive">
             <TrendingDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
             ارزان‌ترین خرید
           </dt>
@@ -147,7 +147,7 @@ function SummaryCard({ d, s }: { d: IrxPayload; s: IrxSummary }) {
         </div>
 
         <div className="min-w-0 overflow-hidden rounded-xl border border-accent/25 bg-accent/[0.05] p-3">
-          <dt className="flex items-center gap-1.5 text-[11px] font-bold text-accent">
+          <dt className="flex items-center gap-1.5 text-xs font-bold text-accent">
             <TrendingUp className="h-3.5 w-3.5 shrink-0" aria-hidden />
             بهترین فروش
           </dt>
@@ -158,7 +158,7 @@ function SummaryCard({ d, s }: { d: IrxPayload; s: IrxSummary }) {
         </div>
 
         <div className="min-w-0 overflow-hidden rounded-xl border border-divider/80 bg-surface-2/55 p-3">
-          <dt className="flex items-center gap-1.5 text-[11px] font-bold text-muted">
+          <dt className="flex items-center gap-1.5 text-xs font-bold text-muted">
             <ArrowDownUp className="h-3.5 w-3.5 shrink-0" aria-hidden />
             اسپرد {name(s.cheapest)}
           </dt>
@@ -288,19 +288,19 @@ function Exchanges({ d, s }: { d: IrxPayload; s: IrxSummary | null }) {
               {/* سه ستون قیمت: خرید، فروش، اسپرد — ریسپانسیو و بدون سرریز در PWA */}
               <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg border border-divider/60 bg-surface-2/50 px-2.5 py-2 sm:gap-3 sm:px-3">
                 <div className="min-w-0">
-                  <p className="truncate text-[10px] font-semibold text-muted">خرید (از صرافی)</p>
+                  <p className="truncate text-2xs font-semibold text-muted">خرید (از صرافی)</p>
                   <p className={cn('mt-0.5 break-words text-xs font-extrabold leading-snug sm:text-sm', isCheapest ? 'text-positive' : 'text-ink')}>
                     {toman(r.ask)}
                   </p>
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-[10px] font-semibold text-muted">فروش (به صرافی)</p>
+                  <p className="truncate text-2xs font-semibold text-muted">فروش (به صرافی)</p>
                   <p className={cn('mt-0.5 break-words text-xs font-extrabold leading-snug sm:text-sm', isBestSell ? 'text-accent' : 'text-ink')}>
                     {toman(r.bid)}
                   </p>
                 </div>
                 <div className="min-w-0 text-end">
-                  <p className="truncate text-[10px] font-semibold text-muted">اسپرد</p>
+                  <p className="truncate text-2xs font-semibold text-muted">اسپرد</p>
                   <p className="mt-0.5 truncate text-xs font-bold leading-snug text-ink sm:text-sm">
                     {r.ask === r.bid ? '—' : pct(r.spread)}
                   </p>

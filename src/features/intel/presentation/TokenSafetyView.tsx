@@ -41,7 +41,7 @@ export function TokenSafetyView({ t }: { t: TokenSafety }) {
       <div className={cn('flex items-center gap-4 rounded-card border p-4', RING[t.verdict])}>
         <div className={cn('flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-full border-4 border-current bg-card', SCORE[t.verdict])} aria-label={`امتیاز ${t.score} از ۱۰۰`}>
           <span className="text-xl font-extrabold leading-none text-ink">{toFaDigits(t.score)}</span>
-          <span className="text-[10px] text-muted">از ۱۰۰</span>
+          <span className="text-2xs text-muted">از ۱۰۰</span>
         </div>
         <div className="min-w-0">
           <p className="text-lg font-extrabold text-ink">{v.label}</p>

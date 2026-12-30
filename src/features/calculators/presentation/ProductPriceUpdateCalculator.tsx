@@ -544,7 +544,7 @@ export function ProductPriceUpdateCalculator() {
                       </Badge>
                       <span className="font-bold text-ink">{toFaDigits(rule.date)}</span>
                       {isValid && (
-                        <span className="text-[11px] text-muted">
+                        <span className="text-xs text-muted">
                           ({toFaDigits(status?.matchedProductCount ?? 0)} کالا)
                         </span>
                       )}
@@ -562,9 +562,9 @@ export function ProductPriceUpdateCalculator() {
                         <span className="text-muted">بدون تغییر</span>
                       )}
                     </p>
-                    {rule.note && <p className="text-[11px] text-muted">{rule.note}</p>}
+                    {rule.note && <p className="text-xs text-muted">{rule.note}</p>}
                     {!isValid && status?.errorReason && (
-                      <p className="flex items-center gap-1 text-[11px] font-semibold text-negative">
+                      <p className="flex items-center gap-1 text-xs font-semibold text-negative">
                         <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden />
                         {status.errorReason}
                       </p>
@@ -621,7 +621,7 @@ export function ProductPriceUpdateCalculator() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-sm font-bold text-ink">{row.name}</p>
-                      <p className="mt-0.5 text-[11px] text-muted">
+                      <p className="mt-0.5 text-xs text-muted">
                         خرید: {toFaDigits(row.purchaseDate)} · پایه: {tomanExact(row.baseBuyPrice)}
                       </p>
                     </div>
@@ -633,7 +633,7 @@ export function ProductPriceUpdateCalculator() {
                   {!row.isValid ? (
                     <Notice tone="error">{row.errorReason}</Notice>
                   ) : (
-                    <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-[11px]">
+                    <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-xs">
                       <div>
                         <p className="text-muted">قیمت خرید امروز</p>
                         <p className="font-bold text-ink">{tomanExact(row.todayBuyPrice)}</p>
@@ -668,7 +668,7 @@ export function ProductPriceUpdateCalculator() {
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
+                  <tr className="border-b border-divider text-right text-xs font-bold text-muted">
                     <th className="py-2 pe-3">نام کالا و تاریخ خرید</th>
                     <th className="py-2 pe-3">قیمت خرید اولیه</th>
                     <th className="py-2 pe-3">تغییر خرید</th>
@@ -684,7 +684,7 @@ export function ProductPriceUpdateCalculator() {
                     <tr key={row.id} className="hover:bg-surface-2/30">
                       <td className="py-2.5 pe-3">
                         <p className="font-bold text-ink">{row.name}</p>
-                        <p className="mt-0.5 text-[11px] text-muted">
+                        <p className="mt-0.5 text-xs text-muted">
                           تاریخ خرید: {toFaDigits(row.purchaseDate)}
                           {row.appliedRulesCount > 0 && (
                             <span className="ms-2 text-accent">
@@ -718,7 +718,7 @@ export function ProductPriceUpdateCalculator() {
                               {faPctSigned(row.buyPriceDeltaPercent, 2)}
                             </bdi>
                             {row.buyPriceDelta !== 0 && (
-                              <p className="mt-0.5 text-[11px] text-muted">
+                              <p className="mt-0.5 text-xs text-muted">
                                 <span className="num-ltr"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(row.buyPriceDelta).replace(/ تومان$/, '')}</bdi>{tomanSigned(row.buyPriceDelta).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
                               </p>
                             )}

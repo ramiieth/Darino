@@ -71,9 +71,9 @@ export function ResultHero({
       />
       <div className="relative flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold text-muted sm:text-xs md:text-sm">{label}</p>
+          <p className="text-xs font-semibold text-muted sm:text-xs md:text-sm">{label}</p>
           <div className="mt-1.5 text-lg font-extrabold tracking-tight text-ink sm:text-2xl md:text-3xl">{value}</div>
-          {sub && <div className="mt-1.5 text-[11px] leading-5 text-muted sm:text-xs md:text-sm md:leading-6">{sub}</div>}
+          {sub && <div className="mt-1.5 text-xs leading-5 text-muted sm:text-xs md:text-sm md:leading-6">{sub}</div>}
         </div>
         {aside}
       </div>

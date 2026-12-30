@@ -141,7 +141,7 @@ export default function DigikalaPage({ embedded = false }: { embedded?: boolean 
               </div>
             )}
           </div>
-          <p className="mt-2 text-[11px] leading-5 text-subtle">
+          <p className="mt-2 text-xs leading-5 text-subtle">
             امتیاز ارزش = رضایت خریداران (با وزن تعداد رأی) + قیمت نسبت به سایر نتایج + تخفیف + اعتبار فروشنده؛ فقط کالاهای موجود
             {budget != null || minBudget != null ? ' و داخل بودجه' : ''}. پیش از خرید، قیمت نهایی را در دیجی‌کالا ببینید.
           </p>
@@ -207,7 +207,7 @@ function DkLink({ url, className, label = 'مشاهده در دیجی‌کالا
 function ScoreBar({ score }: { score: number }) {
   return (
     <div className="flex items-center gap-2" aria-label={`امتیاز ارزش ${Math.round(score)} از ۱۰۰`}>
-      <span className="shrink-0 text-[11px] text-muted">ارزش خرید</span>
+      <span className="shrink-0 text-xs text-muted">ارزش خرید</span>
       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
         <div className="h-full rounded-full bg-gradient-to-l from-accent to-positive" style={{ width: `${Math.min(100, score)}%` }} />
       </div>
@@ -233,7 +233,7 @@ function HeroPick({ pick, onOpen }: { pick: RankedCard; onOpen: () => void }) {
       <div className="relative flex flex-col gap-4 sm:flex-row">
         <button type="button" onClick={onOpen} className="relative shrink-0 self-center" aria-label={`جزئیات ${c.title}`}>
           <ProductImage src={c.image} priority className="h-44 w-44 shadow-card md:h-52 md:w-52" />
-          <span className="absolute -top-2 start-2 inline-flex items-center gap-1 rounded-full bg-warn px-2.5 py-1 text-[11px] font-extrabold text-white shadow-card">
+          <span className="absolute -top-2 start-2 inline-flex items-center gap-1 rounded-full bg-warn px-2.5 py-1 text-xs font-extrabold text-white shadow-card">
             <Trophy aria-hidden className="h-3.5 w-3.5" /> پیشنهاد اول
           </span>
           {c.discountPercent > 0 && <DiscountBadge pct={c.discountPercent} className="absolute bottom-2 end-2" />}
@@ -246,7 +246,7 @@ function HeroPick({ pick, onOpen }: { pick: RankedCard; onOpen: () => void }) {
           {pick.reasons.length > 0 && (
             <ul className="flex flex-wrap gap-1.5">
               {pick.reasons.map((r) => (
-                <li key={r} className="inline-flex items-center gap-1 rounded-full bg-positive/10 px-2 py-0.5 text-[11px] font-semibold text-positive">
+                <li key={r} className="inline-flex items-center gap-1 rounded-full bg-positive/10 px-2 py-0.5 text-xs font-semibold text-positive">
                   <Check aria-hidden className="h-3 w-3" />{r}
                 </li>
               ))}
@@ -268,7 +268,7 @@ function RunnerUp({ pick, rank, onOpen }: { pick: RankedCard; rank: number; onOp
     <Surface className="flex h-full flex-col gap-2.5 p-3 lg:flex-row lg:items-center">
       <button type="button" onClick={onOpen} className="relative shrink-0 self-center" aria-label={`جزئیات ${c.title}`}>
         <ProductImage src={c.image} className="h-28 w-28 lg:h-24 lg:w-24" />
-        <span className="absolute -top-1.5 start-1 rounded-full bg-ink px-2 py-0.5 text-[10px] font-bold text-card">رتبهٔ {toFaDigits(rank)}</span>
+        <span className="absolute -top-1.5 start-1 rounded-full bg-ink px-2 py-0.5 text-2xs font-bold text-card">رتبهٔ {toFaDigits(rank)}</span>
       </button>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <button type="button" onClick={onOpen} className="line-clamp-2 text-start text-xs font-semibold leading-5 text-ink hover:text-accent">{c.title}</button>
@@ -284,7 +284,7 @@ function RunnerUp({ pick, rank, onOpen }: { pick: RankedCard; rank: number; onOp
 /* ---------------- Results grid ---------------- */
 
 function DiscountBadge({ pct, className }: { pct: number; className?: string }) {
-  return <span className={cn('rounded-full bg-negative px-2 py-0.5 text-[11px] font-extrabold text-white', className)}>{toFaDigits(pct)}٪</span>;
+  return <span className={cn('rounded-full bg-negative px-2 py-0.5 text-xs font-extrabold text-white', className)}>{toFaDigits(pct)}٪</span>;
 }
 
 function ProductTile({ card, selected, compareFull, onOpen, onToggleCompare }: {
@@ -305,7 +305,7 @@ function ProductTile({ card, selected, compareFull, onOpen, onToggleCompare }: {
         <ProductImage src={card.image} className={cn('aspect-square w-full transition-transform group-hover:scale-[1.02]', !card.inStock && 'opacity-50 grayscale')} />
         {card.discountPercent > 0 && card.inStock && <DiscountBadge pct={card.discountPercent} className="absolute bottom-1.5 end-1.5" />}
         {card.incredible && (
-          <span className="absolute start-1.5 top-1.5 inline-flex items-center gap-0.5 rounded-full bg-negative/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
+          <span className="absolute start-1.5 top-1.5 inline-flex items-center gap-0.5 rounded-full bg-negative/90 px-1.5 py-0.5 text-2xs font-bold text-white">
             <Sparkles aria-hidden className="h-3 w-3" /> شگفت‌انگیز
           </span>
         )}
@@ -315,11 +315,11 @@ function ProductTile({ card, selected, compareFull, onOpen, onToggleCompare }: {
         <RatingLine card={card} />
         <div className="mt-auto pt-1">{card.inStock ? <Price card={card} /> : <span className="text-sm font-bold text-subtle">ناموجود</span>}</div>
         <div className="mt-1.5 flex items-center justify-between gap-1 border-t border-divider pt-2">
-          <label className={cn('inline-flex cursor-pointer items-center gap-1 text-[11px]', !selected && compareFull ? 'text-subtle' : 'text-muted')}>
+          <label className={cn('inline-flex cursor-pointer items-center gap-1 text-xs', !selected && compareFull ? 'text-subtle' : 'text-muted')}>
             <input type="checkbox" checked={selected} disabled={!selected && compareFull} onChange={onToggleCompare} className="h-3.5 w-3.5" />
             مقایسه
           </label>
-          <a href={card.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-1 text-[11px] font-semibold text-accent hover:bg-accent hover:text-on-accent">
+          <a href={card.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-1 text-xs font-semibold text-accent hover:bg-accent hover:text-on-accent">
             دیجی‌کالا <ExternalLink aria-hidden className="h-3 w-3" />
           </a>
         </div>

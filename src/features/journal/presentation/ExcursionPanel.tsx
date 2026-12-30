@@ -98,7 +98,7 @@ export function ExcursionPanel({ trades }: { trades: readonly Trade[] }) {
       {x.failed.length > 0 && <Notice tone="warn">کندل {[...new Set(x.failed)].join('، ')} دریافت نشد؛ آن معاملات اندازه‌گیری نشدند.</Notice>}
       {x.symbols.length > 0 && <div className="grid gap-3 lg:grid-cols-2">{x.symbols.map((s) => <SymbolCard key={s.symbol} s={s} />)}</div>}
       {!x.loading && !x.measured.length && <Notice tone="info">هنوز معامله‌ای با مسیر قیمت قابل اندازه‌گیری نیست.</Notice>}
-      <p className="text-[11px] leading-5 text-subtle">
+      <p className="text-xs leading-5 text-subtle">
         {fa(x.measured.length)} معامله اندازه‌گیری شد{x.unmeasured.length ? `؛ ${fa(x.unmeasured.length)} نه (${[...reasons].map(([r, n]) => `${REASON_FA[r]}: ${fa(n)}`).join('، ')})` : ''}.
         {' '}محدودیت‌ها: مسیر از پرپ است نه قیمت بروکر (حرکت‌ها نسبی‌اند تا اختلاف پایه حذف شود)؛ کندل اول و آخر کامل شمرده می‌شوند؛ اگر استاپ و هدف در یک کندل لمس شوند استاپ فرض شده؛
         کارمزد و اسپرد در شبیه‌سازی تغییر نمی‌کند؛ قانون روی همین معاملات بهینه شده و نتیجهٔ آینده را تضمین نمی‌کند.

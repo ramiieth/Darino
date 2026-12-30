@@ -21,7 +21,7 @@ function Mover({ m, rank, onPick }: { m: CarModelView; rank: number; onPick: (m:
       onClick={() => onPick(m)}
       className="group flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start transition-colors hover:bg-card"
     >
-      <span className="w-4 shrink-0 text-center text-[10px] font-bold text-subtle">{toFaDigits(rank)}</span>
+      <span className="w-4 shrink-0 text-center text-2xs font-bold text-subtle">{toFaDigits(rank)}</span>
       <CarBrandLogo brand={m.brand} label={m.brandFa} size={24} className="shrink-0" />
       <span className="min-w-0 flex-1 truncate text-xs font-semibold text-ink group-hover:text-accent">{m.model}</span>
       <ChangePill pct={m.change?.tomanPct} amount={fmtCarTomanSigned(m.change?.tomanAbs) || undefined} />
@@ -98,15 +98,15 @@ export function MarketOverview({
                 <div className="mt-3.5 grid grid-cols-3 gap-2">
                   <div className="min-w-0 rounded-lg border border-gain/25 bg-gain/[0.06] px-2.5 py-2 text-center">
                     <p className="text-sm font-extrabold text-positive">{toFaDigits(summary.up)}</p>
-                    <p className="truncate text-[10px] font-medium text-muted">گران‌شده</p>
+                    <p className="truncate text-2xs font-medium text-muted">گران‌شده</p>
                   </div>
                   <div className="min-w-0 rounded-lg border border-loss/25 bg-loss/[0.06] px-2.5 py-2 text-center">
                     <p className="text-sm font-extrabold text-negative">{toFaDigits(summary.down)}</p>
-                    <p className="truncate text-[10px] font-medium text-muted">ارزان‌شده</p>
+                    <p className="truncate text-2xs font-medium text-muted">ارزان‌شده</p>
                   </div>
                   <div className="min-w-0 rounded-lg border border-divider/70 bg-card px-2.5 py-2 text-center">
                     <p className="text-sm font-extrabold text-ink">{toFaDigits(summary.flat)}</p>
-                    <p className="truncate text-[10px] font-medium text-muted">بدون تغییر</p>
+                    <p className="truncate text-2xs font-medium text-muted">بدون تغییر</p>
                   </div>
                 </div>
               </>
@@ -133,7 +133,7 @@ export function MarketOverview({
               <TrendingUp className="h-3.5 w-3.5" aria-hidden />
               بیشترین رشد
             </p>
-            <span className="rounded-full bg-gain/15 px-2 py-0.5 text-[10px] font-bold text-positive">
+            <span className="rounded-full bg-gain/15 px-2 py-0.5 text-2xs font-bold text-positive">
               {toFaDigits(gainers.length)} مدل
             </span>
           </div>
@@ -155,7 +155,7 @@ export function MarketOverview({
               <TrendingDown className="h-3.5 w-3.5" aria-hidden />
               بیشترین کاهش
             </p>
-            <span className="rounded-full bg-loss/15 px-2 py-0.5 text-[10px] font-bold text-negative">
+            <span className="rounded-full bg-loss/15 px-2 py-0.5 text-2xs font-bold text-negative">
               {toFaDigits(losers.length)} مدل
             </span>
           </div>

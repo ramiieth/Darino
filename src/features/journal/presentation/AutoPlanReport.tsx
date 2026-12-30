@@ -172,12 +172,12 @@ function Tile({ icon, label, value, sub, tone }: { icon: React.ReactNode; label:
     <div className="min-w-0 border-b border-divider p-4 sm:border-b-0 [&:nth-child(odd)]:border-e sm:[&:nth-child(odd)]:border-e-0">
       <div className="flex items-center gap-1.5 text-muted [&_svg]:h-3.5 [&_svg]:w-3.5">
         {icon}
-        <p className="truncate text-[11px] font-semibold">{label}</p>
+        <p className="truncate text-xs font-semibold">{label}</p>
       </div>
       <p className={cn('num-ltr mt-2 text-2xl font-extrabold', tone ?? 'text-ink')}>
         <AmountText text={value} />
       </p>
-      {sub && <p className="mt-0.5 truncate text-[11px] text-subtle">{sub}</p>}
+      {sub && <p className="mt-0.5 truncate text-xs text-subtle">{sub}</p>}
     </div>
   );
 }
@@ -190,7 +190,7 @@ function Meter({ value }: { value: number | null }) {
         <div className={cn('h-full rounded-full transition-[width] duration-700', v >= 90 ? 'bg-gain' : v >= 60 ? 'bg-warn' : 'bg-negative')} style={{ width: `${v}%` }} />
         <span className="absolute inset-y-0 w-px bg-ink/40" style={{ left: '90%' }} aria-hidden />
       </div>
-      <p className="text-[10px] text-subtle">هدف خوب: بالای ۹۰٪</p>
+      <p className="text-2xs text-subtle">هدف خوب: بالای ۹۰٪</p>
     </div>
   );
 }
@@ -272,7 +272,7 @@ function PlanCard({ t, p, accountSize, maxRiskPct }: { t: ClassifiedTrade; p: Tr
             <span dir="ltr">{t.symbol}</span>{' '}
             <span className={cn('text-xs font-semibold', long ? 'text-positive' : 'text-negative')}>{long ? 'خرید (لانگ)' : 'فروش (شورت)'}</span>
           </p>
-          <p className="text-[11px] text-muted">
+          <p className="text-xs text-muted">
             {VENUE_FA[t.venue]} · {t.fills === 0 ? 'پوزیشن باز صرافی' : faDateTime(t.openTime)}
           </p>
         </div>
@@ -281,11 +281,11 @@ function PlanCard({ t, p, accountSize, maxRiskPct }: { t: ClassifiedTrade; p: Tr
             <AmountText text={t.open ? 'باز' : usd(t.netPnl, true)} />
           </p>
           {t.open && t.fills === 0 && t.netPnl !== 0 && (
-            <p className={cn('num-ltr text-[11px] font-semibold', pnlTone(t.netPnl))}>
+            <p className={cn('num-ltr text-xs font-semibold', pnlTone(t.netPnl))}>
               <AmountText text={usd(t.netPnl, true)} />
             </p>
           )}
-          {R !== null && <p className={cn('num-ltr text-[11px] font-semibold', pnlTone(R))}>{fa(R, 2)} برابر ریسک</p>}
+          {R !== null && <p className={cn('num-ltr text-xs font-semibold', pnlTone(R))}>{fa(R, 2)} برابر ریسک</p>}
         </div>
       </div>
 
@@ -358,7 +358,7 @@ const biasTone = (b: Bias) => (b === 'bullish' ? 'text-positive' : b === 'bearis
 function Cell({ label, value, tone }: { label: string; value: string; tone?: string }) {
   return (
     <div className="bg-card px-2 py-1.5">
-      <p className="text-[10px] text-subtle">{label}</p>
+      <p className="text-2xs text-subtle">{label}</p>
       <p className={cn('text-xs font-bold', tone ?? 'text-ink')}>{value}</p>
     </div>
   );
@@ -410,7 +410,7 @@ function LevelBar({
           />
         )}
       </div>
-      <div className="flex justify-between gap-2 text-[10px] text-subtle" dir="ltr">
+      <div className="flex justify-between gap-2 text-2xs text-subtle" dir="ltr">
         <span className="num-ltr">{fa(long ? stop : target, 5)}</span>
         <span className="num-ltr text-muted">
           ورود {fa(entry, 5)}
@@ -455,13 +455,13 @@ function SpotAutoPlans({ assets, maxRiskPct, accountSize }: { assets: SpotAsset[
                   <p className="text-sm font-bold text-ink">
                     <span dir="ltr">{a.symbol}</span> <span className="text-xs font-semibold text-positive">اسپات</span>
                   </p>
-                  <p className="text-[11px] text-muted">{a.avgCost !== null ? 'بر پایه میانگین خرید' : 'بر پایه قیمت روز'}</p>
+                  <p className="text-xs text-muted">{a.avgCost !== null ? 'بر پایه میانگین خرید' : 'بر پایه قیمت روز'}</p>
                 </div>
                 <div className="ms-auto text-end">
                   <p className="num-ltr text-base font-extrabold text-ink">
                     <AmountText text={a.value !== null ? usd(a.value) : 'باز'} />
                   </p>
-                  <p className="text-[10px] text-subtle">ارزش فعلی</p>
+                  <p className="text-2xs text-subtle">ارزش فعلی</p>
                 </div>
               </div>
               <LevelBar long stop={stop} entry={entry} target={target} exit={livePx} finalStop={null} />

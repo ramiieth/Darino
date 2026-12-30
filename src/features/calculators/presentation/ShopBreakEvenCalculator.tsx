@@ -101,7 +101,7 @@ function ApplyLiveButton({ rate, label = 'اعمال نرخ زنده', onApply }
       type="button"
       disabled={rate === null}
       onClick={() => rate !== null && onApply(rate)}
-      className="flex items-center gap-1 rounded-control px-1.5 py-0.5 text-[10px] font-semibold text-accent hover:bg-accent-soft disabled:opacity-40"
+      className="flex items-center gap-1 rounded-control px-1.5 py-0.5 text-2xs font-semibold text-accent hover:bg-accent-soft disabled:opacity-40"
     >
       <Zap aria-hidden className="h-3 w-3" />
       {label}
@@ -129,7 +129,7 @@ function ResultCard({
           <span className={tone === 'danger' ? 'text-negative' : 'text-accent'}>{icon}</span>
           {title}
         </h3>
-        {subtitle && <p className="text-[10.5px] leading-5 text-muted sm:text-xs">{subtitle}</p>}
+        {subtitle && <p className="text-2xs leading-5 text-muted sm:text-xs">{subtitle}</p>}
       </div>
       {children}
     </Surface>
@@ -295,7 +295,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
   const liveRatesBar = (
     <div className={cn('grid grid-cols-1 gap-2 p-2.5 sm:grid-cols-2 sm:p-3', HAIRLINE)}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[10.5px] font-semibold text-muted sm:text-xs">دلار / تتر زنده</span>
+        <span className="text-2xs font-semibold text-muted sm:text-xs">دلار / تتر زنده</span>
         <span className="flex items-center gap-1.5">
           <span className="whitespace-nowrap text-xs font-extrabold tabular-nums text-ink sm:text-sm">
             {live.rate !== null ? toman(live.rate) : '—'}
@@ -308,7 +308,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
         </span>
       </div>
       <div className="flex items-center justify-between gap-2 border-t border-divider/50 pt-2 sm:border-s sm:border-t-0 sm:ps-3 sm:pt-0">
-        <span className="text-[10.5px] font-semibold text-muted sm:text-xs">طلای ۱۸ عیار زنده (گرم)</span>
+        <span className="text-2xs font-semibold text-muted sm:text-xs">طلای ۱۸ عیار زنده (گرم)</span>
         <span className="flex items-center gap-1.5">
           <span className="whitespace-nowrap text-xs font-extrabold tabular-nums text-ink sm:text-sm">
             {liveGold18k !== null ? toman(liveGold18k) : goldQuery.isLoading ? 'در حال دریافت...' : '—'}
@@ -385,10 +385,10 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
         <div className="space-y-2 rounded-xl border border-white/80 bg-surface-2/35 p-3 dark:border-white/10">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <p className="text-[11px] font-bold text-ink sm:text-xs">پیش‌بینی رشد آینده دلار (فقط انتخاب درصد)</p>
-              <p className="text-[10px] text-muted">نرخ پایان دوره به‌صورت خودکار از درصد انتخابی محاسبه می‌شود.</p>
+              <p className="text-xs font-bold text-ink sm:text-xs">پیش‌بینی رشد آینده دلار (فقط انتخاب درصد)</p>
+              <p className="text-2xs text-muted">نرخ پایان دوره به‌صورت خودکار از درصد انتخابی محاسبه می‌شود.</p>
             </div>
-            <span className="whitespace-nowrap rounded-lg bg-accent/10 px-2 py-1 text-[11px] font-extrabold tabular-nums text-accent sm:text-xs">
+            <span className="whitespace-nowrap rounded-lg bg-accent/10 px-2 py-1 text-xs font-extrabold tabular-nums text-accent sm:text-xs">
               {effectiveTargetRate > 0 ? toman(effectiveTargetRate) : '—'}
             </span>
           </div>
@@ -401,7 +401,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                   type="button"
                   onClick={() => setGrowthPct(p)}
                   className={cn(
-                    'h-8 rounded-lg border px-2.5 text-[11px] font-bold transition-colors',
+                    'h-8 rounded-lg border px-2.5 text-xs font-bold transition-colors',
                     active
                       ? 'border-accent bg-accent text-white shadow-sm'
                       : 'border-white/80 bg-card text-muted hover:border-accent/40 hover:text-ink dark:border-white/10'
@@ -457,7 +457,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
         </div>
 
         <div className="space-y-2 border-t border-divider/60 pt-3">
-          <p className="text-[11px] font-semibold text-muted sm:text-xs">روش پرداخت سرمایه اولیه کالا (نقدی یا چکی)</p>
+          <p className="text-xs font-semibold text-muted sm:text-xs">روش پرداخت سرمایه اولیه کالا (نقدی یا چکی)</p>
           <SegmentedControl<CreditRatio>
             label="روش خرید کالا"
             fill
@@ -466,7 +466,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
             onChange={setCredit}
             options={CREDIT_OPTIONS.map(({ value, label }) => ({ value, label }))}
           />
-          <p className="text-[10.5px] text-muted">
+          <p className="text-2xs text-muted">
             {CREDIT_OPTIONS.find((o) => o.value === credit)!.hint}
             {effectiveCreditRatio > 0 && ` (${toFaDigits(cashSharePct)}٪ نقد / ${toFaDigits(effectiveCreditRatio)}٪ چک)`}
           </p>
@@ -484,7 +484,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
 
         <Disclosure summary="تنظیمات تکمیلی (دستمزد پرداختی مالک، کارمزد فروش و هزینه فرصت ماهانه سرمایه)">
           <div className="space-y-3 pt-2">
-            <label className="flex cursor-pointer items-center gap-2 text-[11px] text-muted sm:text-xs">
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-muted sm:text-xs">
               <input
                 type="checkbox"
                 checked={ownerIncluded}
@@ -571,69 +571,69 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
             {/* سطح ۱: نقدی */}
             <div className="flex min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-2xl border border-white/80 bg-surface-2/35 p-3 dark:border-white/10">
               <div className="space-y-0.5">
-                <p className="text-[11px] font-extrabold text-ink sm:text-xs">۱. سربه‌سر نقدی (بقا)</p>
-                <p className="text-[10px] leading-4 text-muted">هزینه‌های نقدی و جاری</p>
+                <p className="text-xs font-extrabold text-ink sm:text-xs">۱. سربه‌سر نقدی (بقا)</p>
+                <p className="text-2xs leading-4 text-muted">هزینه‌های نقدی و جاری</p>
               </div>
               <div className="space-y-1.5 border-t border-divider/60 pt-2">
                 <div>
-                  <span className="block text-[9.5px] text-muted">ماهانه</span>
+                  <span className="block text-2xs text-muted">ماهانه</span>
                   <span className="block whitespace-nowrap text-xs font-extrabold tabular-nums text-ink sm:text-[13px]">
                     {toman(threeTier.cash.monthlyRequiredSales)}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[9.5px] text-muted">روزانه</span>
-                  <span className="block whitespace-nowrap text-[11px] font-bold tabular-nums text-ink sm:text-xs">
+                  <span className="block text-2xs text-muted">روزانه</span>
+                  <span className="block whitespace-nowrap text-xs font-bold tabular-nums text-ink sm:text-xs">
                     {toman(threeTier.cash.dailyRequiredSales)}
                   </span>
                 </div>
-                <p className="border-t border-divider/50 pt-1 text-[9.5px] leading-4 text-muted">{formatGapText(beStatus.gapToCash)}</p>
+                <p className="border-t border-divider/50 pt-1 text-2xs leading-4 text-muted">{formatGapText(beStatus.gapToCash)}</p>
               </div>
             </div>
 
             {/* سطح ۲: حسابداری */}
             <div className="flex min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-2xl border border-white/80 bg-surface-2/35 p-3 dark:border-white/10">
               <div className="space-y-0.5">
-                <p className="text-[11px] font-extrabold text-ink sm:text-xs">۲. سربه‌سر حسابداری</p>
-                <p className="text-[10px] leading-4 text-muted">جاری + استهلاک تجهیزات</p>
+                <p className="text-xs font-extrabold text-ink sm:text-xs">۲. سربه‌سر حسابداری</p>
+                <p className="text-2xs leading-4 text-muted">جاری + استهلاک تجهیزات</p>
               </div>
               <div className="space-y-1.5 border-t border-divider/60 pt-2">
                 <div>
-                  <span className="block text-[9.5px] text-muted">ماهانه</span>
+                  <span className="block text-2xs text-muted">ماهانه</span>
                   <span className="block whitespace-nowrap text-xs font-extrabold tabular-nums text-ink sm:text-[13px]">
                     {toman(threeTier.accounting.monthlyRequiredSales)}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[9.5px] text-muted">روزانه</span>
-                  <span className="block whitespace-nowrap text-[11px] font-bold tabular-nums text-ink sm:text-xs">
+                  <span className="block text-2xs text-muted">روزانه</span>
+                  <span className="block whitespace-nowrap text-xs font-bold tabular-nums text-ink sm:text-xs">
                     {toman(threeTier.accounting.dailyRequiredSales)}
                   </span>
                 </div>
-                <p className="border-t border-divider/50 pt-1 text-[9.5px] leading-4 text-muted">{formatGapText(beStatus.gapToAccounting)}</p>
+                <p className="border-t border-divider/50 pt-1 text-2xs leading-4 text-muted">{formatGapText(beStatus.gapToAccounting)}</p>
               </div>
             </div>
 
             {/* سطح ۳: اقتصادی */}
             <div className="flex min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-2xl border border-accent/35 bg-accent/[0.04] p-3">
               <div className="space-y-0.5">
-                <p className="text-[11px] font-extrabold text-accent sm:text-xs">۳. سربه‌سر اقتصادی</p>
-                <p className="text-[10px] leading-4 text-muted">ارزش کار مالک و هزینه فرصت</p>
+                <p className="text-xs font-extrabold text-accent sm:text-xs">۳. سربه‌سر اقتصادی</p>
+                <p className="text-2xs leading-4 text-muted">ارزش کار مالک و هزینه فرصت</p>
               </div>
               <div className="space-y-1.5 border-t border-accent/20 pt-2">
                 <div>
-                  <span className="block text-[9.5px] text-muted">ماهانه</span>
+                  <span className="block text-2xs text-muted">ماهانه</span>
                   <span className="block whitespace-nowrap text-xs font-extrabold tabular-nums text-accent sm:text-[13px]">
                     {toman(threeTier.economic.monthlyRequiredSales)}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[9.5px] text-muted">روزانه</span>
-                  <span className="block whitespace-nowrap text-[11px] font-bold tabular-nums text-ink sm:text-xs">
+                  <span className="block text-2xs text-muted">روزانه</span>
+                  <span className="block whitespace-nowrap text-xs font-bold tabular-nums text-ink sm:text-xs">
                     {toman(threeTier.economic.dailyRequiredSales)}
                   </span>
                 </div>
-                <p className="border-t border-accent/15 pt-1 text-[9.5px] leading-4 text-muted">{formatGapText(beStatus.gapToEconomic)}</p>
+                <p className="border-t border-accent/15 pt-1 text-2xs leading-4 text-muted">{formatGapText(beStatus.gapToEconomic)}</p>
               </div>
             </div>
           </div>
@@ -642,10 +642,10 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
           <div className="space-y-2.5 rounded-xl border border-white/80 bg-surface-2/35 p-3 dark:border-white/10">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[11px] font-extrabold text-ink sm:text-xs">
+                <p className="text-xs font-extrabold text-ink sm:text-xs">
                   وضعیت فعلی با فروش {toman(numOr(actualSales))}
                 </p>
-                <p className="text-[10px] text-muted">{beStatus.description}</p>
+                <p className="text-2xs text-muted">{beStatus.description}</p>
               </div>
               <Badge tone={statusTone}>
                 {statusTone === 'gain' ? <CheckCircle2 className="h-3 w-3" aria-hidden /> : <AlertTriangle className="h-3 w-3" aria-hidden />}
@@ -672,18 +672,18 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                   <li
                     key={step.key}
                     className={cn(
-                      'flex min-w-0 flex-col justify-between gap-1 rounded-lg border p-2 text-[10px] transition-colors',
+                      'flex min-w-0 flex-col justify-between gap-1 rounded-lg border p-2 text-2xs transition-colors',
                       step.active ? activeClasses : 'border-divider/70 bg-card/70 opacity-85'
                     )}
                   >
                     <div className="space-y-0.5">
                       <div className="flex items-center justify-between gap-1">
                         <span className={cn('font-extrabold', step.active ? 'text-ink' : 'text-muted')}>{step.title}</span>
-                        {step.active && <span className="rounded bg-card/90 px-1.5 py-0.5 text-[9px] font-bold text-ink ring-1 ring-divider/70">فعلی</span>}
+                        {step.active && <span className="rounded bg-card/90 px-1.5 py-0.5 text-2xs font-bold text-ink ring-1 ring-divider/70">فعلی</span>}
                       </div>
-                      <p className="text-[9.5px] leading-4 text-muted">{step.desc}</p>
+                      <p className="text-2xs leading-4 text-muted">{step.desc}</p>
                     </div>
-                    <p className="border-t border-divider/50 pt-1 text-[9.5px] font-semibold tabular-nums text-ink">{step.range}</p>
+                    <p className="border-t border-divider/50 pt-1 text-2xs font-semibold tabular-nums text-ink">{step.range}</p>
                   </li>
                 );
               })}
@@ -755,7 +755,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
               سود ناخالص فعلی هم هزینه‌های ماهانه و هم سهم ماهانه جبران افت ارزش پول پیش را پوشش می‌دهد.
             </Notice>
           ) : (
-            <div role="alert" className="space-y-1.5 rounded-xl border border-negative/30 bg-negative/8 p-3 text-[11px] leading-5 text-ink sm:text-xs">
+            <div role="alert" className="space-y-1.5 rounded-xl border border-negative/30 bg-negative/8 p-3 text-xs leading-5 text-ink sm:text-xs">
               <p className="flex items-center gap-1.5 font-bold text-negative">
                 <AlertTriangle aria-hidden className="h-3.5 w-3.5" />
                 {operatingGap < 0 ? `کسری عملیاتی ماهانه: ${toman(Math.abs(operatingGap))}` : `مازاد عملیاتی: ${toman(operatingGap)} (ناکافی برای افت پول پیش)`}
@@ -786,7 +786,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
               }
             ]}
           />
-          <p className="rounded-xl border border-white/80 bg-surface-2/35 p-2.5 text-[10.5px] leading-5 text-muted dark:border-white/10 sm:text-xs">
+          <p className="rounded-xl border border-white/80 bg-surface-2/35 p-2.5 text-2xs leading-5 text-muted dark:border-white/10 sm:text-xs">
             با فروش واقعی فعلی ({toman(numOr(actualSales))})، حدود{' '}
             <span className="font-bold text-ink">{toman(restockAmountFromActualSales)}</span> باید برای خرید مجدد کالا کنار گذاشته شود و{' '}
             <span className="font-bold text-ink">{toman(grossProfitFromActualSales)}</span> برای هزینه‌ها و سود می‌ماند.

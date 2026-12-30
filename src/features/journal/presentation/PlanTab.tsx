@@ -141,21 +141,21 @@ function PlanEditor({ initial, settings, accounts, accountSize, trades, onDone }
           <NumInput label="استاپ" value={d.stop} onChange={(v) => { setPreset(null); set('stop', v); }} suffix={stopPct !== null ? pct(stopPct, 2) : undefined} />
           {stops && e ? (
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] text-subtle">{stops.source === 'vol' ? 'از نوسان بازار:' : 'فاصلهٔ رایج:'}</span>
+              <span className="text-xs text-subtle">{stops.source === 'vol' ? 'از نوسان بازار:' : 'فاصلهٔ رایج:'}</span>
               {STOP_PRESETS.map((p) => <Chip key={p.key} on={preset === p.key} onClick={() => applyStop(p.key)} className="h-8 px-2.5 text-xs">{p.label} {pct(stops.fracs[p.key] * 100, 1)}</Chip>)}
             </div>
-          ) : !e ? <p className="mt-1 text-[11px] text-subtle">با قیمت ورود، استاپ پیشنهادی این‌جا می‌آید.</p> : null}
+          ) : !e ? <p className="mt-1 text-xs text-subtle">با قیمت ورود، استاپ پیشنهادی این‌جا می‌آید.</p> : null}
         </div>
         <div>
           <NumInput label="هدف" value={d.target} onChange={(v) => { setRPick(null); set('target', v); }} suffix={c.rTarget !== null ? `${fa(c.rTarget, 1)}R` : undefined} />
           {e && plan.stop !== null && (
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] text-subtle">چند برابر ریسک:</span>
+              <span className="text-xs text-subtle">چند برابر ریسک:</span>
               {R_PRESETS.map((r) => <Chip key={r} on={rPick === r} onClick={() => applyR(r)} className="h-8 px-2.5 text-xs">{fa(r, 1)}R</Chip>)}
             </div>
           )}
         </div>
-        {preset && stops && <p className="text-[11px] text-subtle">{stops.source === 'vol' ? `استاپ «${STOP_PRESETS.find((p) => p.key === preset)!.label}» = ${fa(STOP_PRESETS.find((p) => p.key === preset)!.mult)} برابر نوسان معمول یک ساعت همین بازار.` : 'فاصلهٔ رایج معامله‌گرهای این نماد (دادهٔ نوسان این جفت‌ارز را نداریم).'} با لمس عوض کنید یا عدد خودتان را بنویسید.</p>}
+        {preset && stops && <p className="text-xs text-subtle">{stops.source === 'vol' ? `استاپ «${STOP_PRESETS.find((p) => p.key === preset)!.label}» = ${fa(STOP_PRESETS.find((p) => p.key === preset)!.mult)} برابر نوسان معمول یک ساعت همین بازار.` : 'فاصلهٔ رایج معامله‌گرهای این نماد (دادهٔ نوسان این جفت‌ارز را نداریم).'} با لمس عوض کنید یا عدد خودتان را بنویسید.</p>}
       </div>
 
       {(
@@ -307,9 +307,9 @@ const baseLabel = (symbol: string) => (symbol.trim() ? baseOf(symbol).slice(0, 8
 function Cell({ label, value, sub, strong, tone }: { label: string; value: string; sub?: string; strong?: boolean; tone?: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-[11px] text-muted">{label}</p>
+      <p className="text-xs text-muted">{label}</p>
       <p className={cn('num-ltr font-bold', strong ? 'text-lg' : 'text-sm', tone ?? 'text-ink')}><AmountText text={value} /></p>
-      {sub && <p className="num-ltr text-[11px] text-subtle"><AmountText text={sub} /></p>}
+      {sub && <p className="num-ltr text-xs text-subtle"><AmountText text={sub} /></p>}
     </div>
   );
 }

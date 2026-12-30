@@ -453,7 +453,7 @@ export function StartupCapitalSection({
           <Landmark className="h-4 w-4 shrink-0 text-accent" aria-hidden />
           کل سرمایه‌گذاری و هزینه راه‌اندازی کسب‌وکار
         </h3>
-        <p className="text-[10.5px] leading-5 text-muted sm:text-xs">
+        <p className="text-2xs leading-5 text-muted sm:text-xs">
           پرداخت‌های شروع کار را با نرخ دلار و طلای همان روز ثبت کنید تا سرمایه قابل بازیابی، هزینه‌های مصرف‌شده و مقایسه با دلار و طلا دقیق محاسبه شود.
         </p>
       </div>
@@ -468,7 +468,7 @@ export function StartupCapitalSection({
               <button
                 type="button"
                 onClick={() => onChangeCurrentUsd(Math.round(liveUsdRate).toLocaleString('en-US'))}
-                className="flex items-center gap-1 rounded-control px-1.5 py-0.5 text-[10px] font-semibold text-accent hover:bg-accent-soft"
+                className="flex items-center gap-1 rounded-control px-1.5 py-0.5 text-2xs font-semibold text-accent hover:bg-accent-soft"
               >
                 <Zap aria-hidden className="h-3 w-3" />
                 اعمال زنده
@@ -542,7 +542,7 @@ export function StartupCapitalSection({
         />
       </MetricGrid>
 
-      <div className="flex flex-wrap gap-1.5 text-[10px] sm:text-[11px] text-muted">
+      <div className="flex flex-wrap gap-1.5 text-2xs sm:text-xs text-muted">
         <Badge tone="neutral">
           سرمایه در گردش: <TomanAmount value={benchmark.workingCapitalTotal} />
         </Badge>
@@ -569,7 +569,7 @@ export function StartupCapitalSection({
 
       {/* مقایسه تجمعی مستقل با دلار و طلا */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <div className="space-y-1.5 rounded-xl border border-divider/80 bg-surface-2/35 p-3.5 text-[11px] sm:text-xs">
+        <div className="space-y-1.5 rounded-xl border border-divider/80 bg-surface-2/35 p-3.5 text-xs">
           <p className="font-bold text-ink">مقایسه با دلار (مستقل)</p>
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
             <span className="text-muted">ارزش معادل امروز در دلار</span>
@@ -591,13 +591,13 @@ export function StartupCapitalSection({
             </span>
           </div>
           {benchmark.usdNetGapInDollars !== null && Math.round(Math.abs(benchmark.usdNetGapToman)) > 0 && (
-            <p className="text-[11px] leading-5 text-muted">
+            <p className="text-xs leading-5 text-muted">
               معادل حدود <span className="font-semibold text-ink">{faNum(Math.abs(benchmark.usdNetGapInDollars), 2)} دلار</span> با نرخ امروز ({toman(currentUsdVal)}).
             </p>
           )}
         </div>
 
-        <div className="space-y-1.5 rounded-xl border border-divider/80 bg-surface-2/35 p-3.5 text-[11px] sm:text-xs">
+        <div className="space-y-1.5 rounded-xl border border-divider/80 bg-surface-2/35 p-3.5 text-xs">
           <p className="font-bold text-ink">مقایسه با طلای ۱۸ عیار (مستقل)</p>
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
             <span className="text-muted">ارزش معادل امروز در طلا</span>
@@ -619,7 +619,7 @@ export function StartupCapitalSection({
             </span>
           </div>
           {benchmark.goldNetGapInGrams !== null && Math.round(Math.abs(benchmark.goldNetGapToman)) > 0 && (
-            <p className="text-[11px] leading-5 text-muted">
+            <p className="text-xs leading-5 text-muted">
               معادل حدود <span className="font-semibold text-ink">{faNum(Math.abs(benchmark.goldNetGapInGrams), 2)} گرم</span> طلای ۱۸ عیار ({toman(currentGoldVal)} هر گرم).
             </p>
           )}
@@ -641,7 +641,7 @@ export function StartupCapitalSection({
               return (
                 <div
                   key={row.id}
-                  className="space-y-2 rounded-xl border border-white/80 bg-surface-2/25 p-2.5 text-[11px] dark:border-white/10 sm:p-3 sm:text-xs"
+                  className="space-y-2 rounded-xl border border-white/80 bg-surface-2/25 p-2.5 text-xs dark:border-white/10 sm:p-3 sm:text-xs"
                 >
                   <div className="space-y-1.5">
                     <Input
@@ -656,7 +656,7 @@ export function StartupCapitalSection({
                         aria-label="ماهیت اقتصادی"
                         value={row.nature}
                         onChange={(e) => updateRow(row.id, { nature: e.target.value as CapitalNature })}
-                        className="h-8 min-w-0 flex-1 rounded-lg border border-divider bg-card px-2 text-[10.5px] text-ink outline-none sm:text-[11px]"
+                        className="h-8 min-w-0 flex-1 rounded-lg border border-divider bg-card px-2 text-2xs text-ink outline-none sm:text-xs"
                       >
                         {(Object.keys(NATURE_LABELS) as CapitalNature[]).map((k) => (
                           <option key={k} value={k}>
@@ -669,7 +669,7 @@ export function StartupCapitalSection({
                           type="button"
                           aria-label={`حذف ${row.name}`}
                           onClick={() => removeRow(row.id)}
-                          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-divider/70 bg-card/80 px-2 text-[10.5px] text-muted hover:border-negative/40 hover:bg-loss/10 hover:text-negative"
+                          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-divider/70 bg-card/80 px-2 text-2xs text-muted hover:border-negative/40 hover:bg-loss/10 hover:text-negative"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden />
                           <span>حذف</span>
@@ -722,7 +722,7 @@ export function StartupCapitalSection({
                     </Field>
                   </div>
                   {benchRow && numOr(row.paidAmount) > 0 && benchRow.resolvedNature !== 'financial_liability' && (
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
                       <span>
                         معادل دلاری:{' '}
                         {benchRow.usdEquivalentBought !== null
@@ -813,7 +813,7 @@ export function StartupCapitalSection({
             <Scale className="h-4 w-4 text-accent" aria-hidden />
             برای جبران عقب‌ماندگی سرمایه چقدر فروش بیشتر لازم است؟
           </h4>
-          <p className="text-[11px] leading-5 text-muted">
+          <p className="text-xs leading-5 text-muted">
             بر مبنای حاشیه مشارکت واقعی ({faNum(contributionMarginRatioPercent, 1)}٪) محاسبه می‌شود و جدا از هزینه فرصت ماهانه سربه‌سر اقتصادی است.
           </p>
         </div>

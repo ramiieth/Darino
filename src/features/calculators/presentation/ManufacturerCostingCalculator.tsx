@@ -355,7 +355,7 @@ export function ManufacturerCostingCalculator() {
         {/* روش تقسیم سربار */}
         <div className="flex flex-col gap-3 border-t border-divider/60 pt-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-1.5">
-            <p className="text-[11px] font-bold text-muted">هزینه‌های ثابت ماهانه (سربار) چطور بین محصولات تقسیم شود؟</p>
+            <p className="text-xs font-bold text-muted">هزینه‌های ثابت ماهانه (سربار) چطور بین محصولات تقسیم شود؟</p>
             <SegmentedControl<OverheadAllocationMode>
               label="روش تقسیم هزینه‌های ثابت"
               size="sm"
@@ -683,7 +683,7 @@ export function ManufacturerCostingCalculator() {
                     </span>
                     <div className="min-w-0">
                       <p className="text-sm font-extrabold text-ink">{prod.name || 'محصول بدون نام'}</p>
-                      <p className="mt-0.5 text-[11px] text-muted">
+                      <p className="mt-0.5 text-xs text-muted">
                         تیراژ: {toFaDigits(prod.monthlyQty.toLocaleString('en-US'))} عدد · بهای تمام‌شده واحد:{' '}
                         <span className="font-bold text-ink">{tomanExact(resProd?.roundedTotalUnitCost ?? 0)}</span>
                       </p>
@@ -911,7 +911,7 @@ export function ManufacturerCostingCalculator() {
                   <span className="font-bold text-ink">{p.name}</span>
                   <Badge tone="neutral">{toFaDigits(p.monthlyQty.toLocaleString('en-US'))} عدد/ماه</Badge>
                 </div>
-                <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-[11px]">
+                <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-xs">
                   <div>
                     <p className="text-muted">هزینه مستقیم</p>
                     <p className="font-semibold text-ink">{tomanExact(p.directUnitCost)}</p>
@@ -941,7 +941,7 @@ export function ManufacturerCostingCalculator() {
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full border-collapse text-xs">
               <thead>
-                <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
+                <tr className="border-b border-divider text-right text-xs font-bold text-muted">
                   <th className="py-2 pe-3">محصول</th>
                   <th className="py-2 pe-3">تیراژ ماهانه</th>
                   <th className="py-2 pe-3">هزینه مستقیم</th>
@@ -963,7 +963,7 @@ export function ManufacturerCostingCalculator() {
                     <td className="py-2.5 pe-3 font-extrabold text-accent">{tomanExact(p.sellingPrice)}</td>
                     <td className="py-2.5 pe-3">
                       <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.unitProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
-                      <span className="ms-1 text-[11px] text-muted">({faPct(p.grossMarginPercent, 1)})</span>
+                      <span className="ms-1 text-xs text-muted">({faPct(p.grossMarginPercent, 1)})</span>
                     </td>
                     <td className="py-2.5">
                       <span className={cn('num-ltr font-extrabold', p.monthlyProfit >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.monthlyProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.monthlyProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>

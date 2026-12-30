@@ -35,7 +35,7 @@ export function ServicesDirectory() {
                       <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={`درخواست‌های نمونهٔ ${s.name}`}>
                         {s.examples.map((ex) => (
                           <li key={ex}>
-                            <button type="button" onClick={() => ask(ex)} className="inline-flex items-center gap-1 rounded-full border border-divider px-2 py-0.5 text-[11px] text-muted transition hover:border-accent hover:text-accent">
+                            <button type="button" onClick={() => ask(ex)} className="inline-flex items-center gap-1 rounded-full border border-divider px-2 py-0.5 text-xs text-muted transition hover:border-accent hover:text-accent">
                               <Sparkles aria-hidden className="h-3 w-3" />{ex}
                             </button>
                           </li>

@@ -185,7 +185,7 @@ export function PortfolioSummary({ portfolio: p }: { portfolio: ConnectedPortfol
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-xs font-semibold text-muted md:text-sm">ارزش دارایی‌های متصل</p>
                 {p.wallets.length > 0 && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-surface-2/90 px-2.5 py-0.5 text-[11px] font-semibold text-muted">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-surface-2/90 px-2.5 py-0.5 text-xs font-semibold text-muted">
                     <span className="h-1.5 w-1.5 rounded-full bg-positive" aria-hidden />
                     {toFaDigits(p.wallets.length)} کیف پول
                   </span>
@@ -227,7 +227,7 @@ export function PortfolioSummary({ portfolio: p }: { portfolio: ConnectedPortfol
                 />
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-muted">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-muted">
               {allocation.map((seg) => (
                 <span key={seg.label} className="inline-flex items-center gap-1.5">
                   <span className={`h-2 w-2 rounded-full ${seg.color}`} aria-hidden />
@@ -246,7 +246,7 @@ export function PortfolioSummary({ portfolio: p }: { portfolio: ConnectedPortfol
               <span>کیف پول‌ها</span>
               <MoneyValue value={walletValue} className="font-extrabold text-ink" />
               {walletSharePct !== null && (
-                <span className="rounded-full bg-card px-1.5 py-0.5 text-[10px] font-semibold text-muted tabular-nums">
+                <span className="rounded-full bg-card px-1.5 py-0.5 text-2xs font-semibold text-muted tabular-nums">
                   {toFaDigits(Math.round(walletSharePct))}٪
                 </span>
               )}
@@ -260,11 +260,11 @@ export function PortfolioSummary({ portfolio: p }: { portfolio: ConnectedPortfol
                 <span>حساب‌های پرپچوال ({toFaDigits(perpCount)})</span>
                 <MoneyValue value={perpValue} className="font-extrabold text-ink" />
                 {perpSharePct !== null && (
-                  <span className="rounded-full bg-card px-1.5 py-0.5 text-[10px] font-semibold text-muted tabular-nums">
+                  <span className="rounded-full bg-card px-1.5 py-0.5 text-2xs font-semibold text-muted tabular-nums">
                     {toFaDigits(Math.round(perpSharePct))}٪
                   </span>
                 )}
-                {perpPartial && <span className="rounded-full bg-warn/10 px-1.5 py-0.5 text-[10px] font-semibold text-warn">ناقص</span>}
+                {perpPartial && <span className="rounded-full bg-warn/10 px-1.5 py-0.5 text-2xs font-semibold text-warn">ناقص</span>}
               </span>
             )}
           </div>
@@ -359,7 +359,7 @@ export function PortfolioSummary({ portfolio: p }: { portfolio: ConnectedPortfol
                   <span>{label}</span>
                   {count > 0 && (
                     <span
-                      className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${
+                      className={`rounded-full px-1.5 py-0.5 text-xs font-semibold tabular-nums ${
                         active ? 'bg-accent/10 text-accent' : 'bg-card/70 text-muted'
                       }`}
                     >
@@ -398,7 +398,7 @@ export function PortfolioSummary({ portfolio: p }: { portfolio: ConnectedPortfol
                         type="button"
                         aria-pressed={group === id}
                         onClick={() => setGroup(id)}
-                        className={`min-h-9 rounded-lg px-3 text-[11px] font-semibold transition-all duration-150 ${
+                        className={`min-h-9 rounded-lg px-3 text-xs font-semibold transition-all duration-150 ${
                           group === id
                             ? 'bg-card text-ink shadow-sm ring-1 ring-divider/70'
                             : 'text-muted hover:text-ink'
@@ -452,7 +452,7 @@ export function PortfolioSummary({ portfolio: p }: { portfolio: ConnectedPortfol
                     فعالیت‌های اخیر
                   </h2>
                   {filteredActivity.length > 0 && (
-                    <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-muted tabular-nums">
+                    <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-muted tabular-nums">
                       {toFaDigits(filteredActivity.length)}
                     </span>
                   )}

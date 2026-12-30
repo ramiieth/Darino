@@ -439,7 +439,7 @@ export function CompareCalculator() {
                   type="button"
                   onClick={() => setCapitalStr(String(amt))}
                   className={cn(
-                    'rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition-all',
+                    'rounded-full border px-2.5 py-0.5 text-xs font-bold transition-all',
                     initialCapitalUsd === amt
                       ? 'border-accent bg-accent text-on-accent'
                       : 'border-divider bg-surface-2 text-muted hover:text-ink'
@@ -464,7 +464,7 @@ export function CompareCalculator() {
                 }}
               />
             </Field>
-            <p className="text-[11px] text-muted">
+            <p className="text-xs text-muted">
               شروع دقیق: <strong dir="ltr" className="font-mono text-ink">{startIso}</strong> (ساعت 00:00 UTC)
             </p>
           </div>
@@ -482,7 +482,7 @@ export function CompareCalculator() {
                 }}
               />
             </Field>
-            <p className="text-[11px] text-muted">
+            <p className="text-xs text-muted">
               پایان دقیق: <strong dir="ltr" className="font-mono text-ink">{endIso}</strong> · مدت کل:{' '}
               <strong className="text-ink">{toFaDigits(durationDays)} روز</strong> (
               {toFaDigits((durationDays / 365.25).toFixed(2))} سال)
@@ -619,7 +619,7 @@ export function CompareCalculator() {
                 />
                 <MarketAssetLogo symbol={a.quoteSymbol} size={18} />
                 <span>{a.nameFa}</span>
-                <span className="font-mono text-[11px] text-muted" dir="ltr">
+                <span className="font-mono text-xs text-muted" dir="ltr">
                   ({a.symbol})
                 </span>
                 <button
@@ -662,7 +662,7 @@ export function CompareCalculator() {
                         <MarketAssetLogo symbol={item.quoteSymbol} size={22} />
                         <div className="min-w-0">
                           <p className="truncate font-bold text-ink">{item.nameFa}</p>
-                          <p className="font-mono text-[10px] text-muted" dir="ltr">
+                          <p className="font-mono text-2xs text-muted" dir="ltr">
                             {item.symbol}
                           </p>
                         </div>
@@ -795,7 +795,7 @@ export function CompareCalculator() {
                         <MarketAssetLogo symbol={m.symbol === 'GOLD' ? 'PAXG' : m.symbol === 'SILVER' ? 'SLV' : m.symbol} size={26} />
                         <div>
                           <p className="text-xs font-extrabold text-ink">{m.nameFa}</p>
-                          <p className="font-mono text-[10px] text-muted" dir="ltr">
+                          <p className="font-mono text-2xs text-muted" dir="ltr">
                             {m.actualStartIso} → {m.actualEndIso}
                           </p>
                         </div>
@@ -807,13 +807,13 @@ export function CompareCalculator() {
 
                     <div className="space-y-1 rounded-field bg-card p-2.5">
                       <div className="flex items-baseline justify-between">
-                        <span className="text-[11px] text-muted">ارزش امروز:</span>
+                        <span className="text-xs text-muted">ارزش امروز:</span>
                         <span className="text-base font-extrabold text-ink">
                           <UsdBdi val={m.currentValueUsd} />
                         </span>
                       </div>
                       <div className="flex items-baseline justify-between">
-                        <span className="text-[11px] text-muted">سود یا زیان خالص:</span>
+                        <span className="text-xs text-muted">سود یا زیان خالص:</span>
                         <span
                           className={cn(
                             'text-xs font-extrabold',
@@ -825,7 +825,7 @@ export function CompareCalculator() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-[11px] text-muted">
+                    <div className="grid grid-cols-2 gap-2 text-xs text-muted">
                       <div>
                         <span>شروع: </span>
                         <strong className="text-ink"><UsdBdi val={m.startPrice} /></strong>
@@ -990,11 +990,11 @@ export function CompareCalculator() {
                         <div>
                           <p className="text-xs font-extrabold text-ink">
                             {m.nameFa}{' '}
-                            <span className="font-mono text-[11px] text-muted" dir="ltr">
+                            <span className="font-mono text-xs text-muted" dir="ltr">
                               ({m.symbol})
                             </span>
                           </p>
-                          <p className="text-[10px] text-muted">{m.returnBasisLabelFa}</p>
+                          <p className="text-2xs text-muted">{m.returnBasisLabelFa}</p>
                         </div>
                       </div>
                     </td>
@@ -1160,7 +1160,7 @@ export function CompareCalculator() {
                     />
                   </div>
                 </div>
-                <div className="flex flex-wrap justify-between gap-2 pt-1 text-[11px] text-muted">
+                <div className="flex flex-wrap justify-between gap-2 pt-1 text-xs text-muted">
                   <span>
                     نوسان سالانه: <strong className="text-ink"><PctBdi val={m.annualizedVolatilityPct} digits={1} signed={false} /></strong>
                   </span>
@@ -1214,10 +1214,10 @@ export function CompareCalculator() {
                   <span className="font-extrabold text-ink">{row.nameFa}</span>
                   <Badge tone={row.verdictTone}>{row.verdictBadgeFa}</Badge>
                 </div>
-                <p className="text-[11px] font-semibold text-muted">{row.viralClaimTextFa}</p>
+                <p className="text-xs font-semibold text-muted">{row.viralClaimTextFa}</p>
                 <div className="grid grid-cols-2 gap-2 rounded-field bg-surface-2/60 p-2.5">
                   <div>
-                    <span className="block text-[10px] text-muted">از ۱ ژانویه ۲۰۲۱:</span>
+                    <span className="block text-2xs text-muted">از ۱ ژانویه ۲۰۲۱:</span>
                     <span
                       className={cn(
                         'text-sm font-extrabold',
@@ -1226,10 +1226,10 @@ export function CompareCalculator() {
                     >
                       <PctBdi val={row.returnFromJan2021Pct} digits={1} />
                     </span>
-                    <span className="block text-[10px] text-muted">شروع: <UsdBdi val={row.priceJan2021} /></span>
+                    <span className="block text-2xs text-muted">شروع: <UsdBdi val={row.priceJan2021} /></span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-muted">از سقف ۱۰ نوامبر ۲۰۲۱:</span>
+                    <span className="block text-2xs text-muted">از سقف ۱۰ نوامبر ۲۰۲۱:</span>
                     <span
                       className={cn(
                         'text-sm font-extrabold',
@@ -1238,10 +1238,10 @@ export function CompareCalculator() {
                     >
                       <PctBdi val={row.returnFromNov2021PeakPct} digits={1} />
                     </span>
-                    <span className="block text-[10px] text-muted">شروع: <UsdBdi val={row.priceNov2021Peak} /></span>
+                    <span className="block text-2xs text-muted">شروع: <UsdBdi val={row.priceNov2021Peak} /></span>
                   </div>
                 </div>
-                <p className="text-[11px] leading-5 text-muted">{row.explanationFa}</p>
+                <p className="text-xs leading-5 text-muted">{row.explanationFa}</p>
               </div>
             ))}
           </div>
@@ -1262,7 +1262,7 @@ export function CompareCalculator() {
             </li>
           ))}
         </ul>
-        <p className="rounded-field bg-surface-2/60 px-3 py-2 text-[11px] leading-5 text-muted">
+        <p className="rounded-field bg-surface-2/60 px-3 py-2 text-xs leading-5 text-muted">
           {autoSummary.methodologyNoteFa}
         </p>
       </Surface>

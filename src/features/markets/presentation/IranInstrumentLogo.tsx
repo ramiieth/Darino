@@ -348,12 +348,12 @@ export function IranInstrumentLogo({
 
   const shapeClass =
     size === 'xs'
-      ? 'h-[22px] w-[22px] rounded-full text-[9px]'
+      ? 'h-[22px] w-[22px] rounded-full text-2xs'
       : size === 'sm'
-        ? 'h-8 w-8 rounded-[10px] text-[10px]'
+        ? 'h-8 w-8 rounded-[10px] text-2xs'
         : size === 'lg'
           ? 'h-12 w-12 rounded-2xl text-[13px]'
-          : 'h-10 w-10 rounded-xl text-[11px]';
+          : 'h-10 w-10 rounded-xl text-xs';
 
   const innerRadius =
     size === 'xs'

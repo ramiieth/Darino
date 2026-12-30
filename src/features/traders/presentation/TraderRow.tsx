@@ -32,7 +32,7 @@ export function ScoreRing({ score, pending }: { score: number | null; pending?: 
       <span className={cn('grid h-12 w-12 place-items-center rounded-full border-[3px] text-base font-extrabold', RING[tone], TONE_TEXT[tone])}>
         {score !== null ? toFaDigits(score) : pending ? <Skeleton className="h-4 w-6" /> : '—'}
       </span>
-      <span className="text-[10px] font-semibold text-subtle">امتیاز ثبات</span>
+      <span className="text-2xs font-semibold text-subtle">امتیاز ثبات</span>
     </div>
   );
 }

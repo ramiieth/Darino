@@ -379,7 +379,7 @@ export function InstallmentSalesCalculator({
           </>
         }
       >
-        <div className="mb-3 space-y-0.5 text-[11px] leading-5 text-muted">
+        <div className="mb-3 space-y-0.5 text-xs leading-5 text-muted">
           <p>
             مجموع مبلغ دریافتی از مشتری (پیش‌پرداخت + تمام اقساط):{' '}
             <span className="font-bold text-ink">{fmtTomanAmount(plan.totalNominalReceived)}</span>
@@ -425,7 +425,7 @@ export function InstallmentSalesCalculator({
             }
           />
         </MetricGrid>
-        <p className="mt-2.5 text-[11px] leading-5 text-muted">
+        <p className="mt-2.5 text-xs leading-5 text-muted">
           «سود واقعی شما با احتساب تورم» نشان می‌دهد پس از محاسبه ارزش امروز پیش‌پرداخت و اقساط آینده و کسر بهای تمام‌شده کالا، چقدر سود واقعی باقی می‌ماند. با این نرخ تورم، ارزش پولی که در ماه‌های آینده دریافت می‌کنید نسبت به پول امروز کمتر است.
         </p>
       </ResultHero>
@@ -563,13 +563,13 @@ export function InstallmentSalesCalculator({
             >
               <div className="min-w-0">
                 <p className="font-bold text-ink">قسط {toFaDigits(row.index)}</p>
-                <p className="mt-0.5 text-[11px] text-muted">
+                <p className="mt-0.5 text-xs text-muted">
                   {row.jalaliDate ? toFaDigits(row.jalaliDate) : `ماه ${toFaDigits(row.index)}`}
                 </p>
               </div>
               <div className="text-end">
                 <p className="font-bold text-ink">{tomanExact(row.amount)}</p>
-                <p className="mt-0.5 text-[10px] text-muted">به پول امروز: {tomanExact(row.presentValue)}</p>
+                <p className="mt-0.5 text-2xs text-muted">به پول امروز: {tomanExact(row.presentValue)}</p>
               </div>
             </li>
           ))}
@@ -579,7 +579,7 @@ export function InstallmentSalesCalculator({
         <div className="hidden overflow-x-auto md:block">
           <table className="w-full border-collapse text-xs">
             <thead>
-              <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
+              <tr className="border-b border-divider text-right text-xs font-bold text-muted">
                 <th className="py-2 pe-3">شماره قسط</th>
                 <th className="py-2 pe-3">تاریخ پرداخت</th>
                 <th className="py-2 pe-3">مبلغ قابل دریافت</th>

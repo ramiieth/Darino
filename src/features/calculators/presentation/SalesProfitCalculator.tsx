@@ -177,7 +177,7 @@ function ProductPriceLadder({
           <li
             key={step.key}
             className={cn(
-              'flex min-w-0 flex-col justify-between gap-1 rounded-md border px-2 py-1.5 text-[11px]',
+              'flex min-w-0 flex-col justify-between gap-1 rounded-md border px-2 py-1.5 text-xs',
               step.active ? activeClasses : 'border-divider/70 bg-card/70 opacity-85'
             )}
           >
@@ -185,14 +185,14 @@ function ProductPriceLadder({
               <div className="flex flex-wrap items-center justify-between gap-1">
                 <span className={cn('leading-4', step.active ? 'font-bold text-ink' : 'text-muted')}>{step.title}</span>
                 {step.active && (
-                  <span className="rounded bg-card px-1 py-0.5 text-[10px] font-bold text-ink ring-1 ring-divider/70">
+                  <span className="rounded bg-card px-1 py-0.5 text-2xs font-bold text-ink ring-1 ring-divider/70">
                     فعلی
                   </span>
                 )}
               </div>
-              <p className="text-[10px] leading-4 text-muted">{step.desc}</p>
+              <p className="text-2xs leading-4 text-muted">{step.desc}</p>
             </div>
-            <span className="border-t border-divider/40 pt-1 text-[10px] font-semibold text-ink">{step.value}</span>
+            <span className="border-t border-divider/40 pt-1 text-2xs font-semibold text-ink">{step.value}</span>
           </li>
         );
       })}
@@ -586,7 +586,7 @@ export function SalesProfitCalculator({
       {/* ۳. استهلاک، ارزش کار مالک و هزینه فرصت سرمایه */}
       <div className="space-y-3 border-t border-divider/70 pt-4">
         <p className="text-xs font-extrabold text-ink">۳. استهلاک و هزینه‌های اقتصادی ماهانه</p>
-        <p className="text-[11px] leading-5 text-muted">
+        <p className="text-xs leading-5 text-muted">
           هماهنگ با تب «فروش سربه‌سر و بقا»؛ برای محاسبه دقیق کف قیمت حسابداری و اقتصادی هر کالا.
         </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -664,7 +664,7 @@ export function SalesProfitCalculator({
               { value: 'no', label: 'بدون مالیات' }
             ]}
           />
-          <p className="text-[11px] text-muted">مالیات فقط روی سود مشمول مالیات حساب می‌شود، نه روی کل فروش.</p>
+          <p className="text-xs text-muted">مالیات فقط روی سود مشمول مالیات حساب می‌شود، نه روی کل فروش.</p>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {taxEnabled === 'yes' && (
@@ -774,7 +774,7 @@ export function SalesProfitCalculator({
           />
         </MetricGrid>
         {summary.effectiveOwnerLaborAddOn > 0 && (
-          <p className="mt-2 text-[11px] text-muted">
+          <p className="mt-2 text-xs text-muted">
             مابه‌التفاوت ارزش کار مالک افزوده‌شده به سطح اقتصادی: {tomanExact(summary.effectiveOwnerLaborAddOn)} (حقوق پرداختی در هزینه‌های ثابت دوباره شمرده نشده است).
           </p>
         )}
@@ -920,7 +920,7 @@ export function SalesProfitCalculator({
                 />
 
                 {res && (
-                  <div className="space-y-2 rounded-lg border border-divider/70 bg-card p-2.5 text-[11px]">
+                  <div className="space-y-2 rounded-lg border border-divider/70 bg-card p-2.5 text-xs">
                     <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                         <span className="text-muted">قیمت لازم برای حفظ موجودی</span>
@@ -960,7 +960,7 @@ export function SalesProfitCalculator({
                       <button
                         type="button"
                         onClick={() => setExpandedProductId(isOpen ? null : row.id)}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-accent"
                       >
                         {isOpen ? 'بستن جزئیات' : 'جزئیات جایگزینی و نردبان'}
                         {isOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
@@ -968,7 +968,7 @@ export function SalesProfitCalculator({
                     </div>
 
                     {isOpen && (
-                      <div className="space-y-2.5 border-t border-divider/60 pt-2 text-[11px]">
+                      <div className="space-y-2.5 border-t border-divider/60 pt-2 text-xs">
                         <ProductPriceLadder
                           preservationPrice={res.inventoryPreservationPrice}
                           cashFloor={res.cashFloorPrice}
@@ -1029,7 +1029,7 @@ export function SalesProfitCalculator({
                               </div>
                             </>
                           )}
-                          <div className="flex flex-wrap justify-between gap-x-2 text-[10px] text-muted">
+                          <div className="flex flex-wrap justify-between gap-x-2 text-2xs text-muted">
                             <span>مبنای قیمت جایگزینی</span>
                             <span>{REPLACEMENT_BASIS_LABEL[res.replacementBasisUsed]}</span>
                           </div>
@@ -1047,7 +1047,7 @@ export function SalesProfitCalculator({
         <div className="hidden overflow-x-auto md:block">
           <table className="w-full border-collapse text-xs">
             <thead>
-              <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
+              <tr className="border-b border-divider text-right text-xs font-bold text-muted">
                 <th className="py-2 pe-2">کالا</th>
                 <th className="py-2 pe-2">خرید تاریخی</th>
                 <th className="py-2 pe-2">فروش فعلی</th>
@@ -1113,7 +1113,7 @@ export function SalesProfitCalculator({
                     </tr>
                     {isOpen && res && (
                       <tr key={`${row.id}-details`} className="bg-surface-2/25">
-                        <td colSpan={10} className="space-y-3 p-3 text-[11px]">
+                        <td colSpan={10} className="space-y-3 p-3 text-xs">
                           <ProductPriceLadder
                             preservationPrice={res.inventoryPreservationPrice}
                             cashFloor={res.cashFloorPrice}
@@ -1185,7 +1185,7 @@ export function SalesProfitCalculator({
                               <select
                                 value={row.pricingBasis}
                                 onChange={(e) => updateProduct(row.id, { pricingBasis: e.target.value as PricingCostBasis })}
-                                className="h-9 w-full rounded-lg border border-divider bg-card px-2 text-[11px]"
+                                className="h-9 w-full rounded-lg border border-divider bg-card px-2 text-xs"
                               >
                                 <option value="historical">خرید تاریخی</option>
                                 <option value="replacement">جایگزینی روز</option>

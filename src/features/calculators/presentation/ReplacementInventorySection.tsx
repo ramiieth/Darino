@@ -144,7 +144,7 @@ export function ReplacementInventorySection() {
             <RefreshCw className="h-4 w-4 shrink-0 text-accent" aria-hidden />
             آیا پول فروش برای خرید مجدد کالا کافی است؟
           </h3>
-          <p className="text-[11px] leading-5 text-muted sm:text-xs">
+          <p className="text-xs leading-5 text-muted sm:text-xs">
             مقایسه سود خرید اولیه با بهای جایگزینی امروز و کسری یا مازاد خرید مجدد.
           </p>
         </div>
@@ -158,7 +158,7 @@ export function ReplacementInventorySection() {
         {rows.map((row, idx) => (
           <li key={row.id} className="space-y-2.5 rounded-xl border border-divider/85 bg-surface-2/35 p-2.5 sm:p-3.5">
             <div className="flex items-center gap-2">
-              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-card text-[11px] font-bold text-muted ring-1 ring-divider/70">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-card text-xs font-bold text-muted ring-1 ring-divider/70">
                 {toFaDigits(idx + 1)}
               </span>
               <Input
@@ -241,7 +241,7 @@ export function ReplacementInventorySection() {
       </ul>
 
       {!summary ? (
-        <p className="rounded-lg border border-divider/60 bg-surface-2/30 px-3 py-2 text-[11px] text-muted">
+        <p className="rounded-lg border border-divider/60 bg-surface-2/30 px-3 py-2 text-xs text-muted">
           حداقل یک کالا با تعداد فروخته‌شده و قیمت‌ها وارد کنید.
         </p>
       ) : (
@@ -325,7 +325,7 @@ export function ReplacementInventorySection() {
                 <div
                   key={item.id}
                   className={cn(
-                    'min-w-0 space-y-1.5 rounded-lg border p-2.5 text-[11px]',
+                    'min-w-0 space-y-1.5 rounded-lg border p-2.5 text-xs',
                     item.restockCapitalGap < 0
                       ? 'border-negative/35 bg-negative/[0.04]'
                       : 'border-divider/80 bg-card/70'
@@ -333,7 +333,7 @@ export function ReplacementInventorySection() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="truncate font-bold text-ink">{item.name}</span>
-                    <Badge tone={item.restockCapitalGap < 0 ? 'loss' : 'gain'} className="shrink-0 text-[10px]">
+                    <Badge tone={item.restockCapitalGap < 0 ? 'loss' : 'gain'} className="shrink-0 text-2xs">
                       {item.restockCapitalGap < 0 ? (
                         <AlertTriangle className="h-3 w-3" aria-hidden />
                       ) : (

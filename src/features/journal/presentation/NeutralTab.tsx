@@ -45,7 +45,7 @@ function VenuePicker({ accounts, settings }: { accounts: JournalAccount[]; setti
           })}
         </div>
       )}
-      <p className="mt-2 text-[11px] leading-5 text-subtle">اوندو پرپس هنوز تاریخچهٔ معامله به ژورنال نمی‌دهد (فقط موجودی و پوزیشن با کلید فقط‌خواندنی)؛ معاملاتش را می‌توانید در «معاملات» دستی ثبت کنید. تی‌اکس‌فلو فاندینگ عمومی ندارد.</p>
+      <p className="mt-2 text-xs leading-5 text-subtle">اوندو پرپس هنوز تاریخچهٔ معامله به ژورنال نمی‌دهد (فقط موجودی و پوزیشن با کلید فقط‌خواندنی)؛ معاملاتش را می‌توانید در «معاملات» دستی ثبت کنید. تی‌اکس‌فلو فاندینگ عمومی ندارد.</p>
     </Surface>
   );
 }
@@ -62,9 +62,9 @@ export function NeutralTab({ nb, fillDays, accounts, settings }: { nb: NeutralBo
     <div className="space-y-5">
       <Surface variant="focal" className="grid grid-cols-2 gap-5 p-5 sm:grid-cols-4">
         <div><p className="text-xs text-muted">حجم ساخته‌شده</p><p className="num-ltr text-2xl font-extrabold text-ink"><AmountText text={compact(t.volume)} /></p></div>
-        <div><p className="text-xs text-muted">فاندینگ دریافتی خالص</p><p className={cn('num-ltr text-2xl font-extrabold', pnlTone(t.funding))}><AmountText text={usd(t.funding, true)} /></p>{t.fundingPartial && <p className="text-[11px] text-subtle">بدون لایتر (عمومی نیست)</p>}</div>
+        <div><p className="text-xs text-muted">فاندینگ دریافتی خالص</p><p className={cn('num-ltr text-2xl font-extrabold', pnlTone(t.funding))}><AmountText text={usd(t.funding, true)} /></p>{t.fundingPartial && <p className="text-xs text-subtle">بدون لایتر (عمومی نیست)</p>}</div>
         <div><p className="text-xs text-muted">کارمزد</p><p className="num-ltr text-2xl font-extrabold text-ink"><AmountText text={usd(-t.fees)} /></p></div>
-        <div><p className="text-xs text-muted"><Term id="costPerMillion">هزینه به‌ازای ۱M حجم</Term></p><p className={cn('num-ltr text-2xl font-extrabold', pnlTone(t.costPerMillion === null ? null : -t.costPerMillion))}><AmountText text={t.costPerMillion === null ? '—' : usd(t.costPerMillion)} /></p><p className="text-[11px] text-subtle">منفی = سود کردید</p></div>
+        <div><p className="text-xs text-muted"><Term id="costPerMillion">هزینه به‌ازای ۱M حجم</Term></p><p className={cn('num-ltr text-2xl font-extrabold', pnlTone(t.costPerMillion === null ? null : -t.costPerMillion))}><AmountText text={t.costPerMillion === null ? '—' : usd(t.costPerMillion)} /></p><p className="text-xs text-subtle">منفی = سود کردید</p></div>
       </Surface>
       {nb.platform && (
         <Surface className="grid grid-cols-2 gap-5 p-5 sm:grid-cols-3">

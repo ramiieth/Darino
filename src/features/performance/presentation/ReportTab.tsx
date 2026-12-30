@@ -529,7 +529,7 @@ export function ReportTab({
           {portfolioBasis && (
             <div className="grid gap-2.5 sm:grid-cols-3 rounded-2xl border border-[#0B1B5C]/12 bg-[#0B1B5C]/[0.025] p-3.5 text-xs">
               <div className="flex items-center justify-between sm:block rounded-xl bg-card px-3 py-2.5 ring-1 ring-divider/70">
-                <span className="text-[11px] font-semibold text-muted block">سبد شما در این بازه (دلاری)</span>
+                <span className="text-xs font-semibold text-muted block">سبد شما در این بازه (دلاری)</span>
                 <div className="mt-1 flex items-baseline gap-2">
                   <span className="text-sm font-black text-ink">
                     <Usd v={portfolioBasis.pnlUsd} signed />
@@ -539,7 +539,7 @@ export function ReportTab({
               </div>
 
               <div className="flex items-center justify-between sm:block rounded-xl bg-card px-3 py-2.5 ring-1 ring-divider/70">
-                <span className="text-[11px] font-semibold text-muted block">سبد شما در این بازه (تومانی)</span>
+                <span className="text-xs font-semibold text-muted block">سبد شما در این بازه (تومانی)</span>
                 <div className="mt-1 flex items-baseline gap-2">
                   <span className="text-sm font-black text-ink">
                     <Toman v={portfolioBasis.pnlToman} signed />
@@ -549,7 +549,7 @@ export function ReportTab({
               </div>
 
               <div className="flex items-center justify-between sm:block rounded-xl bg-card px-3 py-2.5 ring-1 ring-divider/70">
-                <span className="text-[11px] font-semibold text-muted block">جایگاه سبد در برابر {toFaDigits(simulatorItems.length)} بازار</span>
+                <span className="text-xs font-semibold text-muted block">جایگاه سبد در برابر {toFaDigits(simulatorItems.length)} بازار</span>
                 <div className="mt-1 flex flex-wrap items-center gap-1.5 font-bold">
                   {marketOverviewStats ? (
                     <>
@@ -997,7 +997,7 @@ export function ReportTab({
                     aria-label="جست‌وجوی دارایی"
                   />
                 </div>
-                <div className="flex items-center gap-1 rounded-control border border-divider bg-surface-2 p-1 text-[11px]">
+                <div className="flex items-center gap-1 rounded-control border border-divider bg-surface-2 p-1 text-xs">
                   <ArrowUpDown className="ms-1 h-3.5 w-3.5 text-muted" aria-hidden />
                   {(
                     [
@@ -1112,7 +1112,7 @@ export function ReportTab({
 
                       {/* ۲) عدد کانونی (ارزش امروز + سود خالص زیر آن) */}
                       <div className="space-y-0.5 py-1">
-                        <span className="block text-[11px] font-semibold text-muted">
+                        <span className="block text-xs font-semibold text-muted">
                           {isCar && wholeCars < 1 ? 'ارزش امروز (سرمایهٔ نقدی حفظ‌شده)' : 'ارزش امروز'}
                         </span>
                         <p className="text-xl font-black tracking-tight text-[#0B1B5C] dark:text-ink sm:text-2xl">
@@ -1179,7 +1179,7 @@ export function ReportTab({
                           />
                           <span
                             className={cn(
-                              'rounded-lg px-2 py-0.5 text-[11px] font-bold',
+                              'rounded-lg px-2 py-0.5 text-xs font-bold',
                               portfolioAhead
                                 ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200'
                                 : 'bg-rose-500/15 text-rose-800 dark:text-rose-200'

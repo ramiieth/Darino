@@ -149,7 +149,7 @@ function VenueCard({ a, range }: { a: PerpVenueAccount; range: Range }) {
                         <MarketAssetIdentity symbol={p.symbol} robinhood={a.venue === 'lighter-robinhood'} />
                       </div>
                       <div className="flex shrink-0 flex-col items-end gap-1.5">
-                        <Badge tone={isLong ? 'gain' : 'loss'} className="text-[11px] font-bold">
+                        <Badge tone={isLong ? 'gain' : 'loss'} className="text-xs font-bold">
                           {isLong ? 'لانگ' : 'شورت'}
                         </Badge>
                         <span className={cn('inline-flex items-center rounded-lg border px-2 py-0.5 text-xs font-bold', pnlTone)}>
@@ -166,7 +166,7 @@ function VenueCard({ a, range }: { a: PerpVenueAccount; range: Range }) {
                     >
                       {stats.map((st) => (
                         <div key={st.label} className="min-w-0" title={st.title}>
-                          <p className="truncate text-[10px] font-medium text-muted">{st.label}</p>
+                          <p className="truncate text-2xs font-medium text-muted">{st.label}</p>
                           <p className={cn('num-ltr mt-0.5 truncate text-xs font-bold tabular-nums text-ink', st.tone)}>
                             {st.value}
                           </p>

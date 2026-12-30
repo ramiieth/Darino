@@ -75,14 +75,14 @@ function signTone(v: number, tone: Tone): string {
 export function UsdText({ value, compact = false, signed = false, className, digits }: { value: number; compact?: boolean; signed?: boolean; className?: string; digits?: number }) {
   const abs = Math.abs(value);
   const sign = value > 0 ? (signed ? '+' : '') : value < 0 ? '-' : '';
-  if(digits!==undefined&&abs>0&&abs<10**-digits)return <span dir="rtl" className={cn('persian-amount inline-flex items-baseline gap-1 whitespace-nowrap',className)}><span className="text-xs">{value<0?'بیشتر از':'کمتر از'}</span><bdi dir="ltr">{sign}{toFaDigits((10**-digits).toFixed(digits))}</bdi><span className="text-[0.65em] font-medium opacity-70">دلار</span></span>;
+  if(digits!==undefined&&abs>0&&abs<10**-digits)return <span dir="rtl" className={cn('persian-amount inline-flex items-baseline gap-1 whitespace-nowrap',className)}><span className="text-xs">{value<0?'بیشتر از':'کمتر از'}</span><bdi dir="ltr">{sign}{toFaDigits((10**-digits).toFixed(digits))}</bdi><span className="text-[0.76em] font-medium opacity-75">دلار</span></span>;
   const body = digits!==undefined ? toFaDigits(abs.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits})) : signed ? (compact ? fmtCompactFa(abs) : toFaDigits(abs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))) : fmtUsdNumber(abs, compact);
   const [number, ...scale] = body.split(' ');
   return (
     <span dir="rtl" className={cn('persian-amount inline-flex items-baseline gap-1 whitespace-nowrap', className)}>
       <bdi dir="ltr" className="num-ltr">{sign}{number}</bdi>
-      {scale.length > 0 && <span className="text-[0.82em] font-medium">{scale.join(' ')}</span>}
-      <span className="text-[0.65em] font-medium opacity-70">دلار</span>
+      {scale.length > 0 && <span className="text-[0.86em] font-medium">{scale.join(' ')}</span>}
+      <span className="text-[0.76em] font-medium opacity-75">دلار</span>
     </span>
   );
 }
@@ -99,8 +99,8 @@ export function AmountText({ text, className }: { text: ReactNode; className?: s
   return (
     <span dir="rtl" className={cn('persian-amount inline-flex items-baseline gap-1 whitespace-nowrap', className)}>
       <bdi dir="ltr" className="num-ltr">{m[1]}</bdi>
-      {m[2] && <span className="text-[0.82em] font-medium">{m[2]}</span>}
-      <span className="text-[0.65em] font-medium opacity-70">دلار</span>
+      {m[2] && <span className="text-[0.86em] font-medium">{m[2]}</span>}
+      <span className="text-[0.76em] font-medium opacity-75">دلار</span>
     </span>
   );
 }
@@ -271,10 +271,10 @@ export function Metric({
     size === 'hero'
       ? 'text-base font-extrabold tracking-tight sm:text-xl md:text-2xl'
       : size === 'lg'
-        ? 'text-[12.5px] font-extrabold tracking-tight sm:text-lg'
+        ? 'text-sm font-extrabold tracking-tight sm:text-lg'
         : size === 'md'
-          ? 'text-[11.5px] font-bold leading-snug sm:text-[14.5px]'
-          : 'text-[10.5px] font-semibold sm:text-xs';
+          ? 'text-[13px] font-bold leading-snug sm:text-[15px]'
+          : 'text-xs font-semibold sm:text-sm';
   return (
     <div
       className={cn(
@@ -284,12 +284,12 @@ export function Metric({
         className
       )}
     >
-      <p className={cn('flex items-center gap-1.5 text-[10px] font-semibold text-muted sm:text-xs', align === 'center' && 'justify-center', align === 'end' && 'justify-end')}>
+      <p className={cn('flex items-center gap-1.5 text-2xs font-semibold text-muted sm:text-xs', align === 'center' && 'justify-center', align === 'end' && 'justify-end')}>
         {icon && <span className="text-subtle [&_svg]:h-3.5 [&_svg]:w-3.5">{icon}</span>}
         {label}
       </p>
       <div className={cn('mt-1 max-w-full text-ink [overflow-wrap:anywhere]', valueCls)}>{value}</div>
-      {sub && <div className="mt-0.5 text-[10px] leading-relaxed text-muted sm:text-xs">{sub}</div>}
+      {sub && <div className="mt-0.5 text-2xs leading-relaxed text-muted sm:text-xs">{sub}</div>}
     </div>
   );
 }
@@ -342,11 +342,11 @@ export function KeyValueList({
             r.emphasis && 'font-semibold'
           )}
         >
-          <dt className={cn('min-w-0 text-[10.5px] sm:text-xs', r.emphasis ? 'font-semibold text-ink' : 'text-muted')}>
+          <dt className={cn('min-w-0 text-2xs sm:text-xs', r.emphasis ? 'font-semibold text-ink' : 'text-muted')}>
             {r.label}
-            {r.hint && <span className="block text-[9.5px] text-subtle sm:text-[11px]">{r.hint}</span>}
+            {r.hint && <span className="block text-2xs text-subtle">{r.hint}</span>}
           </dt>
-          <dd className={cn('min-w-0 shrink-0 max-w-[65%] whitespace-nowrap text-end tabular-nums text-[10.5px] sm:text-xs', r.emphasis ? 'text-[11.5px] font-bold text-ink sm:text-sm' : 'font-semibold text-ink')}>
+          <dd className={cn('min-w-0 shrink-0 max-w-[65%] whitespace-nowrap text-end tabular-nums text-2xs sm:text-xs', r.emphasis ? 'text-xs font-bold text-ink sm:text-sm' : 'font-semibold text-ink')}>
             {r.value}
           </dd>
         </div>

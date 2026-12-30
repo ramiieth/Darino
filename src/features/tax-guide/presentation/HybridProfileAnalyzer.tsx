@@ -188,7 +188,7 @@ export function HybridProfileAnalyzer() {
                   <EmploymentLogoBadge id={opt.id} />
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-extrabold leading-5 text-ink">{opt.title}</p>
-                    <span className={cn('mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold', s.pill)}>
+                    <span className={cn('mt-1 inline-block rounded-full px-2 py-0.5 text-2xs font-bold', s.pill)}>
                       {opt.badge}
                     </span>
                   </div>
@@ -239,11 +239,11 @@ export function HybridProfileAnalyzer() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-xs font-extrabold text-ink">{opt.title}</p>
                     <div className="mt-0.5 flex items-center gap-1.5">
-                      <span className="text-[10px] font-bold text-muted">
+                      <span className="text-2xs font-bold text-muted">
                         <bdi dir="ltr">{opt.symbol}</bdi>
                       </span>
                       {opt.isExemptInIran && (
-                        <span className={cn('rounded-full px-1.5 py-0.5 text-[9px] font-bold', s.pill)}>
+                        <span className={cn('rounded-full px-1.5 py-0.5 text-2xs font-bold', s.pill)}>
                           ۰٪ معاف
                         </span>
                       )}
@@ -277,7 +277,7 @@ export function HybridProfileAnalyzer() {
                     <MarketRegimeDot id={m.id} />
                     <div className="min-w-0">
                       <p className="text-xs font-extrabold text-ink">{m.title}</p>
-                      <p className="text-[10px] text-muted">{m.subtitle}</p>
+                      <p className="text-2xs text-muted">{m.subtitle}</p>
                     </div>
                   </button>
                 );
@@ -397,7 +397,7 @@ export function HybridProfileAnalyzer() {
           <ul className="space-y-1.5 text-xs leading-6 text-ink/90">
             {report.actionPlan.map((step, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white">
+                <span className="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-2xs font-bold text-white">
                   {toFaDigits(i + 1)}
                 </span>
                 <span>{step}</span>

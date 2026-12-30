@@ -79,7 +79,7 @@ export function FundingScanner() {
             <p className="text-sm font-bold text-ink">تنظیمات اسکنر</p>
           </div>
           {!loading && (
-            <span className="rounded-full bg-surface-2/80 px-2.5 py-0.5 text-[11px] font-semibold text-muted tabular-nums">
+            <span className="rounded-full bg-surface-2/80 px-2.5 py-0.5 text-xs font-semibold text-muted tabular-nums">
               {toFaDigits(rows.length)} فرصت فعال
             </span>
           )}

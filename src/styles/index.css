@@ -528,7 +528,7 @@
 .cost-summary .persian-amount { max-width: 100%; flex-wrap: nowrap; white-space: nowrap; align-items: baseline; gap: .3rem; }
 .cost-summary .persian-amount bdi { flex-shrink: 0; overflow-wrap: normal; word-break: normal; }
 .cost-summary .persian-amount > span { line-height: 1; }
-.cost-summary .cost-unavailable { display: inline-block; font-size: 11px; color: rgb(var(--c-muted)); }
+.cost-summary .cost-unavailable { display: inline-block; font-size: 12px; color: rgb(var(--c-muted)); }
 .cost-summary .cost-table .asset-value { gap: .3rem; }
 @media (min-width: 1280px) and (max-width: 1535px) {
  .cost-summary .cost-table td { font-size: 13px; }
@@ -541,7 +541,7 @@
 /* Read-only Boros portfolio: compact web tabs and touch-friendly PWA panels. */
 .boros-account { min-width: 0; }
 .boros-account .persian-amount { max-width: 100%; gap: .35rem; }
-.boros-account .persian-amount > span { font-size: .75rem; line-height: 1.8; overflow-wrap: normal; word-break: normal; }
+.boros-account .persian-amount > span { font-size: .8125rem; line-height: 1.8; overflow-wrap: normal; word-break: normal; }
 .boros-account-tabs { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .boros-account-tabs button { min-height: 48px; touch-action: manipulation; }
 @media (display-mode: standalone) {
@@ -558,32 +558,32 @@
   }
   .persian-amount {
     max-width: 100%;
-    gap: 0.2rem;
-    font-size: 0.92em;
-    line-height: 1.35;
+    gap: 0.25rem;
+    font-size: 1em;
+    line-height: 1.4;
   }
   .persian-amount > span {
-    font-size: 0.7em;
-    line-height: 1;
+    font-size: 0.8em;
+    line-height: 1.1;
   }
 }
 @media (display-mode: standalone) {
   .persian-amount {
     max-width: 100%;
-    gap: 0.2rem;
-    line-height: 1.35;
+    gap: 0.25rem;
+    line-height: 1.4;
   }
   .persian-amount > span {
-    font-size: 0.68em;
-    line-height: 1;
+    font-size: 0.8em;
+    line-height: 1.1;
   }
 }
 [data-installed-pwa="true"] .persian-amount {
   max-width: 100%;
-  gap: 0.2rem;
-  line-height: 1.35;
+  gap: 0.25rem;
+  line-height: 1.4;
 }
 [data-installed-pwa="true"] .persian-amount > span {
-  font-size: 0.68em;
-  line-height: 1;
+  font-size: 0.8em;
+  line-height: 1.1;
 }

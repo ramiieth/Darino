@@ -543,7 +543,7 @@ export function GoldPricingCalculator() {
                   <div className="text-xs font-semibold text-muted">
                     {usedSide === 'sell' ? 'مبلغ نهایی فروش مستعمل' : 'مبلغ پرداختی خرید مستعمل'}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-muted">
+                  <div className="mt-0.5 text-xs text-muted">
                     {usedSide === 'sell' ? 'قیمت تمام‌شدهٔ هر گرم:' : 'دریافتی هر گرم:'}{' '}
                     <span className="font-bold text-ink">{tomanExact(usedGoldRes.effectivePerGram)}</span>
                   </div>
@@ -649,7 +649,7 @@ export function GoldPricingCalculator() {
                   <div className="text-xs font-semibold text-muted">
                     {meltedSide === 'sell' ? 'مبلغ نهایی فروش آب‌شده' : 'مبلغ پرداختی خرید آب‌شده'}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-muted">
+                  <div className="mt-0.5 text-xs text-muted">
                     {meltedSide === 'sell' ? 'قیمت تمام‌شدهٔ هر گرم:' : 'دریافتی هر گرم:'}{' '}
                     <span className="font-bold text-ink">{tomanExact(meltedGoldRes.effectivePerGram)}</span>
                   </div>

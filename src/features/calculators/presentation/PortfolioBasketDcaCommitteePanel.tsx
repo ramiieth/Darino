@@ -416,40 +416,40 @@ export function PortfolioBasketDcaCommitteePanel() {
         {/* ۴ کارت خلاصه شفاف: قفل زندگی | باقی‌مانده قابل DCA | قسط ماهانه ۲ ساله | امتیاز کمیته */}
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
           <div className="rounded-field border border-gain/40 bg-gain/10 p-3">
-            <span className="flex items-center gap-1 text-[11px] font-bold text-positive">
+            <span className="flex items-center gap-1 text-xs font-bold text-positive">
               <Lock className="h-3.5 w-3.5" aria-hidden />
               قفل هزینه‌های زندگی
             </span>
             <p className="mt-1 text-base font-extrabold text-ink whitespace-nowrap">
               <MoneyValue value={summary.livingReserveUsd} />
             </p>
-            <span className="text-[11px] text-muted">۱۰۰٪ دست‌نخورده در همهٔ سناریوها</span>
+            <span className="text-xs text-muted">۱۰۰٪ دست‌نخورده در همهٔ سناریوها</span>
           </div>
 
           <div className="rounded-field border border-accent/40 bg-accent-soft/30 p-3">
-            <span className="text-[11px] font-bold text-accent">بودجه فعال DCA (باقی‌مانده)</span>
+            <span className="text-xs font-bold text-accent">بودجه فعال DCA (باقی‌مانده)</span>
             <p className="mt-1 text-base font-extrabold text-ink whitespace-nowrap">
               <MoneyValue value={summary.deployableDcaBudgetUsd} />
             </p>
-            <span className="text-[11px] text-muted">
+            <span className="text-xs text-muted">
               از <MoneyValue value={summary.investableStableUsd} /> مازاد بر هزینهٔ زندگی
             </span>
           </div>
 
           <div className="rounded-field border border-divider bg-card p-3">
-            <span className="text-[11px] font-semibold text-muted">سهم ماهانه در ۲ سال رنج</span>
+            <span className="text-xs font-semibold text-muted">سهم ماهانه در ۲ سال رنج</span>
             <p className="mt-1 text-base font-extrabold text-ink whitespace-nowrap">
               <MoneyValue value={summary.monthlyDca24mUsd} />
             </p>
-            <span className="text-[11px] text-muted">توزیع آرام طی ۲۴ ماه بدون فشار روانی</span>
+            <span className="text-xs text-muted">توزیع آرام طی ۲۴ ماه بدون فشار روانی</span>
           </div>
 
           <div className="rounded-field border border-divider bg-card p-3">
-            <span className="text-[11px] font-semibold text-muted">امتیاز وزنی کمیته ایجنت‌ها</span>
+            <span className="text-xs font-semibold text-muted">امتیاز وزنی کمیته ایجنت‌ها</span>
             <p className="mt-1 text-base font-extrabold text-positive">
               {toFaDigits(summary.weightedCommitteeScore)} از ۱۰
             </p>
-            <span className="text-[11px] text-muted line-clamp-1">{summary.overallVerdictFa}</span>
+            <span className="text-xs text-muted line-clamp-1">{summary.overallVerdictFa}</span>
           </div>
         </div>
 
@@ -457,7 +457,7 @@ export function PortfolioBasketDcaCommitteePanel() {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-divider bg-card/85 p-3">
           <div className="space-y-0.5">
             <p className="text-xs font-extrabold text-ink">چیدمان خودکار پله‌های DCA بر اساس سناریوی بازار</p>
-            <p className="text-[11px] text-muted">{REGIME_LABELS[regime].hint}</p>
+            <p className="text-xs text-muted">{REGIME_LABELS[regime].hint}</p>
           </div>
           <SegmentedControl<DcaStressRegime>
             label="رژیم پله‌های DCA"
@@ -504,12 +504,12 @@ export function PortfolioBasketDcaCommitteePanel() {
                     <div className="flex items-center gap-1.5">
                       <Badge tone={sc.tone}>{sc.titleFa}</Badge>
                     </div>
-                    <p className="mt-1 text-[11px] text-muted">{sc.subtitleFa}</p>
+                    <p className="mt-1 text-xs text-muted">{sc.subtitleFa}</p>
                   </td>
                   <td className="py-2.5 pe-2 font-bold text-ink whitespace-nowrap">
                     <MoneyValue value={sc.deployedDcaUsd} />
                     {sc.monthlyDcaUsd !== null && sc.monthlyDcaUsd > 0 && (
-                      <span className="block text-[10px] font-normal text-accent">
+                      <span className="block text-2xs font-normal text-accent">
                         ماهانه <MoneyValue value={sc.monthlyDcaUsd} /> (۲۴ ماه)
                       </span>
                     )}
@@ -524,7 +524,7 @@ export function PortfolioBasketDcaCommitteePanel() {
                     )}
                   >
                     {fmtUsdFa(sc.netPnlUsd, true)}
-                    <span className="block text-[10px] font-bold">{fmtPctFa(sc.netPnlPct, 1)}</span>
+                    <span className="block text-2xs font-bold">{fmtPctFa(sc.netPnlPct, 1)}</span>
                   </td>
                   <td className="py-2.5 pe-2">
                     {sc.avgCostVsLumpSumBenefitPct > 0 ? (
@@ -535,7 +535,7 @@ export function PortfolioBasketDcaCommitteePanel() {
                       <span className="text-muted">میانگین پایین‌تر برای رشد</span>
                     )}
                   </td>
-                  <td className="py-2.5 text-[11px]">
+                  <td className="py-2.5 text-xs">
                     <span className="flex items-center gap-1 font-bold text-positive whitespace-nowrap">
                       <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
                       زندگی: <MoneyValue value={sc.untouchedLivingReserveUsd} />
@@ -575,7 +575,7 @@ export function PortfolioBasketDcaCommitteePanel() {
                   )}
                   <div>
                     <p className="font-bold text-ink">{adv.titleFa}</p>
-                    <p className="mt-0.5 text-[11px] leading-5 text-muted">{adv.bodyFa}</p>
+                    <p className="mt-0.5 text-xs leading-5 text-muted">{adv.bodyFa}</p>
                   </div>
                 </div>
                 {adv.actionType && (
@@ -687,12 +687,12 @@ export function PortfolioBasketDcaCommitteePanel() {
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <h4 className="text-sm font-extrabold text-ink">{item.nameFa}</h4>
-                      <span dir="ltr" className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] font-bold text-muted">
+                      <span dir="ltr" className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-xs font-bold text-muted">
                         {item.symbol}
                       </span>
                       <Badge tone={ratingMeta.tone}>{ratingMeta.short}</Badge>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-muted">
+                    <p className="mt-0.5 text-xs text-muted">
                       قیمت روز: <strong className="text-ink"><MoneyValue value={item.currentPriceUsd} /></strong>
                       {item.existingQuantity > 0 && (
                         <>
@@ -737,33 +737,33 @@ export function PortfolioBasketDcaCommitteePanel() {
               {/* نوار متریک‌های کلیدی هر ارز */}
               <div className="grid grid-cols-2 gap-2 rounded-field bg-surface-2/60 p-2.5 sm:grid-cols-4">
                 <div>
-                  <span className="block text-[10px] text-muted">بودجه DCA ({toFaDigits(row.normalizedWeightPct)}٪)</span>
+                  <span className="block text-2xs text-muted">بودجه DCA ({toFaDigits(row.normalizedWeightPct)}٪)</span>
                   <span className="text-xs font-extrabold text-ink whitespace-nowrap">
                     <MoneyValue value={row.allocatedBudgetUsd} />
                   </span>
                   {regime === 'two_year_range' && row.allocatedBudgetUsd > 0 && (
-                    <span className="block text-[10px] text-accent">
+                    <span className="block text-2xs text-accent">
                       ماهانه <MoneyValue value={Math.round(row.allocatedBudgetUsd / 24)} />
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <span className="block text-[10px] text-muted">میانگین خرید پله‌های جدید</span>
+                  <span className="block text-2xs text-muted">میانگین خرید پله‌های جدید</span>
                   <span className="text-xs font-extrabold text-accent whitespace-nowrap">
                     <MoneyValue value={row.dcaAverageEntryUsd} />
                   </span>
-                  <span className="block text-[10px] text-subtle">
+                  <span className="block text-2xs text-subtle">
                     <bdi dir="ltr" className="num-ltr">+{toFaDigits(row.dcaAddedUnits.toFixed(4))}</bdi> {item.symbol}
                   </span>
                 </div>
 
                 <div>
-                  <span className="block text-[10px] text-muted">میانگین کل جدید شما</span>
+                  <span className="block text-2xs text-muted">میانگین کل جدید شما</span>
                   <span className="text-xs font-extrabold text-positive whitespace-nowrap">
                     <MoneyValue value={row.combinedNewAvgCostUsd} />
                   </span>
-                  <span className="block text-[10px] text-subtle">
+                  <span className="block text-2xs text-subtle">
                     {item.existingQuantity > 0 && item.existingAvgCostUsd > 0
                       ? `${fmtPctFa(-row.avgCostReductionPct, 1)} کاهش میانگین`
                       : `مجموع ${toFaDigits(row.totalQuantityAfterDca.toFixed(4))} ${item.symbol}`}
@@ -771,11 +771,11 @@ export function PortfolioBasketDcaCommitteePanel() {
                 </div>
 
                 <div>
-                  <span className="block text-[10px] text-muted">حد ضرر کمیته / سود در هدف</span>
+                  <span className="block text-2xs text-muted">حد ضرر کمیته / سود در هدف</span>
                   <span className="text-xs font-extrabold text-ink whitespace-nowrap">
                     {fmtUsdFa(row.projectedProfitAtTargetUsd, true)}
                   </span>
-                  <span className="block text-[10px] text-subtle">
+                  <span className="block text-2xs text-subtle">
                     2×ATR: {fmtUsdFa(committee.atrStopLong)}
                   </span>
                 </div>
@@ -871,7 +871,7 @@ export function PortfolioBasketDcaCommitteePanel() {
                       {item.dcaSteps.map((st, idx) => (
                         <div key={st.id} className="space-y-1.5 rounded-field border border-divider bg-surface-2/40 p-2">
                           <div className="flex items-center justify-between gap-1">
-                            <span className="text-[11px] font-bold text-ink truncate">
+                            <span className="text-xs font-bold text-ink truncate">
                               پله {toFaDigits(idx + 1)}: {st.labelFa}
                             </span>
                             {item.dcaSteps.length > 1 && (
@@ -928,7 +928,7 @@ export function PortfolioBasketDcaCommitteePanel() {
                               <td className="py-1.5 font-bold text-ink">{sd.labelFa}</td>
                               <td className="py-1.5 font-bold text-accent whitespace-nowrap">
                                 {fmtUsdFa(sd.targetPriceUsd)}{' '}
-                                <span className="text-[10px] text-subtle">({fmtPctFa(sd.dropFromMarketPct, 1)})</span>
+                                <span className="text-2xs text-subtle">({fmtPctFa(sd.dropFromMarketPct, 1)})</span>
                               </td>
                               <td className="py-1.5 font-bold text-ink whitespace-nowrap">{fmtUsdFa(sd.allocatedUsd)}</td>
                               <td className="py-1.5 text-muted"><bdi dir="ltr" className="num-ltr">+{toFaDigits(sd.unitsBought.toFixed(4))}</bdi></td>
