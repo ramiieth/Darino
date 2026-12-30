@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Coins,
   DollarSign,
+  Layers,
   PackageCheck,
   SlidersHorizontal,
   Store,
@@ -37,10 +38,11 @@ import {
   DEFAULT_OWNER_LABOR_MONTHLY,
   evaluateBreakEvenStatus,
   marginToMarkupPercent,
-  presetTargetRate
+  presetTargetRate,
+  type InventoryReplacementSummary
 } from '@/features/calculators/domain';
 import { ResultPlaceholder } from './StatCard';
-import { ExecutiveVerdictCard } from './ExecutiveVerdictCard';
+import { ExecutiveVerdictCard, type ReplacementBreakEvenTier } from './ExecutiveVerdictCard';
 import { StartupCapitalSection } from './StartupCapitalSection';
 import { ReplacementInventorySection } from './ReplacementInventorySection';
 import { numOr } from './parse';
@@ -228,6 +230,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
   const [benchGoldNowOverride, setBenchGoldNowOverride] = useState('');
   const [benchDecorPaid, setBenchDecorPaid] = useState('200,000,000');
   const [benchDecorRecoverable, setBenchDecorRecoverable] = useState('60,000,000');
+  const [replacementSummary, setReplacementSummary] = useState<InventoryReplacementSummary | null>(null);
   const [appliedIncomingKey, setAppliedIncomingKey] = useState<string | null>(null);
 
   if (incoming) {
@@ -350,6 +353,42 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
     capitalGoldNextYearTomans !== null ? Math.max(0, capitalGoldNextYearTomans - totalBaseCapital) : null;
   const goldMonthlyProfitNeeded = goldCapitalGapTomans !== null ? goldCapitalGapTomans / 12 : null;
 
+  // محاسبه پله ۴: سربه‌سر اقتصادی + خرید مجدد کالا (بدون دوباره‌شماری)
+  const cmRatio = threeTier.contributionMarginRatioPercent / 100;
+  const opDays = threeTier.operatingDaysPerMonth || DEFAULT_OPERATING_DAYS_PER_MONTH;
+  const macroAnnualInventoryGap =
+    preservation.usdReplacementTodayTomans !== null
+      ? Math.max(0, preservation.usdReplacementTodayTomans - numOr(inventory))
+      : 0;
+  const hasItemReplacement = replacementSummary !== null && replacementSummary.items.length > 0;
+  const monthlyRestockShortfall = hasItemReplacement
+    ? Math.max(0, -replacementSummary.totalRestockCapitalGap)
+    : macroAnnualInventoryGap / 12;
+  const extraSalesForRestock = cmRatio > 0 ? monthlyRestockShortfall / cmRatio : null;
+  const economicWithReplacementMonthly =
+    threeTier.economic.monthlyRequiredSales !== null && extraSalesForRestock !== null
+      ? threeTier.economic.monthlyRequiredSales + extraSalesForRestock
+      : threeTier.economic.monthlyRequiredSales;
+  const economicWithReplacementDaily =
+    economicWithReplacementMonthly !== null ? economicWithReplacementMonthly / opDays : null;
+
+  const replacementTier: ReplacementBreakEvenTier = {
+    monthlyRequiredSales: economicWithReplacementMonthly,
+    dailyRequiredSales: economicWithReplacementDaily,
+    monthlyRestockShortfall,
+    sourceLabel: hasItemReplacement
+      ? 'بر اساس کسری واقعی ثبت‌شده در بخش خرید مجدد کالا'
+      : 'برآورد ماهانه بر اساس پیش‌بینی دلار سال آینده',
+    isItemBased: hasItemReplacement
+  };
+
+  // فروش ماهانه لازم برای هم‌پایی با طلای سال آینده (روی سربه‌سر اقتصادی)
+  const goldNextYearMonthlySales =
+    threeTier.economic.monthlyRequiredSales !== null && goldMonthlyProfitNeeded !== null && cmRatio > 0
+      ? threeTier.economic.monthlyRequiredSales + goldMonthlyProfitNeeded / cmRatio
+      : null;
+  const goldNextYearDailySales = goldNextYearMonthlySales !== null ? goldNextYearMonthlySales / opDays : null;
+
   const liveTone = live.kind === 'live' ? 'gain' : live.kind === 'stale' ? 'warn' : 'loss';
   const markupEq = marginToMarkupPercent(numOr(margin));
 
@@ -471,7 +510,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                   <TomanSpan value={nextYearUsdRate || null} />
                 </span>
               </div>
-              <div className="flex flex-wrap gap-1.5" role="group" aria-label="درصد رشد دلار سال آینده">
+              <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="درصد رشد دلار سال آینده">
                 {GROWTH_PERCENT_OPTIONS.map((p) => {
                   const active = customNextYearUsd === '' && usdGrowthPct === p;
                   return (
@@ -483,7 +522,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                         setUsdGrowthPct(p);
                       }}
                       className={cn(
-                        'h-8 rounded-lg border px-2.5 text-xs font-bold transition-colors',
+                        'h-8 rounded-lg border px-2 text-xs font-bold transition-colors',
                         active
                           ? 'border-accent bg-accent text-on-accent shadow-sm'
                           : 'border-divider/80 bg-card text-muted hover:border-accent/40 hover:text-ink'
@@ -516,7 +555,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                   <TomanSpan value={nextYearGoldRate || null} />
                 </span>
               </div>
-              <div className="flex flex-wrap gap-1.5" role="group" aria-label="درصد رشد طلا سال آینده">
+              <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="درصد رشد طلا سال آینده">
                 {GROWTH_PERCENT_OPTIONS.map((p) => {
                   const active = customNextYearGold === '' && goldGrowthPct === p;
                   return (
@@ -528,7 +567,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                         setGoldGrowthPct(p);
                       }}
                       className={cn(
-                        'h-8 rounded-lg border px-2.5 text-xs font-bold transition-colors',
+                        'h-8 rounded-lg border px-2 text-xs font-bold transition-colors',
                         active
                           ? 'border-gold bg-gold text-white shadow-sm'
                           : 'border-divider/80 bg-card text-muted hover:border-gold/50 hover:text-ink'
@@ -618,12 +657,271 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
           const restockAmount = (numOr(actualSales) * Math.max(0, 100 - marginPct)) / 100;
           const operatingGap = s.actualMonthlyGrossProfit - r.monthlyFixedCosts;
 
+          const actualSalesVal = numOr(actualSales);
+          const usdAnnualTotalGap = Math.max(0, r.depositLossTomans - r.creditShieldTomans + macroAnnualInventoryGap);
+          const usdNextYearFullMonthly =
+            threeTier.economic.monthlyRequiredSales !== null && cmRatio > 0
+              ? threeTier.economic.monthlyRequiredSales + usdAnnualTotalGap / 12 / cmRatio
+              : r.breakEvenMonthlySales;
+          const usdNextYearFullDaily = usdNextYearFullMonthly !== null ? usdNextYearFullMonthly / opDays : null;
+
+          const scenarioRows = [
+            {
+              key: 'current',
+              badge: 'فعلی',
+              title: 'وضعیت فعلی مغازه',
+              desc: `فروش واقعی فعلی شما با سود ناخالص ${faPct(marginPct, 0)}`,
+              monthly: actualSalesVal,
+              daily: actualSalesVal / opDays,
+              isCurrent: true,
+              accent: 'neutral' as const
+            },
+            {
+              key: 'cash',
+              badge: 'پله ۱',
+              title: 'سربه‌سر نقدی',
+              desc: 'فقط پوشش اجاره و هزینه‌های جاری ماهانه (بدون استهلاک و دستمزد مالک)',
+              monthly: threeTier.cash.monthlyRequiredSales,
+              daily: threeTier.cash.dailyRequiredSales,
+              isCurrent: false,
+              accent: 'default' as const
+            },
+            {
+              key: 'accounting',
+              badge: 'پله ۲',
+              title: 'سربه‌سر حسابداری',
+              desc: 'پوشش هزینه‌های جاری + استهلاک ماهانه دکور و تجهیزات',
+              monthly: threeTier.accounting.monthlyRequiredSales,
+              daily: threeTier.accounting.dailyRequiredSales,
+              isCurrent: false,
+              accent: 'default' as const
+            },
+            {
+              key: 'economic',
+              badge: 'پله ۳',
+              title: 'سربه‌سر اقتصادی',
+              desc: 'پوشش کامل هزینه‌ها + ارزش کار مالک و هزینه فرصت سرمایه',
+              monthly: threeTier.economic.monthlyRequiredSales,
+              daily: threeTier.economic.dailyRequiredSales,
+              isCurrent: false,
+              accent: 'accent' as const
+            },
+            {
+              key: 'economic_replacement',
+              badge: 'پله ۴ · امن',
+              title: 'سربه‌سر اقتصادی + خرید مجدد کالا',
+              desc: hasItemReplacement
+                ? 'حفظ واقعی موجودی قفسه با کسری ثبت‌شده در بخش خرید مجدد کالا'
+                : 'حفظ واقعی موجودی قفسه با برآورد تورم خرید مجدد دلار سال آینده',
+              monthly: economicWithReplacementMonthly,
+              daily: economicWithReplacementDaily,
+              isCurrent: false,
+              accent: 'gold' as const
+            },
+            {
+              key: 'usd_next_year',
+              badge: `دلار ${effectiveUsdGrowthLabel >= 0 ? `+${faPct(effectiveUsdGrowthLabel, 0)}` : faPct(effectiveUsdGrowthLabel, 0)}`,
+              title: 'هم‌پای دلار سال آینده',
+              desc: `سربه‌سر اقتصادی + حفظ قدرت خرید کالا و پول پیش با دلار ${toman(nextYearUsdRate)}`,
+              monthly: usdNextYearFullMonthly,
+              daily: usdNextYearFullDaily,
+              isCurrent: false,
+              accent: 'accent' as const
+            },
+            {
+              key: 'gold_next_year',
+              badge: `طلا ${effectiveGoldGrowthLabel >= 0 ? `+${faPct(effectiveGoldGrowthLabel, 0)}` : faPct(effectiveGoldGrowthLabel, 0)}`,
+              title: 'هم‌پای طلای ۱۸ عیار سال آینده',
+              desc: `سربه‌سر اقتصادی + حفظ ارزش طلایی کل سرمایه با طلای ${toman(nextYearGoldRate)}`,
+              monthly: goldNextYearMonthlySales,
+              daily: goldNextYearDailySales,
+              isCurrent: false,
+              accent: 'gold' as const
+            }
+          ];
+
           return (
             <div className="space-y-3.5">
-              {/* کارت ۱: جمع‌بندی اجرایی و سه سطح سربه‌سر */}
-              <ExecutiveVerdictCard summary={executiveSummary} actualMonthlySales={numOr(actualSales)} />
+              {/* کارت ۱: جمع‌بندی اجرایی و ۴ پله سربه‌سر همراه با خرید مجدد */}
+              <ExecutiveVerdictCard
+                summary={executiveSummary}
+                actualMonthlySales={actualSalesVal}
+                replacementTier={replacementTier}
+              />
 
-              {/* کارت ۲: تحلیل پیش‌بینی دلار و طلا سال آینده */}
+              {/* کارت ۲: تجمیع یک‌جای تمام سناریوها با توضیح مختصر (وب: جدول، PWA: کارت‌های منظم) */}
+              <PanelCard
+                icon={<Layers aria-hidden />}
+                title="تجمیع نهایی سناریوها در یک نگاه"
+                aside={
+                  <Badge tone="neutral">
+                    {toFaDigits(scenarioRows.length)} سناریو
+                  </Badge>
+                }
+              >
+                {/* نسخه وب / دسکتاپ */}
+                <div className="hidden overflow-x-auto rounded-xl border border-divider/75 md:block">
+                  <table className="w-full border-collapse text-right text-xs">
+                    <thead>
+                      <tr className="border-b border-divider/75 bg-surface-2/60 text-muted">
+                        <th className="px-3 py-2.5 font-bold">سناریو و توضیح</th>
+                        <th className="px-3 py-2.5 font-bold">فروش ماهانه لازم</th>
+                        <th className="px-3 py-2.5 font-bold">فروش روزانه</th>
+                        <th className="px-3 py-2.5 font-bold">اختلاف با فروش فعلی</th>
+                        <th className="px-3 py-2.5 font-bold">وضعیت</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-divider/60">
+                      {scenarioRows.map((row) => {
+                        const diff = row.monthly !== null ? actualSalesVal - row.monthly : null;
+                        const met = diff !== null && diff >= 0;
+                        return (
+                          <tr
+                            key={row.key}
+                            className={cn(
+                              'transition-colors',
+                              row.key === 'economic_replacement'
+                                ? 'bg-gold/[0.06]'
+                                : row.isCurrent
+                                  ? 'bg-accent/[0.04]'
+                                  : 'bg-card/50 hover:bg-surface-2/40'
+                            )}
+                          >
+                            <td className="px-3 py-2.5">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span
+                                  className={cn(
+                                    'rounded-md px-1.5 py-0.5 text-2xs font-extrabold',
+                                    row.accent === 'gold'
+                                      ? 'bg-gold/15 text-gold-text'
+                                      : row.accent === 'accent'
+                                        ? 'bg-accent/12 text-accent'
+                                        : 'bg-surface-2 text-muted ring-1 ring-divider/70'
+                                  )}
+                                >
+                                  {row.badge}
+                                </span>
+                                <span className="font-extrabold text-ink">{row.title}</span>
+                              </div>
+                              <p className="mt-0.5 text-2xs leading-4.5 text-muted">{row.desc}</p>
+                            </td>
+                            <td className="whitespace-nowrap px-3 py-2.5 font-extrabold text-ink">
+                              <TomanSpan value={row.monthly} />
+                            </td>
+                            <td className="whitespace-nowrap px-3 py-2.5 font-semibold text-muted">
+                              <TomanSpan value={row.daily} />
+                            </td>
+                            <td className="whitespace-nowrap px-3 py-2.5 font-bold">
+                              {row.isCurrent ? (
+                                <span className="text-muted">مبنای مقایسه</span>
+                              ) : diff === null ? (
+                                <span className="text-muted">—</span>
+                              ) : met ? (
+                                <span className="text-positive">
+                                  +<TomanSpan value={diff} />
+                                </span>
+                              ) : (
+                                <span className="text-negative">
+                                  -<TomanSpan value={Math.abs(diff)} />
+                                </span>
+                              )}
+                            </td>
+                            <td className="whitespace-nowrap px-3 py-2.5">
+                              {row.isCurrent ? (
+                                <Badge tone="neutral">فروش فعلی</Badge>
+                              ) : diff === null ? (
+                                <span className="text-muted">—</span>
+                              ) : met ? (
+                                <Badge tone="gain">
+                                  <CheckCircle2 className="h-3 w-3" aria-hidden />
+                                  تأمین شده
+                                </Badge>
+                              ) : (
+                                <Badge tone="loss">
+                                  <AlertTriangle className="h-3 w-3" aria-hidden />
+                                  کسری فروش
+                                </Badge>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* نسخه موبایل و PWA */}
+                <div className="space-y-2 md:hidden">
+                  {scenarioRows.map((row) => {
+                    const diff = row.monthly !== null ? actualSalesVal - row.monthly : null;
+                    const met = diff !== null && diff >= 0;
+                    return (
+                      <div
+                        key={row.key}
+                        className={cn(
+                          'space-y-2 rounded-xl border p-3',
+                          row.key === 'economic_replacement'
+                            ? 'border-gold/40 bg-gold/[0.06]'
+                            : row.isCurrent
+                              ? 'border-accent/35 bg-accent/[0.04]'
+                              : 'border-divider/75 bg-surface-2/35'
+                        )}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                            <span
+                              className={cn(
+                                'rounded-md px-1.5 py-0.5 text-2xs font-extrabold',
+                                row.accent === 'gold'
+                                  ? 'bg-gold/15 text-gold-text'
+                                  : row.accent === 'accent'
+                                    ? 'bg-accent/12 text-accent'
+                                    : 'bg-card text-muted ring-1 ring-divider/70'
+                              )}
+                            >
+                              {row.badge}
+                            </span>
+                            <span className="text-xs font-extrabold text-ink">{row.title}</span>
+                          </div>
+                          {!row.isCurrent && diff !== null && (
+                            <Badge tone={met ? 'gain' : 'loss'} className="shrink-0">
+                              {met ? 'تأمین شده' : 'کسری فروش'}
+                            </Badge>
+                          )}
+                        </div>
+                        <p className="text-2xs leading-4.5 text-muted">{row.desc}</p>
+                        <div className="grid grid-cols-2 gap-2 border-t border-divider/55 pt-2 text-xs">
+                          <div className="min-w-0">
+                            <p className="text-2xs text-muted">فروش ماهانه</p>
+                            <p className="font-extrabold text-ink">
+                              <TomanSpan value={row.monthly} />
+                            </p>
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-2xs text-muted">
+                              {row.isCurrent ? 'فروش روزانه' : 'اختلاف با فعلی'}
+                            </p>
+                            {row.isCurrent ? (
+                              <p className="font-bold text-ink">
+                                <TomanSpan value={row.daily} />
+                              </p>
+                            ) : diff === null ? (
+                              <p className="text-muted">—</p>
+                            ) : (
+                              <p className={cn('font-extrabold', met ? 'text-positive' : 'text-negative')}>
+                                {met ? '+' : '-'}
+                                <TomanSpan value={Math.abs(diff)} />
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </PanelCard>
+
+              {/* کارت ۳: تحلیل پیش‌بینی دلار و طلا سال آینده */}
               <PanelCard
                 icon={<TrendingUp aria-hidden />}
                 title="تأثیر پیش‌بینی دلار و طلای سال آینده روی کسب‌وکار"
@@ -703,7 +1001,11 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                         },
                         {
                           label: 'سود ماهانه اضافه برای حفظ ارزش طلایی',
-                          value: <TomanSpan value={goldMonthlyProfitNeeded} className="text-gold-text" />,
+                          value: <TomanSpan value={goldMonthlyProfitNeeded} className="text-gold-text" />
+                        },
+                        {
+                          label: 'حداقل فروش ماهانه (هم‌پای طلا)',
+                          value: <TomanSpan value={goldNextYearMonthlySales} className="text-ink" />,
                           emphasis: true
                         }
                       ]}
@@ -799,15 +1101,17 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                       contributionMarginRatioPercent={threeTier.contributionMarginRatioPercent}
                       operatingDaysPerMonth={threeTier.operatingDaysPerMonth}
                       economicBreakEvenMonthlySales={threeTier.economic.monthlyRequiredSales}
+                      forecastUsdGrowthPct={effectiveUsdGrowthLabel}
+                      forecastGoldGrowthPct={effectiveGoldGrowthLabel}
                     />
                   </div>
                 </Disclosure>
               </Surface>
 
               <Surface className={cn('px-3.5 py-2 sm:px-5', CARD_CLASS)}>
-                <Disclosure summary="بررسی بهای جایگزینی و خرید مجدد به‌تفکیک هر کالا">
+                <Disclosure summary="بررسی بهای جایگزینی و خرید مجدد به‌تفکیک هر کالا (تغذیه مستقیم پله ۴)">
                   <div className="pt-3">
-                    <ReplacementInventorySection />
+                    <ReplacementInventorySection onSummaryChange={setReplacementSummary} />
                   </div>
                 </Disclosure>
               </Surface>

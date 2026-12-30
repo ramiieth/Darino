@@ -750,9 +750,9 @@ const MarketCard = memo(function MarketCard({
         className="w-full space-y-2.5 px-3.5 py-3.5 text-start transition-colors active:bg-surface-2/60"
       >
         {/* ردیف اول: نام دارایی + قیمت تک‌خطی و تغییر ۲۴ ساعت */}
-        <div className="flex items-center justify-between gap-2.5">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
-            <Logo src={asset.image} symbol={asset.symbol} size={36} />
+            <Logo src={asset.image} symbol={asset.symbol} size={34} />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <AssetName symbol={asset.symbol} meta={SOURCE_FA[asset.source]} />
@@ -761,11 +761,11 @@ const MarketCard = memo(function MarketCard({
             </div>
           </div>
           <div className="shrink-0 text-end">
-            <p className="whitespace-nowrap text-[15px] font-extrabold tracking-tight text-ink">
+            <p className="whitespace-nowrap text-sm font-extrabold tracking-tight text-ink">
               <MoneyValue value={asset.price && asset.price > 0 ? asset.price : null} />
             </p>
             <div className="mt-0.5 flex justify-end">
-              <span className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-xs font-bold', changePillTone)}>
+              <span className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-2xs font-bold', changePillTone)}>
                 <PercentValue value={asset.change24h} tone="none" />
               </span>
             </div>
@@ -775,23 +775,25 @@ const MarketCard = memo(function MarketCard({
         {/* ردیف دوم: کارت فشرده سقف تاریخی و وضعیت کانال رنج */}
         {athRange && (
           <div className="space-y-1.5 rounded-field border border-divider/60 bg-surface-2/45 px-3 py-2 text-xs">
-            <div className="flex items-center justify-between gap-2">
-              <span className="truncate text-muted">
-                سقف: <strong className="font-bold text-ink">{athRange.athPriceFa}</strong>
-                <span className="ms-1 text-2xs text-subtle">({athRange.elapsedSinceAthFa})</span>
-              </span>
-              <span
-                className={cn(
-                  'shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-2xs font-extrabold',
-                  athRange.drawdownFromAthPct >= -5
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                    : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
-                )}
-              >
-                {athRange.drawdownClearFa}
-              </span>
+            <div className="space-y-0.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="whitespace-nowrap text-muted">
+                  سقف: <strong className="font-bold text-ink">{athRange.athPriceFa}</strong>
+                </span>
+                <span
+                  className={cn(
+                    'shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-2xs font-extrabold',
+                    athRange.drawdownFromAthPct >= -5
+                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
+                  )}
+                >
+                  {athRange.drawdownClearFa}
+                </span>
+              </div>
+              <p className="text-2xs text-subtle">زمان سقف: {athRange.elapsedSinceAthFa}</p>
             </div>
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-2 border-t border-divider/40 pt-1.5">
               <span className="truncate text-muted">
                 رنج: <strong className="font-bold text-ink">{athRange.rangeBandFormatted}</strong>
               </span>

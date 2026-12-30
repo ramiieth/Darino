@@ -75,14 +75,14 @@ function signTone(v: number, tone: Tone): string {
 export function UsdText({ value, compact = false, signed = false, className, digits }: { value: number; compact?: boolean; signed?: boolean; className?: string; digits?: number }) {
   const abs = Math.abs(value);
   const sign = value > 0 ? (signed ? '+' : '') : value < 0 ? '-' : '';
-  if(digits!==undefined&&abs>0&&abs<10**-digits)return <span dir="rtl" className={cn('persian-amount inline-flex items-baseline gap-1 whitespace-nowrap',className)}><span className="text-xs">{value<0?'بیشتر از':'کمتر از'}</span><bdi dir="ltr">{sign}{toFaDigits((10**-digits).toFixed(digits))}</bdi><span className="text-[0.76em] font-medium opacity-75">دلار</span></span>;
+  if(digits!==undefined&&abs>0&&abs<10**-digits)return <span dir="rtl" className={cn('persian-amount inline-flex items-baseline gap-0.5 whitespace-nowrap',className)}><span className="text-2xs">{value<0?'بیشتر از':'کمتر از'}</span><bdi dir="ltr">{sign}{toFaDigits((10**-digits).toFixed(digits))}</bdi><span className="text-[0.72em] font-medium opacity-75">دلار</span></span>;
   const body = digits!==undefined ? toFaDigits(abs.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits})) : signed ? (compact ? fmtCompactFa(abs) : toFaDigits(abs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))) : fmtUsdNumber(abs, compact);
   const [number, ...scale] = body.split(' ');
   return (
-    <span dir="rtl" className={cn('persian-amount inline-flex items-baseline gap-1 whitespace-nowrap', className)}>
+    <span dir="rtl" className={cn('persian-amount inline-flex items-baseline gap-0.5 whitespace-nowrap', className)}>
       <bdi dir="ltr" className="num-ltr">{sign}{number}</bdi>
-      {scale.length > 0 && <span className="text-[0.86em] font-medium">{scale.join(' ')}</span>}
-      <span className="text-[0.76em] font-medium opacity-75">دلار</span>
+      {scale.length > 0 && <span className="text-[0.82em] font-medium">{scale.join(' ')}</span>}
+      <span className="text-[0.72em] font-medium opacity-75">دلار</span>
     </span>
   );
 }
@@ -97,10 +97,10 @@ export function AmountText({ text, className }: { text: ReactNode; className?: s
   const m = AMOUNT.exec(stripBidi(text).trim());
   if (!m) return <>{text}</>;
   return (
-    <span dir="rtl" className={cn('persian-amount inline-flex items-baseline gap-1 whitespace-nowrap', className)}>
+    <span dir="rtl" className={cn('persian-amount inline-flex items-baseline gap-0.5 whitespace-nowrap', className)}>
       <bdi dir="ltr" className="num-ltr">{m[1]}</bdi>
-      {m[2] && <span className="text-[0.86em] font-medium">{m[2]}</span>}
-      <span className="text-[0.76em] font-medium opacity-75">دلار</span>
+      {m[2] && <span className="text-[0.82em] font-medium">{m[2]}</span>}
+      <span className="text-[0.72em] font-medium opacity-75">دلار</span>
     </span>
   );
 }
@@ -296,7 +296,8 @@ export function Metric({
 
 /**
  * MetricGrid — metrics separated by hairlines, not boxes.
- * `cols` = columns at ≥ sm (always 1 on narrow phones for clean Toman display).
+ * Defaults to 2 columns on phones/PWA for compact scannability (Toman-heavy screens
+ * can explicitly override with `grid-cols-1` via `className`).
  */
 export function MetricGrid({
   children,
@@ -310,7 +311,7 @@ export function MetricGrid({
   return (
     <div
       className={cn(
-        'grid grid-cols-1 gap-x-3 gap-y-3 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-4',
+        'grid grid-cols-2 gap-x-3 gap-y-2.5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-4',
         cols === 3 && 'sm:grid-cols-3',
         cols === 4 && 'sm:grid-cols-2 lg:grid-cols-4',
         className

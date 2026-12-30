@@ -563,22 +563,22 @@ export function UnifiedDeskTab({
         <div className={cn('h-1.5 w-full bg-gradient-to-l', theme.topBar)} aria-hidden />
         <div className={cn('pointer-events-none absolute inset-0 bg-gradient-to-b', theme.glow)} aria-hidden />
 
-        <div className="relative p-5 sm:p-6 space-y-5">
-          {/* ردیف بالا: هویت ارز + قیمت زنده درشت */}
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <div className="rounded-2xl bg-card p-2 shadow-sm ring-1 ring-divider/80">
-                <MarketAssetLogo symbol={activeSymbol} size={46} />
+        <div className="relative p-4 sm:p-6 space-y-4 sm:space-y-5">
+          {/* ردیف بالا: هویت ارز + قیمت زنده */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <div className="flex items-start gap-3 min-w-0">
+              <div className="shrink-0 rounded-2xl bg-card p-1.5 sm:p-2 shadow-sm ring-1 ring-divider/80">
+                <MarketAssetLogo symbol={activeSymbol} size={40} />
               </div>
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl font-black tracking-tight text-ink">{assetData.nameFa}</h2>
-                  <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-extrabold text-muted" dir="ltr">
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <h2 className="text-lg sm:text-xl font-black tracking-tight text-ink">{assetData.nameFa}</h2>
+                  <span className="rounded-full bg-surface-2 px-2 py-0.5 text-2xs sm:text-xs font-extrabold text-muted" dir="ltr">
                     {activeSymbol}
                   </span>
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-extrabold ring-1',
+                      'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs sm:text-xs font-extrabold ring-1 whitespace-nowrap',
                       theme.pill
                     )}
                   >
@@ -587,23 +587,28 @@ export function UnifiedDeskTab({
                   </span>
                 </div>
                 {athRangeInfo && (
-                  <p className="text-xs text-muted">
-                    سقف تاریخی <strong className="text-ink">{athRangeInfo.athPriceFa}</strong> ·{' '}
-                    <strong className="text-rose-600 dark:text-rose-300">{athRangeInfo.drawdownClearFa}</strong>
+                  <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-2xs sm:text-xs text-muted">
+                    <span className="whitespace-nowrap">
+                      سقف تاریخی <strong className="text-ink">{athRangeInfo.athPriceFa}</strong>
+                    </span>
+                    <span aria-hidden>·</span>
+                    <strong className="whitespace-nowrap text-rose-600 dark:text-rose-300">
+                      {athRangeInfo.drawdownClearFa}
+                    </strong>
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="text-end">
-              <p className="text-2xl sm:text-3xl font-black tracking-tight text-ink whitespace-nowrap tabular-nums">
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-card/75 px-3.5 py-2.5 ring-1 ring-divider/65 sm:block sm:bg-transparent sm:p-0 sm:ring-0 sm:text-end">
+              <p className="text-xl sm:text-3xl font-black tracking-tight text-ink whitespace-nowrap tabular-nums">
                 <MoneyValue value={assetData.price} />
               </p>
-              <div className="mt-1 flex items-center justify-end gap-2 text-xs">
+              <div className="flex items-center justify-end gap-1.5 sm:mt-1 sm:gap-2 text-xs">
                 <PercentValue value={assetData.change24h} />
                 <span
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-bold',
+                    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-bold whitespace-nowrap',
                     assetData.isLivePrice
                       ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                       : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
@@ -623,7 +628,7 @@ export function UnifiedDeskTab({
 
           {/* موقعیت شخصی شما در کیف پول (در صورت داشتن موجودی) */}
           {walletPos.valueUsd > 1 && (
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-2xl bg-card/75 px-4 py-2.5 text-xs ring-1 ring-divider/70 backdrop-blur-xs">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-2xl bg-card/75 px-3.5 py-2 text-xs ring-1 ring-divider/70 backdrop-blur-xs">
               <span className="flex items-center gap-1.5 font-bold text-accent">
                 <Wallet className="h-3.5 w-3.5" />
                 موقعیت شما:
@@ -653,15 +658,15 @@ export function UnifiedDeskTab({
           )}
 
           {/* متن حکم نهایی — تمیز و بدون کادر شلوغ */}
-          <div className="space-y-1.5">
-            <h3 className="text-base font-extrabold text-ink">{consensus.headlineFa}</h3>
-            <p className="text-xs leading-6 text-muted">
+          <div className="space-y-1">
+            <h3 className="text-sm sm:text-base font-extrabold leading-6 text-ink">{consensus.headlineFa}</h3>
+            <p className="text-xs leading-5 sm:leading-6 text-muted">
               <strong className="text-ink">دستورالعمل عملی:</strong> {consensus.actionRuleFa}
             </p>
           </div>
 
           {/* نوار بصری محدوده قیمت (حد ضرر ← قیمت فعلی ← هدف) + ۳ عدد کلیدی */}
-          <div className="space-y-3 pt-1">
+          <div className="space-y-2.5 pt-0.5">
             <div className="relative h-2 w-full overflow-hidden rounded-full bg-surface-2">
               <div className="absolute inset-y-0 start-0 w-1/3 bg-gradient-to-l from-transparent to-rose-500/35" />
               <div className="absolute inset-y-0 end-0 w-1/3 bg-gradient-to-r from-transparent to-emerald-500/35" />
@@ -672,22 +677,22 @@ export function UnifiedDeskTab({
               />
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-              <div className="rounded-2xl bg-card/85 px-4 py-3 ring-1 ring-divider/75">
-                <p className="text-xs font-semibold text-muted">{unifiedLevels.entryLabel}</p>
-                <p className="mt-1 text-sm font-black text-ink">{unifiedLevels.entryValue}</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
+              <div className="col-span-2 flex items-center justify-between gap-2 rounded-xl bg-card/85 px-3.5 py-2.5 ring-1 ring-divider/75 sm:col-span-1 sm:block sm:rounded-2xl sm:px-4 sm:py-3">
+                <p className="text-2xs sm:text-xs font-semibold text-muted">{unifiedLevels.entryLabel}</p>
+                <p className="text-xs sm:mt-1 sm:text-sm font-black text-ink">{unifiedLevels.entryValue}</p>
               </div>
-              <div className="rounded-2xl bg-rose-500/[0.06] px-4 py-3 ring-1 ring-rose-500/20">
-                <p className="text-xs font-semibold text-rose-700/85 dark:text-rose-300/85">
+              <div className="rounded-xl bg-rose-500/[0.06] px-3 py-2.5 ring-1 ring-rose-500/20 sm:rounded-2xl sm:px-4 sm:py-3">
+                <p className="text-2xs sm:text-xs font-semibold text-rose-700/85 dark:text-rose-300/85">
                   {unifiedLevels.stopLabel}
                 </p>
-                <p className="num-ltr mt-1 text-sm font-black text-negative">{unifiedLevels.stopValue}</p>
+                <p className="num-ltr mt-1 text-start text-sm font-black text-negative">{unifiedLevels.stopValue}</p>
               </div>
-              <div className="rounded-2xl bg-emerald-500/[0.06] px-4 py-3 ring-1 ring-emerald-500/20">
-                <p className="text-xs font-semibold text-emerald-700/85 dark:text-emerald-300/85">
+              <div className="rounded-xl bg-emerald-500/[0.06] px-3 py-2.5 ring-1 ring-emerald-500/20 sm:rounded-2xl sm:px-4 sm:py-3">
+                <p className="text-2xs sm:text-xs font-semibold text-emerald-700/85 dark:text-emerald-300/85">
                   {unifiedLevels.targetLabel}
                 </p>
-                <p className="num-ltr mt-1 text-sm font-black text-positive">{unifiedLevels.targetValue}</p>
+                <p className="num-ltr mt-1 text-start text-sm font-black text-positive">{unifiedLevels.targetValue}</p>
               </div>
             </div>
           </div>

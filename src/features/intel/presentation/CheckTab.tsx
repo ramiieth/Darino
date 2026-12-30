@@ -207,21 +207,24 @@ function VerdictCard({ r, model, coin, side, onLev }: { r: Assessment; model: Ri
       <p className="mt-1.5 text-sm leading-7 text-muted">{headline}</p>
 
       {!unknown && (
-        <dl className="mt-4 grid grid-cols-3 gap-4 border-t border-divider pt-4">
-          <div>
-            <dt className="text-2xs font-semibold text-muted">احتمال لیکوئید در ۷ روز</dt>
-            <dd className={cn('mt-1 text-xl font-extrabold', r.p7d !== null && r.p7d > SAFE_TARGET_7D ? 'text-negative' : 'text-ink')}>{prob(r.p7d, r.p7dFloored)}</dd>
+        <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-divider pt-3.5 sm:grid-cols-3 sm:gap-4 sm:pt-4">
+          <div className="rounded-field bg-surface-2/50 p-2.5 sm:bg-transparent sm:p-0">
+            <dt className="text-2xs font-semibold text-muted">احتمال لیکوئید ۷ روزه</dt>
+            <dd className={cn('mt-1 text-base sm:text-xl font-extrabold', r.p7d !== null && r.p7d > SAFE_TARGET_7D ? 'text-negative' : 'text-ink')}>{prob(r.p7d, r.p7dFloored)}</dd>
             <dd className="text-2xs text-subtle">شرایط عادی</dd>
           </div>
-          <div>
-            <dt className="text-2xs font-semibold text-muted">اگر بدترین روز تکرار شود</dt>
-            <dd className={cn('mt-1 text-xl font-extrabold', crashBurns ? 'text-negative' : 'text-positive')}>{r.crashSurvives === null ? '—' : crashBurns ? 'می‌سوزد' : 'می‌ماند'}</dd>
+          <div className="rounded-field bg-surface-2/50 p-2.5 sm:bg-transparent sm:p-0">
+            <dt className="text-2xs font-semibold text-muted">در تکرار بدترین روز</dt>
+            <dd className={cn('mt-1 text-base sm:text-xl font-extrabold', crashBurns ? 'text-negative' : 'text-positive')}>{r.crashSurvives === null ? '—' : crashBurns ? 'می‌سوزد' : 'می‌ماند'}</dd>
             {model.crashPct !== null && <dd className="text-2xs text-subtle">{side === 'long' ? 'ریزش' : 'جهش'} {pct(model.crashPct, 0)}</dd>}
           </div>
-          <div>
-            <dt className="text-2xs font-semibold text-muted">اهرم معقول</dt>
-            <dd className="mt-1 text-xl font-extrabold text-ink">{sensible === null ? '—' : <>تا <bdi dir="ltr">{toFaDigits(sensible)}x</bdi></>}</dd>
-            <dd className="text-2xs text-subtle">۷ روز ≤ {pct(SAFE_TARGET_7D, 0)} و آبشار</dd>
+          <div className="col-span-2 flex items-center justify-between rounded-field bg-surface-2/50 px-3 py-2.5 sm:col-span-1 sm:block sm:bg-transparent sm:p-0">
+            <div>
+              <dt className="text-2xs font-semibold text-muted">اهرم معقول</dt>
+              <dd className="text-2xs text-subtle sm:hidden">۷ روز ≤ {pct(SAFE_TARGET_7D, 0)} و آبشار</dd>
+            </div>
+            <dd className="text-base sm:mt-1 sm:text-xl font-extrabold text-ink">{sensible === null ? '—' : <>تا <bdi dir="ltr">{toFaDigits(sensible)}x</bdi></>}</dd>
+            <dd className="hidden text-2xs text-subtle sm:block">۷ روز ≤ {pct(SAFE_TARGET_7D, 0)} و آبشار</dd>
           </div>
         </dl>
       )}

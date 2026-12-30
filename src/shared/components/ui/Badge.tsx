@@ -49,7 +49,7 @@ export function Badge({
   ltr?: boolean;
 }) {
   return (
-    <span className={cn('badge max-w-full whitespace-normal break-words text-2xs leading-snug sm:text-xs [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:shrink-0', TONE_SOFT[tone], className)}>
+    <span className={cn('badge max-w-full whitespace-normal break-words px-2 py-0.5 text-2xs leading-tight sm:text-xs [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:shrink-0', TONE_SOFT[tone], className)}>
       {icon}
       {ltr ? <bdi dir="ltr">{children}</bdi> : children}
     </span>
