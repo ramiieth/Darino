@@ -253,7 +253,7 @@ export const fa = {
   ethAmountLabel: 'مقدار اتریوم',
   ethBuyPriceLabel: 'قیمت خرید اتریوم',
   ethInitialLabel: 'سرمایهٔ اولیهٔ اتریوم',
-  usdcLabel: 'تخصیص یو‌اس‌دی‌سی ۲۰۲۶',
+  usdcLabel: 'تخصیص یو اس دی کوین ۲۰۲۶',
   base2025Label: 'سرمایهٔ پایهٔ بازهٔ ۲۰۲۵',
   base2026Label: 'سرمایهٔ پایهٔ بازهٔ ۲۰۲۶',
   ethRef2026Label: 'قیمت مرجع اتریوم ژوئیهٔ ۲۰۲۶',

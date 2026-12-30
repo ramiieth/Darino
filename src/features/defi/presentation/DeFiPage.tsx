@@ -18,7 +18,7 @@ import { useUiStore } from '@/shared/store/uiStore';
 type DeFiTab = 'flow' | 'overview' | 'stablecoins';
 
 const YIELD_LINKS = [
-  { to: '/simulation/stable', title: 'دلار بازده‌دار به‌جای تتر', desc: 'اگر تتر یا یو اس دی سی را در هر بازار گذاشته بودید چقدر سود می‌کرد + درآمد اهرمی', icon: PiggyBank },
+  { to: '/simulation/stable', title: 'دلار بازده‌دار به‌جای تتر', desc: 'اگر تتر یا یو اس دی کوین را در هر بازار گذاشته بودید چقدر سود می‌کرد + درآمد اهرمی', icon: PiggyBank },
   { to: '/boros', title: 'بوروس', desc: 'بازارهای نرخ تأمین مالی', icon: Radar },
 ];
 

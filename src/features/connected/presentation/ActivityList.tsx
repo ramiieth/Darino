@@ -186,35 +186,55 @@ export function ActivityList({
           </span>
         )}
 
-        {/* ستون مقدار و ارزش با عرض منظم و بدون سرریز برای مجوزهای نامحدود */}
-        <span className={cn('min-w-0 shrink-0 text-end', preview ? 'max-w-[49%]' : 'max-w-[46%] md:w-52')}>
+        {/* ستون مقدار و ارزش با چیدمان عمودی یکدست و علامت + و - همیشه سمت چپ عدد */}
+        <span
+          className={cn(
+            'flex min-w-0 shrink-0 flex-col items-end gap-0.5 text-end',
+            preview ? 'max-w-[52%]' : 'max-w-[48%] md:w-56'
+          )}
+        >
           {main ? (
             unlimited ? (
-              <div className="flex flex-col items-end gap-0.5">
+              <>
                 <Badge tone="warn">مجوز نامحدود</Badge>
-                <span className="text-2xs font-medium text-muted">{tokenName(main.symbol)}</span>
-              </div>
+                <span className="truncate text-2xs font-medium text-muted">{tokenName(main.symbol)}</span>
+              </>
             ) : isRevokeZero ? (
-              <div className="flex flex-col items-end gap-0.5">
+              <>
                 <Badge tone="neutral">لغو دسترسی</Badge>
-                <span className="text-2xs font-medium text-muted">{tokenName(main.symbol)}</span>
-              </div>
+                <span className="truncate text-2xs font-medium text-muted">{tokenName(main.symbol)}</span>
+              </>
             ) : (
               <>
-                <span className={cn('inline-flex flex-wrap items-baseline justify-end gap-1 text-xs font-extrabold sm:text-sm', amountTone)}>
-                  <bdi dir="ltr" className="num-ltr">
+                <span
+                  className={cn(
+                    'inline-flex max-w-full items-baseline justify-end gap-1 whitespace-nowrap text-xs font-extrabold sm:text-sm',
+                    amountTone
+                  )}
+                >
+                  <bdi dir="ltr" className="num-ltr tabular-nums">
+                    {'\u2066'}
                     {sign}
                     {tokenQuantity(main.quantity)}
+                    {'\u2069'}
                   </bdi>
-                  <span className="font-semibold">{tokenName(main.symbol)}</span>
+                  <span className="truncate font-semibold">{tokenName(main.symbol)}</span>
                 </span>
                 {main.value != null && (
-                  <AssetValue value={main.value} className="mt-0.5 text-end" primaryClassName="text-xs font-semibold text-ink/85" />
+                  <AssetValue
+                    value={main.value}
+                    className="text-end"
+                    primaryClassName="text-[11px] font-semibold text-ink/85 sm:text-xs"
+                  />
                 )}
               </>
             )
           ) : (
-            <AssetValue value={row.amount ? Number(row.amount) : null} className="text-end" primaryClassName="text-sm font-bold" />
+            <AssetValue
+              value={row.amount ? Number(row.amount) : null}
+              className="text-end"
+              primaryClassName="text-sm font-bold"
+            />
           )}
         </span>
 
@@ -336,9 +356,11 @@ export function ActivityList({
                         t.direction === 'in' ? 'text-positive' : t.direction === 'out' ? 'text-negative' : 'text-muted'
                       )}
                     >
-                      <bdi dir="ltr" className="num-ltr">
+                      <bdi dir="ltr" className="num-ltr tabular-nums">
+                        {'\u2066'}
                         {flowSign}
                         {tokenQuantity(t.quantity)}
+                        {'\u2069'}
                       </bdi>
                       <span>{tokenName(t.symbol)}</span>
                     </p>

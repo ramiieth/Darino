@@ -1,6 +1,6 @@
 /**
- * «اگر به‌جای تتر/یو اس دی سی، دلار بازده‌دار خریده بودم» — دستیار چهارقدمی (هم‌ساختار دستیار آپشن Derive):
- *   ۱ پول شما         تتر یا یو اس دی سی، مبلغ (از موجودی کیف پول اگر معلوم است) و از چه زمانی
+ * «اگر به‌جای تتر/یو اس دی کوین، دلار بازده‌دار خریده بودم» — دستیار چهارقدمی (هم‌ساختار دستیار آپشن Derive):
+ *   ۱ پول شما         تتر یا یو اس دی کوین، مبلغ (از موجودی کیف پول اگر معلوم است) و از چه زمانی
  *   ۲ ریسک‌پذیری      کدام نوع بازار قابل‌قبول است؛ پاداش توکنی، بازارهای نهادی، دورهٔ انتظار خروج
  *   ۳ اگر خریده بودم  سود هر بازار در همان بازه از APY روزانهٔ واقعی (DeFiLlama)، در برابر نگه داشتن بی‌کار
  *   ۴ از امروز به بعد  نرخ امروز در برابر میانگین گذشته، برآورد آینده، چک‌لیست خرید، توضیح دستیار و (پیشرفته) درآمد اهرمی
@@ -65,7 +65,7 @@ const RISK_HINT: Record<Risk, string> = {
   aggressive: 'به‌علاوهٔ دلار مصنوعی (اتنا) و پروتکل‌های جدیدتر با بازده بالاتر.'
 };
 const PERIOD_FA: Record<Period, string> = { '30': '۱ ماه', '90': '۳ ماه', '180': '۶ ماه', '365': '۱ سال' };
-const COIN_FA: Record<Coin, string> = { USDT: 'تتر', USDC: 'یو اس دی سی' };
+const COIN_FA: Record<Coin, string> = { USDT: 'تتر', USDC: 'یو اس دی کوین' };
 
 const llamaUrl = (pool: string) => `https://defillama.com/yields/pool/${pool}`;
 const nameOf = (m: StableMarket) => PROJECT_FA[m.project] ?? m.project;
@@ -168,7 +168,7 @@ export function StableYieldWizard() {
         <div className="space-y-3.5 p-4 md:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs leading-6 text-muted">
-              ببینید اگر به‌جای نگه داشتن تتر یا یو اس دی سی بی‌کار، آن را در بازارهای دلار بازده‌دار گذاشته بودید، با نرخ‌های واقعی چقدر سود می‌کردید.
+              ببینید اگر به‌جای نگه داشتن تتر یا یو اس دی کوین بی‌کار، آن را در بازارهای دلار بازده‌دار گذاشته بودید، با نرخ‌های واقعی چقدر سود می‌کردید.
             </p>
             <div className="flex flex-wrap items-center gap-1.5 text-2xs font-semibold text-subtle">
               <span className="inline-flex items-center gap-1 rounded-full border border-divider bg-surface-2/70 px-2.5 py-0.5">
@@ -207,8 +207,8 @@ export function StableYieldWizard() {
       </Surface>
 
       {s.step === 0 && (
-        <StepCard n={1} title="چه دلاری دارید و چقدر؟" sub="مبلغی که الان به‌صورت تتر یا یو اس دی سی نگه داشته‌اید و می‌خواهید ببینید چقدر می‌توانست سود بدهد.">
-          <Chips<Coin> label="دلار شما" value={s.coin} onChange={(v) => set('coin', v)} options={[{ value: 'USDT', label: 'تتر (USDT)' }, { value: 'USDC', label: 'یو اس دی سی (USDC)' }]} />
+        <StepCard n={1} title="چه دلاری دارید و چقدر؟" sub="مبلغی که الان به‌صورت تتر یا یو اس دی کوین نگه داشته‌اید و می‌خواهید ببینید چقدر می‌توانست سود بدهد.">
+          <Chips<Coin> label="دلار شما" value={s.coin} onChange={(v) => set('coin', v)} options={[{ value: 'USDT', label: 'تتر (USDT)' }, { value: 'USDC', label: 'یو اس دی کوین (USDC)' }]} />
           <div className="space-y-2">
             <Field
               label="مبلغ"
@@ -276,7 +276,7 @@ export function StableYieldWizard() {
         <StepCard
           n={3}
           title={`اگر ${PERIOD_FA[s.period]} پیش به‌جای ${COIN_FA[s.coin]} دلار بازده‌دار خریده بودید`}
-          sub="هر بازار با همان نرخ روزانه‌ای که در این مدت واقعاً پرداخت کرد حساب شده، نه نرخ امروز. مبنا: همین پول به‌صورت تتر یا یو اس دی سی بی‌کار، یعنی صفر سود."
+          sub="هر بازار با همان نرخ روزانه‌ای که در این مدت واقعاً پرداخت کرد حساب شده، نه نرخ امروز. مبنا: همین پول به‌صورت تتر یا یو اس دی کوین بی‌کار، یعنی صفر سود."
         >
           {loadingCharts && !ready.length ? (
             <Skeleton className="h-48 w-full" />
@@ -343,7 +343,7 @@ export function StableYieldWizard() {
           <HowTo m={forwardPick.m} coin={s.coin} alt={altFor(forwardPick.m)} />
           <AssistantExplain
             payload={() => ({
-              question: 'کاربر تتر/یو اس دی سی بی‌کار دارد. نتیجهٔ «اگر دلار بازده‌دار خریده بودم» را توضیح بده و بگو کدام گزینه با ریسک‌پذیری او جور است.',
+              question: 'کاربر تتر/یو اس دی کوین بی‌کار دارد. نتیجهٔ «اگر دلار بازده‌دار خریده بودم» را توضیح بده و بگو کدام گزینه با ریسک‌پذیری او جور است.',
               coin: s.coin,
               amountUsd: amount,
               periodDays: days,
@@ -456,7 +456,7 @@ function MarketRow({ r, rank, amount, active, onPick }: { r: Row; rank: number; 
         </span>
         <span className="mt-1 flex flex-wrap items-center gap-1">
           <Badge tone="neutral" className="text-2xs">{KIND_FA[m.kind].label}</Badge>
-          {m.direct && <Badge tone="info" className="text-2xs">مستقیم با {m.direct === 'USDT' ? 'تتر' : 'یو اس دی سی'}</Badge>}
+          {m.direct && <Badge tone="info" className="text-2xs">مستقیم با {m.direct === 'USDT' ? 'تتر' : 'یو اس دی کوین'}</Badge>}
           {m.lockup && <Badge tone="warn" className="text-2xs">خروج: {m.lockup}</Badge>}
           {m.restricted && <Badge tone="warn" className="text-2xs">فقط نهادی</Badge>}
           {sim?.partial && sim.firstDay && <Badge tone="warn" className="text-2xs">تاریخچه از {fmtFaDate(sim.firstDay)}</Badge>}
@@ -530,7 +530,7 @@ function Forward({ r, amount, coin }: { r: Row; amount: number; coin: Coin }) {
         <Check ok={!lower} title={lower ? 'نرخ امروز از میانگین این مدت کمتر است' : 'نرخ امروز نزدیک یا بالای میانگین این مدت است'}>
           میانگین سالانه در بازه {toFaDigits((sim?.avgApy ?? 0).toFixed(2))}٪، امروز {toFaDigits(apy.toFixed(2))}٪. سود گذشته را با نرخ امروز تکرار نکنید.
         </Check>
-        <Check ok={!!m.direct} title={m.direct ? `مستقیم با ${m.direct === 'USDT' ? 'تتر' : 'یو اس دی سی'} سپرده می‌شود` : `برای خرید، ${coin === 'USDT' ? 'تتر' : 'یو اس دی سی'} را باید به ${m.symbol} تبدیل کنید`}>
+        <Check ok={!!m.direct} title={m.direct ? `مستقیم با ${m.direct === 'USDT' ? 'تتر' : 'یو اس دی کوین'} سپرده می‌شود` : `برای خرید، ${coin === 'USDT' ? 'تتر' : 'یو اس دی کوین'} را باید به ${m.symbol} تبدیل کنید`}>
           {m.direct ? 'بدون تبدیل و هزینهٔ سواپ.' : 'تبدیل کارمزد و لغزش قیمت دارد؛ برای مبلغ کم سود چندماهه را می‌خورد.'}
         </Check>
         <Check ok={!m.lockup} title={m.lockup ? `خروج زمان‌بر است (${m.lockup})` : 'خروج بدون دورهٔ انتظار اعلام‌شده'}>

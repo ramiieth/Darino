@@ -96,7 +96,7 @@ describe('all-app financial context', () => {
         expect(JSON.stringify(parsed)).not.toContain('never-send');
     });
     it('uses API stablecoin balances for cash and keeps Arcus collateral separate', () => {
-        const position = { id: 'usdc', tokenId: 'usdc', symbol: 'USDC', name: 'یو اس دی سی', chain: 'base', contract: '0x' + '12'.repeat(20), icon: '/logos/token-usdc.svg', verified: true, spam: false, displayable: true, type: 'wallet', value: 250, quantity: '250', price: 1 };
+        const position = { id: 'usdc', tokenId: 'usdc', symbol: 'USDC', name: 'یو اس دی کوین', chain: 'base', contract: '0x' + '12'.repeat(20), icon: '/logos/token-usdc.svg', verified: true, spam: false, displayable: true, type: 'wallet', value: 250, quantity: '250', price: 1 };
         const p = { ...empty(), total: 750, wallets: [{ holding: { address: 'private-wallet' }, state: { data: { positions: [position], complete: true, fetchedAt: NOW } }, value: 250, stale: false }], arcus: [{ holding: { arcus: { env: 'mainnet', address: 'private-arcus', accountIndex: 0 } }, value: 500, stale: false, state: { account: { fetchedAt: NOW, data: { freeCollateral: '125' } }, positions: { fetchedAt: NOW, data: [] } } }] } as unknown as ConnectedPortfolio;
         const c = appContextSchema.parse(buildAppContext(p, NOW));
         expect(c.cash).toEqual({ walletStableUsd: 250, walletPartial: false, arcusFreeCollateralUsd: 125, arcusPartial: false });

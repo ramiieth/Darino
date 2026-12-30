@@ -11,10 +11,10 @@ export function ArcusBalanceCard({ account, env = 'mainnet' }: { account: ArcusA
     <Surface variant="focal" className="native-wallet-card relative space-y-4 overflow-hidden p-4 sm:p-5">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-l from-accent via-gain/60 to-transparent" />
       <div className="flex min-w-0 items-center gap-3">
-        <TokenLogo logo="/logos/token-usdg.png" symbol="USDG" name="یو اس دی جی" networkLogo={n.logo} networkName={n.name} size={44} />
+        <TokenLogo logo="/logos/token-usdg.png" symbol="USDG" name="دلار جهانی" networkLogo={n.logo} networkName={n.name} size={44} />
         <div className="min-w-0 flex-1">
           <p className="font-bold text-ink">
-            یو اس دی جی{env === 'testnet' ? ' · آزمایشی' : ''}
+            دلار جهانی{env === 'testnet' ? ' · آزمایشی' : ''}
           </p>
           <p className="mt-0.5 text-[11px] text-muted">موجودی نقدی حساب پرپچوال</p>
         </div>
@@ -22,7 +22,7 @@ export function ArcusBalanceCard({ account, env = 'mainnet' }: { account: ArcusA
           <p className="break-words text-lg font-extrabold tabular-nums text-ink">
             <span dir="rtl" className="persian-amount">
               <bdi dir="ltr">{tokenQuantity(account?.netQuoteBalance)}</bdi>{' '}
-              <span className="text-xs font-normal text-muted">یو اس دی جی</span>
+              <span className="text-xs font-normal text-muted">دلار جهانی</span>
             </span>
           </p>
         </div>

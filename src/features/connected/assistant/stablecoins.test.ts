@@ -16,7 +16,7 @@ describe('stablecoin section data', () => {
         const row = useAssistantInsights.getState().rows.stablecoins[0];
         expect(row.metrics.priceUsd).toBe(1);
         expect(row.status).toBe('ready');
-        expect(row.name).toBe('یو اس دی جی');
+        expect(row.name).toBe('دلار جهانی');
         expect(mocks.write).toHaveBeenCalledTimes(1);
     });
     it('retains the original dated cache after a quota failure', async () => {

@@ -25,7 +25,7 @@ export function TetherLogo({ size = 18, className }: { size?: number; className?
 }
 
 /**
- * لوگوی رسمی یواس‌دی کوین (USD Coin) — SVG برداری آفلاین برای PWA و وب
+ * لوگوی رسمی یو اس دی کوین (USD Coin) — SVG برداری آفلاین برای PWA و وب
  */
 export function UsdcLogo({ size = 18, className }: { size?: number; className?: string }) {
   return (
@@ -34,7 +34,7 @@ export function UsdcLogo({ size = 18, className }: { size?: number; className?: 
       height={size}
       viewBox="0 0 32 32"
       fill="none"
-      aria-label="یواس‌دی کوین"
+      aria-label="یو اس دی کوین"
       className={cn('shrink-0', className)}
     >
       <circle cx="16" cy="16" r="16" fill="#2775CA" />

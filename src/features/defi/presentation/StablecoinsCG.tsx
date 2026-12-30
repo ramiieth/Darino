@@ -32,7 +32,7 @@ interface CgStable {
 /** نام فارسی استیبل‌کوین‌های معروف */
 const FA_NAMES: Record<string, string> = {
   USDT: 'تتر',
-  USDC: 'یواس‌دی کوین',
+  USDC: 'یو اس دی کوین',
   DAI: 'دای',
   FDUSD: 'اف‌دی‌یواس‌دی',
   PYUSD: 'پی‌پال یواس‌دی',

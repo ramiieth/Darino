@@ -125,7 +125,7 @@ const WALLET: Record<string, { wallet: string; gas: string }> = {
   Hyperliquid: { wallet: 'متامسک یا رابی (Rabby)', gas: 'کارمزد ندارد (فقط هنگام واریز و برداشت)' }
 };
 
-const COIN_FA = { USDT: 'تتر', USDC: 'یو اس دی سی' } as const;
+const COIN_FA = { USDT: 'تتر', USDC: 'یو اس دی کوین' } as const;
 
 /** alt: همین پروتکل بازاری دارد که مستقیم همان دلار کاربر را می‌گیرد (مثلاً syrupUSDT به‌جای syrupUSDC) */
 export function entryGuide(m: StableMarket, coin: 'USDT' | 'USDC', alt?: StableMarket | null): EntryGuide {
