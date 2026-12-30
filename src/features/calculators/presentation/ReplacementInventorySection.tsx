@@ -3,19 +3,20 @@
  * - بهینه‌شده برای PWA و موبایل (بدون شکستن واحد تومان و بدون سرریز از کادر)
  * - نمایش هزینه‌ها، کسورات و کسری‌ها با رنگ قرمز (text-negative)
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, PackagePlus, RefreshCw, Trash2 } from 'lucide-react';
 import { Surface } from '@/shared/components/ui/GlassCard';
 import { Field, Input } from '@/shared/components/ui/Input';
 import { Button } from '@/shared/components/ui/Button';
 import { Badge } from '@/shared/components/ui/Badge';
-import { KeyValueList, Metric, MetricGrid } from '@/shared/components/ui/FinancialValue';
+import { KeyValueList } from '@/shared/components/ui/FinancialValue';
 import { Notice } from '@/shared/components/ui/StateViews';
 import { toEnDigits, toFaDigits } from '@/shared/utils/formatters';
 import { cn } from '@/shared/lib/cn';
 import {
   calcInventoryReplacementSummary,
-  type InventoryReplacementItemInput
+  type InventoryReplacementItemInput,
+  type InventoryReplacementSummary
 } from '@/features/calculators/domain';
 import { numOr } from './parse';
 
@@ -101,7 +102,11 @@ const BASIS_LABEL: Record<string, string> = {
   historical: 'خرید اولیه'
 };
 
-export function ReplacementInventorySection() {
+export function ReplacementInventorySection({
+  onSummaryChange
+}: {
+  onSummaryChange?: (summary: InventoryReplacementSummary | null) => void;
+} = {}) {
   const [rows, setRows] = useState<EditableReplacementRow[]>([EMPTY_ROW('rep-1', '')]);
 
   const updateRow = (id: string, patch: Partial<EditableReplacementRow>) => {
@@ -135,6 +140,10 @@ export function ReplacementInventorySection() {
     if (items.length === 0) return null;
     return calcInventoryReplacementSummary(items);
   }, [rows]);
+
+  useEffect(() => {
+    onSummaryChange?.(summary);
+  }, [summary, onSummaryChange]);
 
   return (
     <Surface className="space-y-3 p-3 sm:space-y-4 sm:p-4 md:p-5">
@@ -252,38 +261,47 @@ export function ReplacementInventorySection() {
             </Notice>
           )}
 
-          <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
-            <Metric
-              label="سود بر اساس خرید اولیه"
-              value={
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <div className="min-w-0 rounded-xl border border-divider/75 bg-surface-2/45 p-3">
+              <p className="text-xs font-semibold text-muted">سود بر اساس خرید اولیه</p>
+              <p className="mt-1 text-sm font-extrabold">
                 <TomanAmount
                   value={summary.totalHistoricalGrossProfit}
                   signed
                   className={summary.totalHistoricalGrossProfit >= 0 ? 'text-positive' : 'text-negative'}
                 />
-              }
-            />
-            <Metric
-              label="سود یا زیان خرید مجدد امروز"
-              value={
+              </p>
+            </div>
+            <div className="min-w-0 rounded-xl border border-divider/75 bg-surface-2/45 p-3">
+              <p className="text-xs font-semibold text-muted">سود یا زیان خرید مجدد امروز</p>
+              <p className="mt-1 text-sm font-extrabold">
                 <TomanAmount
                   value={summary.totalReplacementGrossProfit}
                   signed
                   className={summary.totalReplacementGrossProfit >= 0 ? 'text-positive' : 'text-negative'}
                 />
-              }
-            />
-            <Metric
-              label={summary.totalRestockCapitalGap < 0 ? 'کسری پول برای خرید مجدد' : 'مازاد پول پس از خرید مجدد'}
-              value={
+              </p>
+            </div>
+            <div
+              className={cn(
+                'min-w-0 rounded-xl border p-3',
+                summary.totalRestockCapitalGap < 0
+                  ? 'border-negative/35 bg-negative/[0.05]'
+                  : 'border-positive/35 bg-positive/[0.05]'
+              )}
+            >
+              <p className="text-xs font-semibold text-muted">
+                {summary.totalRestockCapitalGap < 0 ? 'کسری پول برای خرید مجدد' : 'مازاد پول پس از خرید مجدد'}
+              </p>
+              <p className="mt-1 text-sm font-extrabold">
                 <TomanAmount
                   value={summary.totalRestockCapitalGap}
                   signed
                   className={summary.totalRestockCapitalGap >= 0 ? 'text-positive' : 'text-negative'}
                 />
-              }
-            />
-          </MetricGrid>
+              </p>
+            </div>
+          </div>
 
           <div className="rounded-xl border border-divider/80 bg-surface-2/35 px-3 py-1.5 sm:px-3.5 sm:py-2">
             <KeyValueList
@@ -320,7 +338,7 @@ export function ReplacementInventorySection() {
           </div>
 
           {summary.items.length > 0 && (
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className={cn('grid grid-cols-1 gap-2', summary.items.length > 1 && 'sm:grid-cols-2')}>
               {summary.items.map((item) => (
                 <div
                   key={item.id}

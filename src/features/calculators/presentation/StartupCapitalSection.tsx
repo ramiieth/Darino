@@ -245,6 +245,8 @@ export interface StartupCapitalSectionProps {
   contributionMarginRatioPercent: number;
   operatingDaysPerMonth: number;
   economicBreakEvenMonthlySales: number | null;
+  forecastUsdGrowthPct?: number;
+  forecastGoldGrowthPct?: number;
 }
 
 export function StartupCapitalSection({
@@ -265,7 +267,9 @@ export function StartupCapitalSection({
   onChangeDecorRecoverable,
   contributionMarginRatioPercent,
   operatingDaysPerMonth,
-  economicBreakEvenMonthlySales
+  economicBreakEvenMonthlySales,
+  forecastUsdGrowthPct,
+  forecastGoldGrowthPct
 }: StartupCapitalSectionProps) {
   const [rows, setRows] = useState<EditableCapitalRow[]>(() =>
     buildInitialRows(deposit, inventoryCashPortion, buyUsdRate, goldBuyRate, decorPaid, decorRecoverable)
@@ -859,7 +863,25 @@ export function StartupCapitalSection({
               />
             </Field>
           )}
-          <Field label="رشد سالانه آینده معیار (اختیاری)" hint="۰ = بدون فرض رشد آینده">
+          <Field
+            label="رشد سالانه آینده معیار (اختیاری)"
+            hint="۰ = بدون فرض رشد آینده"
+            labelAside={
+              (catchUpTarget === 'usd' ? forecastUsdGrowthPct : forecastGoldGrowthPct) !== undefined ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const pct = catchUpTarget === 'usd' ? forecastUsdGrowthPct : forecastGoldGrowthPct;
+                    if (pct !== undefined) setFutureAssetGrowthPct(String(Math.round(pct)));
+                  }}
+                  className="flex items-center gap-1 rounded-control px-1.5 py-0.5 text-2xs font-semibold text-accent hover:bg-accent-soft"
+                >
+                  <Zap aria-hidden className="h-3 w-3" />
+                  اعمال پیش‌بینی بالا (+{toFaDigits(Math.round((catchUpTarget === 'usd' ? forecastUsdGrowthPct : forecastGoldGrowthPct) ?? 0))}٪)
+                </button>
+              ) : undefined
+            }
+          >
             <Input
               dir="ltr"
               inputMode="decimal"
