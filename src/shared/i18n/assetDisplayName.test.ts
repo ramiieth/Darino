@@ -10,7 +10,7 @@ describe('assetDisplayName — نام نمایشی دارایی', () => {
       ['BNB', 'بایننس کوین'],
       ['XRP', 'ریپل'],
       ['USDT', 'تتر'],
-      ['USDC', 'یو‌اس‌دی‌سی'],
+      ['USDC', 'یو اس دی کوین'],
       ['XAUT', 'تتر گلد']
     ];
     for (const [sym, fa] of cases) {

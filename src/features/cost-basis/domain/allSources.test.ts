@@ -84,8 +84,8 @@ describe('حساب‌های پرپچوال در بهای خرید', () => {
  it('موجودی = ارزش حساب، بها = خالص واریز؛ «اعتبار آرکوس» جایش را به ارزش حساب آرکوس می‌دهد', () => {
   const rows=allSourceCostSummary(portfolio(),undefined,[],{data:null,stale:false},[],[perp('arcus-1','arcus','USDG',150,50),perp('rh','lighter-robinhood','USDG',1200,-80),perp('l','lighter-mainnet','USDC',null,null,{status:'loading'})]).rows.filter(r=>r.provider!=='wallet');
   expect(rows.map(r=>[r.asset.name,r.sourceLabel,r.quantity.toNumber(),r.basis,r.pnl,r.status])).toEqual([
-   ['یو اس دی جی - پرپچوال','آرکوس · حساب ۱',150,100,50,'ready'],
-   ['یو اس دی جی - پرپچوال','لایتر رابین‌هود · حساب ۱',1200,1280,-80,'ready']
+   ['دلار جهانی - پرپچوال','آرکوس · حساب ۱',150,100,50,'ready'],
+   ['دلار جهانی - پرپچوال','لایتر رابین‌هود · حساب ۱',1200,1280,-80,'ready']
   ]);
  });
  it('سود/زیان کل نامعلوم → بهای ثبت‌شدهٔ کاربر بدون تطبیق مقدار', () => {

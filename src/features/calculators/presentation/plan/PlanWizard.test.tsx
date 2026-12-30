@@ -34,7 +34,7 @@ vi.mock('@/features/calculators/data/deltaMarkets', async (orig) => {
       quotes: [
         quote('arcus', { fundingHourly: 0.00002 }),
         quote('arcus', { base: 'COIN', ref: 'COIN', nameFa: 'کوین‌بیس', category: 'equity', markPrice: 250 }),
-        quote('arcus', { base: 'USDC', ref: 'USDC', nameFa: 'یو‌اس‌دی‌سی', markPrice: 1 })
+        quote('arcus', { base: 'USDC', ref: 'USDC', nameFa: 'یو اس دی کوین', markPrice: 1 })
       ]
     },
     lighterRh: { status: 'ready', quotes: [quote('lighterRh', { fundingHourly: 0, makerFeePct: 0 })] },

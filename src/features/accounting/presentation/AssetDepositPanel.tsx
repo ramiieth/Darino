@@ -27,7 +27,7 @@ import { cn } from '@/shared/lib/cn';
 
 const STABLES = [
   { symbol: 'USDT', nameFa: 'تتر' },
-  { symbol: 'USDC', nameFa: 'یواس‌دی کوین' },
+  { symbol: 'USDC', nameFa: 'یو اس دی کوین' },
   { symbol: 'DAI', nameFa: 'دای' }
 ];
 

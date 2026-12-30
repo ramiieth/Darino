@@ -96,7 +96,7 @@ function AccountCard({ a, removable }: { a: PerpVenueAccount; removable: boolean
 
       <MetricGrid cols={4} className="!gap-3">
         <div className="rounded-xl border border-divider/80 bg-surface-2/55 p-3">
-          <Metric label="ارزش حساب (یو‌اس‌دی‌سی)" value={<MoneyValue value={a.equity} state={state} />} />
+          <Metric label="ارزش حساب (یو اس دی کوین)" value={<MoneyValue value={a.equity} state={state} />} />
         </div>
         <div className="rounded-xl border border-divider/80 bg-surface-2/55 p-3">
           <Metric label="سود/زیان از ابتدا" value={<MoneyValue value={a.allTimePnl} signed tone="auto" state={state} />} sub="ارزش − خالص واریز" />

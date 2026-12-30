@@ -38,7 +38,7 @@ function Account({
   const [removing, setRemoving] = useState(false);
   const [error, setError] = useState('');
   const accounts = lighterAccounts(q.data, address);
-  const unit = mainnet ? 'یو‌اس‌دی‌سی' : 'یو‌اس‌دی‌جی';
+  const unit = mainnet ? 'یو اس دی کوین' : 'دلار جهانی';
 
   return (
     <Surface variant="focal" className="relative space-y-4 overflow-hidden p-5">
@@ -382,7 +382,7 @@ function PerpsContent({
             />
           ))}
           <Notice>
-            مبالغ این حساب با واحد {mainnet ? 'یو‌اس‌دی‌سی' : 'یو‌اس‌دی‌جی'} نمایش داده می‌شوند.
+            مبالغ این حساب با واحد {mainnet ? 'یو اس دی کوین' : 'دلار جهانی'} نمایش داده می‌شوند.
           </Notice>
         </>
       ) : !lighter ? (
@@ -431,7 +431,7 @@ function PerpsContent({
                 </div>
                 <p className="mt-3 text-sm font-bold text-ink tabular-nums">
                   {mode === 'spot' ? 'قیمت:' : 'قیمت مارک:'} {fmt(m.price)}{' '}
-                  {mainnet && mode === 'spot' && m.quote ? persianTicker(m.quote) : lighter ? (mainnet ? 'یو‌اس‌دی‌سی' : 'یو‌اس‌دی‌جی') : 'دلار'}
+                  {mainnet && mode === 'spot' && m.quote ? persianTicker(m.quote) : lighter ? (mainnet ? 'یو اس دی کوین' : 'دلار جهانی') : 'دلار'}
                 </p>
               </div>
             ))}

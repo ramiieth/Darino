@@ -54,7 +54,7 @@ describe('بازپخش سندها (چنددستگاهی)', () => {
 });
 
 describe('سواپ و بریج ← دفتر کل', () => {
-  it('سواپ اتریوم ← یو‌اس‌دی‌سی: فروش FIFO با سود تحقق‌یافته؛ نقد به ارزش دلاری عملیات', () => {
+  it('سواپ اتریوم ← یو اس دی کوین: فروش FIFO با سود تحقق‌یافته؛ نقد به ارزش دلاری عملیات', () => {
     const o = op({ kind: 'swap', from: { holdingId: 'w', assetId: ETH_ARB, amount: '1' }, to: { holdingId: 'w', assetId: USDC_ARB, amount: '2995' }, valuation: { usdValue: '3000', source: 'کاربر', at: T } });
     const r = replayLedger({ baseline: baseline([{ qty: 2, unitCost: 1000 }]), entries: [], ops: [o], assets });
     expect(r.posted).toEqual([o.id]);
@@ -74,7 +74,7 @@ describe('سواپ و بریج ← دفتر کل', () => {
     expect(r.lots[0].unitCost).toBe(2000);
   });
 
-  it('تتر ← یو‌اس‌دی‌سی (نقد به نقد): بدون سند', () => {
+  it('تتر ← یو اس دی کوین (نقد به نقد): بدون سند', () => {
     const o = op({ kind: 'bridge_swap', from: { holdingId: 'w', assetId: USDT_ETH, amount: '100' }, to: { holdingId: 'w', assetId: USDC_ARB, amount: '99.9' } });
     const r = replayLedger({ baseline: null, entries: [], ops: [o], assets });
     expect(r.derived).toHaveLength(0);

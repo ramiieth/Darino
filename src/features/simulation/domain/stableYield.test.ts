@@ -25,7 +25,7 @@ describe('pickStableMarkets', () => {
     expect(m.find((x) => x.pool === 'a')).toMatchObject({ kind: 'savings', direct: null });
   });
 
-  it('بازار مستقیم یو اس دی سی', () => {
+  it('بازار مستقیم یو اس دی کوین', () => {
     expect(pickStableMarkets([pool({})])[0]).toMatchObject({ direct: 'USDC', kind: 'lending' });
   });
 });
@@ -66,7 +66,7 @@ describe('simulateYield', () => {
 });
 
 describe('stableBalance', () => {
-  it('فقط موجودی کیف پول تتر و یو اس دی سی', () => {
+  it('فقط موجودی کیف پول تتر و یو اس دی کوین', () => {
     expect(stableBalance([
       { symbol: 'USDT', value: 1000, type: 'wallet' },
       { symbol: 'usdc', value: 250.5, type: 'wallet' },

@@ -136,7 +136,7 @@ export const DESTINATION_NAME_FA: Record<CashDestination, string> = {
 
 /** حساب‌های پیش‌فرض نمودار حساب‌ها */
 export const DEFAULT_ACCOUNTS: Account[] = [
-  { key: 'cash:usd', nameFa: 'نقد (دلار / تتر/یو‌اس‌دی‌سی)', type: 'asset' },
+  { key: 'cash:usd', nameFa: 'نقد (دلار / تتر/یو اس دی کوین)', type: 'asset' },
   { key: 'bank:checking', nameFa: 'حساب بانکی', type: 'asset' },
   { key: 'equity:capital', nameFa: 'سرمایهٔ واریزی', type: 'equity' },
   { key: 'income:trade', nameFa: 'سود و زیان فروش‌ها', type: 'income' },

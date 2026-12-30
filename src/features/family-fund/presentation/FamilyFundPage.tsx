@@ -477,7 +477,7 @@ export function FamilyFundPage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/95 bg-surface-2/65 px-2.5 py-1 text-[10.5px] font-semibold text-ink ring-1 ring-slate-900/[0.04] dark:border-white/15">
                   <UsdcLogo size={14} />
-                  <span>یواس‌دی کوین</span>
+                  <span>یو اس دی کوین</span>
                   <span className="rounded-full bg-sky-500/12 px-1.5 py-0.5 text-[9px] font-semibold text-sky-700 dark:text-sky-300">
                     به‌زودی
                   </span>

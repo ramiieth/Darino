@@ -99,7 +99,7 @@ const NET_DEFS: NetDef[] = [
     chainId: 5042,
     explorer: 'https://explorer.arc.io',
     // USDC توکن اصلی و کارمزد آرک است (دقت native: ۱۸ رقم)
-    native: { symbol: 'USDC', name: 'یو‌اس‌دی‌سی', nameEn: 'USD Coin', decimals: 18, logo: '/logos/token-usdc.svg', coingeckoId: 'usd-coin' },
+    native: { symbol: 'USDC', name: 'یو اس دی کوین', nameEn: 'USD Coin', decimals: 18, logo: '/logos/token-usdc.svg', coingeckoId: 'usd-coin' },
     reference: 'eth_chainId=5042 · docs.arc.io/arc/references/rpc-endpoints · contract-addresses'
   }
 ];
@@ -122,7 +122,7 @@ export const NETWORKS: Network[] = NET_DEFS.map<Network>((n) => ({
 ] as Network[]);
 
 const T = {
-  USDC: { symbol: 'USDC', name: 'یو‌اس‌دی‌سی', nameEn: 'USD Coin', logo: '/logos/token-usdc.svg', coingeckoId: 'usd-coin', ref: 'developers.circle.com/stablecoins/usdc-contract-addresses' },
+  USDC: { symbol: 'USDC', name: 'یو اس دی کوین', nameEn: 'USD Coin', logo: '/logos/token-usdc.svg', coingeckoId: 'usd-coin', ref: 'developers.circle.com/stablecoins/usdc-contract-addresses' },
   USDT: { symbol: 'USDT', name: 'تتر', nameEn: 'Tether USD', logo: '/logos/token-usdt.svg', coingeckoId: 'tether', ref: 'قرارداد رسمی تتر روی اتریوم' },
   USDT0: { symbol: 'USD₮0', name: 'تتر', nameEn: 'USDT0', logo: '/logos/token-usdt0.svg', coingeckoId: 'usdt0', ref: 'docs.usdt0.to/technical-documentation/deployments' },
   USDG: { symbol: 'USDG', name: 'دلار جهانی', nameEn: 'Global Dollar', logo: '/logos/token-usdg.png', coingeckoId: 'global-dollar', ref: 'docs.paxos.com/guides/stablecoin/usdg/mainnet' },

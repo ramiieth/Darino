@@ -15,7 +15,7 @@ describe('entryGuide', () => {
 
   it('دلار متفاوت با بازار → مرحلهٔ تبدیل؛ سولانا بدون Approve', () => {
     const g = entryGuide(m({ project: 'jupiter-lend', chain: 'Solana' }), 'USDT');
-    expect(g.steps.join(' ')).toContain('تتر را به یو اس دی سی تبدیل کنید');
+    expect(g.steps.join(' ')).toContain('تتر را به یو اس دی کوین تبدیل کنید');
     expect(g.steps.join(' ')).toContain('فانتوم');
     expect(g.steps.join(' ')).not.toContain('Approve');
   });

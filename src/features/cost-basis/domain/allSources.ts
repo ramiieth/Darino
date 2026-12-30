@@ -9,12 +9,12 @@ import { validCurrentBasis } from './currentBasis';
 import type { CostAsset, CostBook } from './book';
 import { PERP_VENUE_NAME, type PerpVenue, type PerpVenueAccount } from '@/features/perps/domain/perpPortfolio';
 export type BasisRow=ReturnType<typeof costSummary>['rows'][number]&{sourceLabel:string;snapshotComplete:boolean;provider:'wallet'|'arcus'|'boros'|'perp'};
-const UNIT:Record<PerpVenueAccount['unit'],{fa:string;icon:string}>={USDG:{fa:'یو اس دی جی',icon:'/logos/token-usdg.png'},USDC:{fa:'یو اس دی سی',icon:'/logos/token-usdc.png'},USDT:{fa:'تتر',icon:'/logos/token-usdt.png'}};
+const UNIT:Record<PerpVenueAccount['unit'],{fa:string;icon:string}>={USDG:{fa:'دلار جهانی',icon:'/logos/token-usdg.png'},USDC:{fa:'یو اس دی کوین',icon:'/logos/token-usdc.png'},USDT:{fa:'تتر',icon:'/logos/token-usdt.png'}};
 const PERP_CHAIN:Partial<Record<PerpVenue,string>>={arcus:'robinhood','lighter-robinhood':'robinhood','lighter-mainnet':'ethereum',hyperliquid:'hyperliquid',txflow:'arbitrum',variational:'arbitrum'};
 const positive=(v:unknown):Decimal|null=>{try{if(v==null)return null;const n=new Decimal(String(v));return n.isFinite()&&n.gt(0)?n:null;}catch{return null;}};
 /**
  * Platform balances are scoped by account, never merged by ticker with wallet FIFO.
- * perps (اختیاری): هر حساب پرپچوال یک ردیف «یو اس دی جی - پرپچوال» با موجودی = ارزش حساب (با ترید کم و زیاد می‌شود)؛
+ * perps (اختیاری): هر حساب پرپچوال یک ردیف «دلار جهانی - پرپچوال» با موجودی = ارزش حساب (با ترید کم و زیاد می‌شود)؛
  * بها = خالص واریز (ارزش − سود/زیان کل). با perps، ردیف «اعتبار آرکوس» (وثیقهٔ ثابت) جایش را به ارزش حساب آرکوس می‌دهد.
  */
 export function allSourceCostSummary(portfolio:ConnectedPortfolio,book:CostBook|undefined,links:ActivityLink[],boros:{data:BorosAccountSnapshot|null;stale:boolean},extraWallets:ConnectedPortfolio['wallets']=[],perps?:readonly PerpVenueAccount[]){
@@ -47,7 +47,7 @@ export function allSourceCostSummary(portfolio:ConnectedPortfolio,book:CostBook|
   const quantity=positive(a.state?.account.data?.netQuoteBalance);if(!quantity)continue;
   const key='arcus:'+accountKey(a.holding.arcus!)+':quote';
   // This is quote-account credit (USD accounting unit), not ERC-20 USDG spot holdings.
-  add({key,tokenId:key,symbol:'USDG',name:'یو اس دی جی',chain:'robinhood',contract:null,icon:'/logos/token-usdg.png'},quantity,1,'اعتبار آرکوس · '+a.holding.label,a.stale,!!a.state?.account.fetchedAt&&!a.state.account.error,'arcus');
+  add({key,tokenId:key,symbol:'USDG',name:'دلار جهانی',chain:'robinhood',contract:null,icon:'/logos/token-usdg.png'},quantity,1,'اعتبار آرکوس · '+a.holding.label,a.stale,!!a.state?.account.fetchedAt&&!a.state.account.error,'arcus');
  }
  if(boros.data){const d=boros.data;
   for(const b of d.balances){const quantity=positive(b.cash);if(!quantity)continue;const a=d.assets.find(a=>a.tokenId===b.tokenId);if(!a)continue;
