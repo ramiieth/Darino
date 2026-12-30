@@ -47,7 +47,7 @@ import { numOr } from './parse';
 
 type CreditRatio = '0' | '30' | '50' | '100' | 'custom';
 
-const GROWTH_PERCENT_OPTIONS = [0, 10, 20, 30, 50, 70, 100] as const;
+const GROWTH_PERCENT_OPTIONS = [20, 30, 50, 70, 100, 125, 150, 175, 200] as const;
 
 const CREDIT_OPTIONS: { value: CreditRatio; label: string }[] = [
   { value: '0', label: 'نقد' },
@@ -489,7 +489,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                           : 'border-divider/80 bg-card text-muted hover:border-accent/40 hover:text-ink'
                       )}
                     >
-                      {p === 0 ? 'ثابت' : `+${toFaDigits(p)}٪`}
+                      +{toFaDigits(p)}٪
                     </button>
                   );
                 })}
@@ -534,7 +534,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                           : 'border-divider/80 bg-card text-muted hover:border-gold/50 hover:text-ink'
                       )}
                     >
-                      {p === 0 ? 'ثابت' : `+${toFaDigits(p)}٪`}
+                      +{toFaDigits(p)}٪
                     </button>
                   );
                 })}

@@ -290,14 +290,11 @@ export function SellerCostingCalculator({
   return (
     <div className="space-y-4">
       {/* نوار معرفی بخش اول و دکمه‌های کنترل */}
-      <Surface className="space-y-3.5 border-divider/85 p-3.5 sm:p-4">
+      <Surface className="space-y-3.5 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-3.5 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
               بهای تمام‌شده هر کالا و حداقل قیمت فروش
-            </p>
-            <p className="mt-0.5 text-xs leading-5 text-muted">
-              هزینه واقعی تهیه هر کالا را با احتساب حمل، هزینه‌های جانبی، تخفیف و برگشتی محاسبه کنید و قیمت پیشنهادی فروش را بر اساس سود موردنظرتان ببینید.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -479,7 +476,7 @@ export function SellerCostingCalculator({
       <Surface className="space-y-3 p-4 md:p-5">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+            <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
               <PackageCheck className="h-4 w-4 text-accent" aria-hidden />
               بهای تمام‌شده و قیمت فروش پیشنهادی هر کالا ({toFaDigits(filteredRows.length)})
             </h3>
@@ -692,15 +689,12 @@ export function SellerCostingCalculator({
       </Surface>
 
       {/* بخش دوم: محاسبه هزینه کالاهای فروخته‌شده در ماه یا سال (COGS) */}
-      <Surface className="space-y-4 border-divider/85 p-4 md:p-5">
+      <Surface className="space-y-4 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4 md:p-5">
         <div>
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+          <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
             <Calculator className="h-4 w-4 text-accent" aria-hidden />
             محاسبه هزینه کالاهای فروخته‌شده در ماه یا سال (COGS)
           </h3>
-          <p className="mt-0.5 text-xs leading-5 text-muted">
-            محاسبه ارزش بهای تمام‌شده کالاهایی که در یک دوره فروخته‌اید؛ با درنظرگرفتن موجودی ابتدای دوره، خریدهای جدید و موجودی پایان دوره. (این محاسبه مستقل از جدول بهای تمام‌شده هر کالا در بالا است و هزینه خرید و حمل را دوباره‌شماری نمی‌کند.)
-          </p>
         </div>
 
         <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">

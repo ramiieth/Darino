@@ -245,14 +245,11 @@ export function SnappPayCalculator() {
   return (
     <div className="space-y-4">
       {/* نوار معرفی و تنظیمات سراسری */}
-      <Surface className="space-y-4 border-divider/85 p-3.5 sm:p-4">
+      <Surface className="space-y-4 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-3.5 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
               قیمت‌گذاری اسنپ‌پی (با حساب کارمزد، ماندن در انبار و تأخیر واریز)
-            </p>
-            <p className="mt-0.5 text-xs leading-5 text-muted">
-              قیمت پیشنهادی اسنپ‌پی را طوری حساب می‌کند که هم کارمزد صنفی اسنپ‌پی، هم خواب کالا در انبار و هم تاخیر واریز وجه پوشش داده شود.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -469,7 +466,7 @@ export function SnappPayCalculator() {
       {/* جدول کالاها */}
       <Surface className="space-y-3 p-4 md:p-5">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+          <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
             <CreditCard className="h-4 w-4 text-accent" aria-hidden />
             جدول قیمت‌گذاری کالاها ({toFaDigits(filteredRows.length)})
           </h3>

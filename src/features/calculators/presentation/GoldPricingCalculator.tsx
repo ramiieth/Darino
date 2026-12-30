@@ -296,14 +296,11 @@ export function GoldPricingCalculator() {
   return (
     <div className="space-y-4">
       {/* نرخ‌های مبنای ۱۸ عیار */}
-      <Surface className="space-y-3.5 border-divider/85 p-3.5 sm:p-4">
+      <Surface className="space-y-3.5 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-3.5 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
               قیمت روز هر گرم طلای ۱۸ عیار
-            </p>
-            <p className="mt-0.5 text-xs leading-5 text-muted">
-              قیمت فروش و خرید هر گرم طلای ۱۸ عیار را جدا وارد کنید؛ مالیات ارزش افزوده طبق قانون فقط روی اجرت و سود فروش محاسبه می‌شود و وزن‌های زیر یک گرم (سوت) هم پشتیبانی می‌شوند.
             </p>
           </div>
           <Button type="button" variant="outline" size="sm" onClick={handleResetSample}>
@@ -344,9 +341,9 @@ export function GoldPricingCalculator() {
       </Surface>
 
       {/* کارت ۱: فروش طلای نو (زینتی) */}
-      <Surface className="space-y-4 border-divider/85 p-4 md:p-5">
+      <Surface className="space-y-4 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4 md:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+          <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
             <Gem className="h-4 w-4 text-accent" aria-hidden />
             ۱. فروش طلای نو (زینتی)
           </h3>
@@ -457,9 +454,9 @@ export function GoldPricingCalculator() {
       {/* کارت ۲ و ۳ کنار هم در دسکتاپ */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* کارت ۲: طلای مستعمل */}
-        <Surface className="space-y-4 border-divider/85 p-4 md:p-5">
+        <Surface className="space-y-4 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4 md:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+            <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
               <Coins className="h-4 w-4 text-accent" aria-hidden />
               ۲. طلای مستعمل (خرید / فروش)
             </h3>
@@ -563,9 +560,9 @@ export function GoldPricingCalculator() {
         </Surface>
 
         {/* کارت ۳: طلای آب‌شده */}
-        <Surface className="space-y-4 border-divider/85 p-4 md:p-5">
+        <Surface className="space-y-4 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4 md:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+            <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
               <Flame className="h-4 w-4 text-accent" aria-hidden />
               ۳. طلای آب‌شده (خرید / فروش)
             </h3>

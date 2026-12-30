@@ -217,27 +217,11 @@ export function InstallmentSalesCalculator({
     });
   }, [plan, bnplFeePct, bnplDelayDays, roundStep]);
 
-  const top = (
-    <Surface className="flex flex-col gap-2 border-divider/85 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
-      <div className="min-w-0">
-        <p className="text-xs font-extrabold text-ink sm:text-sm">
-          فروش قسطی؛ قیمت مناسب و مبلغ هر قسط چقدر باشد؟
-        </p>
-        <p className="mt-0.5 text-xs leading-5 text-muted">
-          قیمت فروش و مبلغ اقساط را با توجه به سود موردنظر، نرخ تورم و زمان دریافت پول محاسبه کنید تا ارزش واقعی سرمایه و سود شما حفظ شود.
-        </p>
-      </div>
-      <Badge tone="neutral" className="max-w-full self-start whitespace-normal leading-snug sm:self-center">
-        محاسبه ارزش واقعی پول در طول زمان، با درنظرگرفتن تورم، تاریخ سررسید اقساط و سال کبیسه.
-      </Badge>
-    </Surface>
-  );
 
   const inputs = (
     <>
-      {/* ۱. مشخصات کالا و شرایط پرداخت */}
-      <div className="space-y-3">
-        <p className="text-xs font-extrabold text-ink">۱. مشخصات کالا و شرایط پرداخت</p>
+      {/* مشخصات کالا و شرایط پرداخت */}
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         <Field label="بهای تمام‌شده کالا">
           <FaTomanInput value={costPrice} onChange={setCostPrice} />
         </Field>
@@ -354,7 +338,7 @@ export function InstallmentSalesCalculator({
 
   if (!plan) {
     return (
-      <CalcShell top={top} inputs={inputs}>
+      <CalcShell stacked inputTitle="اطلاعات کالا و شرایط فروش قسطی" resultTitle="نتایج اقساط و سود واقعی" inputs={inputs}>
         <ResultPlaceholder>بهای تمام‌شده کالا و تعداد اقساط را وارد کنید تا مبلغ هر قسط و سود واقعی محاسبه شود.</ResultPlaceholder>
       </CalcShell>
     );
@@ -364,7 +348,7 @@ export function InstallmentSalesCalculator({
   const zeroInterestLoss = plan.zeroInterestRealProfitToday < 0;
 
   return (
-    <CalcShell top={top} inputs={inputs}>
+    <CalcShell stacked inputTitle="اطلاعات کالا و شرایط فروش قسطی" resultTitle="نتایج اقساط و سود واقعی" inputs={inputs}>
       {/* نتیجه محاسبه فروش قسطی (اولویت‌بندی‌شده: ۱. مبلغ هر قسط ۲. مجموع دریافتی ۳. قیمت نقدی ۴. سود واقعی ۵. افزایش قیمت) */}
       <ResultHero
         label={`مبلغ هر قسط (${toFaDigits(plan.schedule.length)} ماه)`}
@@ -425,9 +409,7 @@ export function InstallmentSalesCalculator({
             }
           />
         </MetricGrid>
-        <p className="mt-2.5 text-xs leading-5 text-muted">
-          «سود واقعی شما با احتساب تورم» نشان می‌دهد پس از محاسبه ارزش امروز پیش‌پرداخت و اقساط آینده و کسر بهای تمام‌شده کالا، چقدر سود واقعی باقی می‌ماند. با این نرخ تورم، ارزش پولی که در ماه‌های آینده دریافت می‌کنید نسبت به پول امروز کمتر است.
-        </p>
+
       </ResultHero>
 
       {onSendToCreditLedger && (
@@ -458,11 +440,9 @@ export function InstallmentSalesCalculator({
           <div className="min-w-0 space-y-0.5">
             <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
               <TrendingDown className={cn('h-4 w-4', zeroInterestLoss ? 'text-negative' : 'text-positive')} aria-hidden />
-              اگر کالا را با قیمت نقدی و بدون افزایش قسطی بفروشید چه اتفاقی می‌افتد؟
+              مقایسه با فروش قسطی بدون افزایش قیمت
             </h3>
-            <p className="text-xs leading-5 text-muted">
-              در این سناریو بررسی می‌شود اگر کالا را با همان قیمت نقدی بفروشید اما پول را به‌صورت اقساطی دریافت کنید، پس از محاسبه تورم چقدر از ارزش سرمایه شما باقی می‌ماند.
-            </p>
+
           </div>
           {zeroInterestLoss ? (
             <Badge tone="loss">
@@ -544,9 +524,7 @@ export function InstallmentSalesCalculator({
               <ListOrdered className="h-4 w-4 text-accent" aria-hidden />
               برنامه پرداخت اقساط و ارزش واقعی دریافتی
             </h3>
-            <p className="mt-0.5 text-xs text-muted">
-              مبلغ هر قسط و ارزش همان مبلغ در زمان امروز. (مبلغ اسمی اقساط یکسان است، اما با دورتر شدن تاریخ پرداخت، ارزش واقعی آن به پول امروز کمتر می‌شود.)
-            </p>
+
           </div>
           <span className="flex items-center gap-1 text-xs text-muted">
             <CalendarClock className="h-3.5 w-3.5" aria-hidden />

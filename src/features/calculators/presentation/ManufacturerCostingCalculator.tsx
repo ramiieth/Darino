@@ -322,14 +322,11 @@ export function ManufacturerCostingCalculator() {
   return (
     <div className="space-y-4">
       {/* نوار معرفی و کنترل‌ها */}
-      <Surface className="space-y-3.5 border-divider/85 p-3.5 sm:p-4">
+      <Surface className="space-y-3.5 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-3.5 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
               بهای تمام‌شده تولیدکننده (مواد اولیه + دستمزد + هزینه‌های ثابت کارگاه)
-            </p>
-            <p className="mt-0.5 text-xs leading-5 text-muted">
-              مواد لازم برای ساخت هر محصول (BOM) و هزینه‌های ثابت ماهانه کارگاه را وارد کنید تا هزینه واقعی هر عدد و قیمت فروش پیشنهادی حساب شود.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -447,7 +444,7 @@ export function ManufacturerCostingCalculator() {
       {/* بخش ۱ و ۲: بانک مواد اولیه و هزینه‌های ثابت ماهانه (باز/بسته‌شونده) */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* بانک مواد اولیه */}
-        <Surface className="space-y-3 border-divider/85 p-4">
+        <Surface className="space-y-3 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4">
           <button
             type="button"
             onClick={() => setShowMaterialsSection((v) => !v)}
@@ -548,7 +545,7 @@ export function ManufacturerCostingCalculator() {
         </Surface>
 
         {/* هزینه‌های ثابت ماهانه (سربار) */}
-        <Surface className="space-y-3 border-divider/85 p-4">
+        <Surface className="space-y-3 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4">
           <button
             type="button"
             onClick={() => setShowOverheadSection((v) => !v)}
@@ -638,9 +635,9 @@ export function ManufacturerCostingCalculator() {
       </div>
 
       {/* بخش ۳: محصولات و فرمول ساخت (BOM) */}
-      <Surface className="space-y-4 border-divider/85 p-4 md:p-5">
+      <Surface className="space-y-4 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4 md:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+          <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
             <Factory className="h-4 w-4 text-accent" aria-hidden />
             محصولات و فرمول ساخت ({toFaDigits(products.length)} محصول)
           </h3>
@@ -897,8 +894,8 @@ export function ManufacturerCostingCalculator() {
 
       {/* بخش ۴: جدول خلاصه مقایسه همه محصولات */}
       {result.products.length > 0 && (
-        <Surface className="space-y-3 border-divider/85 p-4 md:p-5">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+        <Surface className="space-y-3 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4 md:p-5">
+          <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
             <Package className="h-4 w-4 text-accent" aria-hidden />
             خلاصه بهای تمام‌شده و سودآوری محصولات ({toFaDigits(result.products.length)})
           </h3>

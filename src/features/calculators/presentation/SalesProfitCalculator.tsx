@@ -499,11 +499,7 @@ export function SalesProfitCalculator({
         <p className="text-xs font-extrabold text-ink sm:text-sm">
           سود و قیمت فروش هر کالا؛ از زیان تا سود اقتصادی
         </p>
-        <p className="mt-0.5 text-xs leading-5 text-muted">
-          {isPreLaunch
-            ? 'فروش و هزینه‌های پیش‌بینی‌شده ماهانه را وارد کنید تا سود نقدی، حسابداری و اقتصادی و چهار سطح قیمت هر کالا محاسبه شود.'
-            : 'فروش و هزینه‌های ماهانه خود را وارد کنید تا مشخص شود هر کالا در چه قیمتی زیان‌ده، سربه‌سر یا سودآور اقتصادی است.'}
-        </p>
+        
       </div>
       <SegmentedControl<PlanningStage>
         label="حالت کاری"
@@ -519,9 +515,9 @@ export function SalesProfitCalculator({
   );
 
   const inputs = (
-    <>
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       {/* ۱. فروش و هزینه خرید کالا در ماه */}
-      <div className="space-y-3">
+      <div className="space-y-3 rounded-xl border border-divider/70 bg-surface-2/25 p-3.5">
         <p className="text-xs font-extrabold text-ink">۱. فروش و هزینه خرید کالا در ماه</p>
         <Field label={isPreLaunch ? 'فروش پیش‌بینی‌شده ماهانه' : 'مجموع فروش ماهانه'}>
           <FaTomanInput value={revenue} onChange={setRevenue} />
@@ -543,7 +539,7 @@ export function SalesProfitCalculator({
       </div>
 
       {/* ۲. هزینه‌های ثابت نقدی ماهانه */}
-      <div className="space-y-3 border-t border-divider/70 pt-4">
+      <div className="space-y-3 rounded-xl border border-divider/70 bg-surface-2/25 p-3.5">
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs font-extrabold text-ink">۲. هزینه‌های ثابت نقدی ماهانه</p>
           <Badge tone="neutral">{fmtTomanAmount(monthlyFixedCosts)}</Badge>
@@ -584,7 +580,7 @@ export function SalesProfitCalculator({
       </div>
 
       {/* ۳. استهلاک، ارزش کار مالک و هزینه فرصت سرمایه */}
-      <div className="space-y-3 border-t border-divider/70 pt-4">
+      <div className="space-y-3 rounded-xl border border-divider/70 bg-surface-2/25 p-3.5">
         <p className="text-xs font-extrabold text-ink">۳. استهلاک و هزینه‌های اقتصادی ماهانه</p>
         <p className="text-xs leading-5 text-muted">
           هماهنگ با تب «فروش سربه‌سر و بقا»؛ برای محاسبه دقیق کف قیمت حسابداری و اقتصادی هر کالا.
@@ -613,7 +609,7 @@ export function SalesProfitCalculator({
       </div>
 
       {/* ۴. هزینه‌های هر سفارش و هزینه‌های فروش */}
-      <div className="space-y-3 border-t border-divider/70 pt-4">
+      <div className="space-y-3 rounded-xl border border-divider/70 bg-surface-2/25 p-3.5">
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs font-extrabold text-ink">۴. هزینه‌های هر سفارش و فروش</p>
           <Badge tone="neutral">
@@ -650,7 +646,7 @@ export function SalesProfitCalculator({
       </div>
 
       {/* ۵. مالیات، سود هدف و روش تخصیص */}
-      <div className="space-y-3 border-t border-divider/70 pt-4">
+      <div className="space-y-3 rounded-xl border border-divider/70 bg-surface-2/25 p-3.5">
         <p className="text-xs font-extrabold text-ink">۵. مالیات، سود هدف و روش تقسیم هزینه‌ها</p>
         <div className="space-y-2">
           <SegmentedControl<'yes' | 'no'>
@@ -718,12 +714,12 @@ export function SalesProfitCalculator({
           ]}
         />
       </div>
-    </>
+    </div>
   );
 
   if (!summary) {
     return (
-      <CalcShell top={top} inputs={inputs}>
+      <CalcShell stacked top={top} inputTitle="داده‌های فروش، هزینه‌ها و سود هدف" resultTitle="نتایج سود سه‌سطحی و قیمت کالاها" inputs={inputs}>
         <ResultPlaceholder>فروش ماهانه و هزینه خرید کالاهای فروخته‌شده را وارد کنید تا سود سه‌سطحی و قیمت چهارسطحی کالاها محاسبه شود.</ResultPlaceholder>
       </CalcShell>
     );
@@ -732,7 +728,7 @@ export function SalesProfitCalculator({
   const netPositive = summary.netProfit >= 0;
 
   return (
-    <CalcShell top={top} inputs={inputs}>
+    <CalcShell stacked top={top} inputTitle="داده‌های فروش، هزینه‌ها و سود هدف" resultTitle="نتایج سود سه‌سطحی و قیمت کالاها" inputs={inputs}>
       {/* نتیجه اول: سود سه‌سطحی ماهانه */}
       <ResultHero
         label={`سود خالص نقدی ماهانه${taxEnabled === 'yes' ? ' پس از مالیات' : ''}`}
@@ -856,9 +852,7 @@ export function SalesProfitCalculator({
               <BadgePercent className="h-4 w-4 text-accent" aria-hidden />
               قیمت حفظ موجودی و چهار سطح قیمت هر کالا
             </h3>
-            <p className="mt-0.5 text-xs leading-5 text-muted">
-              قیمت حفظ موجودی فقط هزینه خرید مجدد کالا را پوشش می‌دهد و جدا از سربه‌سر نقدی، حسابداری، اقتصادی و قیمت پیشنهادی سود هدف نمایش داده می‌شود.
-            </p>
+
           </div>
           <Button size="sm" variant="outline" icon={<PackagePlus className="h-3.5 w-3.5" />} onClick={addProduct}>
             افزودن کالا
@@ -1218,11 +1212,7 @@ export function SalesProfitCalculator({
         </div>
       </Surface>
 
-      <p className="flex items-center gap-1.5 text-xs text-muted">
-        <Store className="h-3.5 w-3.5" aria-hidden />
-        <TrendingUp className="h-3.5 w-3.5" aria-hidden />
-        دو تب «فروش سربه‌سر و بقا» و «سود واقعی و قیمت‌گذاری» مستقل هستند، اما در صورت وارد کردن مفروضات یکسان، تعاریف نقدی، حسابداری و اقتصادی آن‌ها دقیقاً سازگار است.
-      </p>
+      
     </CalcShell>
   );
 }

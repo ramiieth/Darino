@@ -16,14 +16,46 @@ export function CalcShell({
   inputs,
   children,
   inputTitle = 'ورودی‌ها',
-  top
+  resultTitle = 'نتایج و تحلیل',
+  top,
+  stacked = false
 }: {
   inputs: ReactNode;
   children: ReactNode;
   inputTitle?: string;
+  resultTitle?: string;
   /** کارت تمام‌عرض بالای ورودی‌ها (مثلاً «وضعیت امروز») — روی موبایل اول دیده می‌شود */
   top?: ReactNode;
+  /** چیدمان گام‌به‌گام: ابتدا ورودی‌ها در بالا، سپس نتایج در پایین */
+  stacked?: boolean;
 }) {
+  if (stacked) {
+    return (
+      <div className="space-y-5">
+        {top && <div className="min-w-0">{top}</div>}
+        <section aria-label={inputTitle} className="min-w-0 space-y-3">
+          <div className="flex items-center gap-2.5 px-0.5">
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-xs font-extrabold text-accent">
+              ۱
+            </span>
+            <h2 className="min-w-0 break-words text-sm font-extrabold text-ink sm:text-base">{inputTitle}</h2>
+          </div>
+          <Surface className="space-y-4 rounded-2xl border border-white/85 bg-card/90 p-3.5 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 sm:p-5">
+            {inputs}
+          </Surface>
+        </section>
+        <section aria-label={resultTitle} aria-live="polite" className="min-w-0 space-y-3.5">
+          <div className="flex items-center gap-2.5 px-0.5">
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-xs font-extrabold text-accent">
+              ۲
+            </span>
+            <h2 className="min-w-0 break-words text-sm font-extrabold text-ink sm:text-base">{resultTitle}</h2>
+          </div>
+          <div className="space-y-4">{children}</div>
+        </section>
+      </div>
+    );
+  }
   return (
     <div className="grid gap-5 lg:grid-cols-12 lg:gap-7">
       {top && <div className="min-w-0 lg:col-span-12">{top}</div>}

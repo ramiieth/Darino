@@ -295,13 +295,10 @@ export function CreditLedgerCalculator({
   return (
     <div className="space-y-4">
       {/* نوار معرفی و تنظیمات سراسری */}
-      <Surface className="space-y-3 border-divider/85 p-3.5 sm:p-4">
+      <Surface className="space-y-3 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-3.5 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">دفتر نسیه، چک و ضرر خواب پول</p>
-            <p className="mt-0.5 text-xs leading-5 text-muted">
-              پیگیری سررسید نسیه‌ها و چک‌ها، فهرست تماس‌های امروز و حساب کردن افت ارزش پول طلب‌ها بر اثر تورم.
-            </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -774,7 +771,7 @@ export function CreditLedgerCalculator({
       {viewTab === 'queue' && (
         <Surface className="space-y-3 p-4 md:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+            <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
               <TrendingDown className="h-4 w-4 text-negative" aria-hidden />
               صف پیگیری امروز (به ترتیب اولویت و بیشترین تأخیر)
             </h3>
@@ -839,7 +836,7 @@ export function CreditLedgerCalculator({
       {viewTab === 'customers' && (
         <Surface className="space-y-3 p-4 md:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+            <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
               <Users className="h-4 w-4 text-accent" aria-hidden />
               خلاصه حساب هر مشتری (مرتب‌شده بر اساس بیشترین بدهی)
             </h3>
