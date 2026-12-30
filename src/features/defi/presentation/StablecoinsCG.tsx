@@ -138,60 +138,62 @@ export function StablecoinsCG() {
       )}
 
       <Surface className="overflow-hidden">
-        <table className="data-table">
-          <caption className="sr-only">استیبل‌کوین‌ها</caption>
-          <thead>
-            <tr>
-              <th scope="col" className="w-10 !ps-4 md:!ps-5">#</th>
-              <th scope="col">استیبل‌کوین</th>
-              <th scope="col" className="col-num">قیمت</th>
-              <th scope="col" className="col-num hidden sm:table-cell">انحراف از ۱ دلار</th>
-              <th scope="col" className="col-num hidden sm:table-cell">۲۴ ساعت</th>
-              <th scope="col" className="col-num !pe-4 md:!pe-5">ارزش بازار</th>
-            </tr>
-          </thead>
-          <tbody>
-            {coins?.map((c, i) => {
-              const sym = c.symbol.toUpperCase();
-              const dev = pegDev(c.current_price);
-              return (
-                <tr key={c.id}>
-                  <td className="num-ltr !ps-4 text-xs text-subtle md:!ps-5">{i + 1}</td>
-                  <td>
-                    <div className="flex items-center gap-3">
-                      <AssetLogo symbol={sym} kind="crypto" size={28} />
-                      <div className="min-w-0">
-                        <p className="max-w-[9rem] truncate font-semibold text-ink sm:max-w-none">{faName(sym, c.name)}</p>
+        <div className="overflow-x-auto">
+          <table className="data-table">
+            <caption className="sr-only">استیبل‌کوین‌ها</caption>
+            <thead>
+              <tr>
+                <th scope="col" className="w-10 !ps-4 md:!ps-5">#</th>
+                <th scope="col">استیبل‌کوین</th>
+                <th scope="col" className="col-num">قیمت</th>
+                <th scope="col" className="col-num hidden sm:table-cell">انحراف از ۱ دلار</th>
+                <th scope="col" className="col-num hidden sm:table-cell">۲۴ ساعت</th>
+                <th scope="col" className="col-num !pe-4 md:!pe-5">ارزش بازار</th>
+              </tr>
+            </thead>
+            <tbody>
+              {coins?.map((c, i) => {
+                const sym = c.symbol.toUpperCase();
+                const dev = pegDev(c.current_price);
+                return (
+                  <tr key={c.id}>
+                    <td className="num-ltr !ps-4 text-xs text-subtle md:!ps-5">{i + 1}</td>
+                    <td>
+                      <div className="flex items-center gap-2.5 sm:gap-3">
+                        <AssetLogo symbol={sym} kind="crypto" size={26} />
+                        <div className="min-w-0">
+                          <p className="max-w-[9rem] truncate font-semibold text-ink sm:max-w-none">{faName(sym, c.name)}</p>
 
+                        </div>
                       </div>
-                    </div>
-                  </td>
-                  <td className="col-num font-semibold text-ink">
-                    <MoneyValue value={c.current_price ?? null} />
-                    <span className="block text-2xs font-normal sm:hidden">
-                      <PercentValue value={c.price_change_percentage_24h ?? null} />
-                    </span>
-                  </td>
-                  <td className="col-num hidden sm:table-cell">
-                    {dev === null ? (
-                      <span className="text-subtle">—</span>
-                    ) : (
-                      <span className={cn('num-ltr', dev > 0.5 ? 'font-semibold text-warn' : 'text-muted')}>
-                        {dev.toFixed(2)}%
+                    </td>
+                    <td className="col-num font-semibold text-ink">
+                      <MoneyValue value={c.current_price ?? null} />
+                      <span className="block text-2xs font-normal sm:hidden">
+                        <PercentValue value={c.price_change_percentage_24h ?? null} />
                       </span>
-                    )}
-                  </td>
-                  <td className="col-num hidden sm:table-cell">
-                    <PercentValue value={c.price_change_percentage_24h ?? null} />
-                  </td>
-                  <td className="col-num !pe-4 text-muted md:!pe-5">
-                    <MoneyValue value={c.market_cap ?? null} compact />
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                    </td>
+                    <td className="col-num hidden sm:table-cell">
+                      {dev === null ? (
+                        <span className="text-subtle">—</span>
+                      ) : (
+                        <span className={cn('num-ltr', dev > 0.5 ? 'font-semibold text-warn' : 'text-muted')}>
+                          {dev.toFixed(2)}%
+                        </span>
+                      )}
+                    </td>
+                    <td className="col-num hidden sm:table-cell">
+                      <PercentValue value={c.price_change_percentage_24h ?? null} />
+                    </td>
+                    <td className="col-num !pe-4 text-muted md:!pe-5">
+                      <MoneyValue value={c.market_cap ?? null} compact />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </Surface>
 
     </div>

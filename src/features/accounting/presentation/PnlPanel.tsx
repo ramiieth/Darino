@@ -52,36 +52,38 @@ export function PnlPanel() {
           <EmptyState message="هنوز خریدی ثبت نشده است" hint="با خرید یا واریز رمزارز، اینجا نمایش داده می‌شود." />
         ) : (
           <Surface className="overflow-hidden">
-            <table className="data-table">
-              <caption className="sr-only">دسته‌های خرید</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className="!ps-4 md:!ps-5">خرید</th>
-                  <th scope="col" className="col-num">مقدار</th>
-                  <th scope="col" className="col-num hidden sm:table-cell">قیمت واحد</th>
-                  <th scope="col" className="col-num">هزینهٔ خرید</th>
-                  <th scope="col" className="!pe-4 md:!pe-5"><span className="sr-only">وضعیت</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                {lotsSorted.map((l) => (
-                  <tr key={l.id} className={cn(l.closedAt && 'text-muted')}>
-                    <td className="!ps-4 md:!ps-5">
-                      <p className="font-semibold text-ink">
-                        {assetDisplayName(l.asset).name}
-                      </p>
-                      <p className="text-xs text-muted">{formatJalali(l.openedAt)}</p>
-                    </td>
-                    <td className="col-num"><QuantityValue value={l.qty} /></td>
-                    <td className="col-num hidden sm:table-cell"><MoneyValue value={l.unitCost} /></td>
-                    <td className="col-num font-semibold"><MoneyValue value={l.qty * l.unitCost} /></td>
-                    <td className="!pe-4 text-end md:!pe-5">
-                      <Badge tone={l.closedAt ? 'neutral' : 'gain'}>{l.closedAt ? 'بسته' : 'باز'}</Badge>
-                    </td>
+            <div className="overflow-x-auto">
+              <table className="data-table">
+                <caption className="sr-only">دسته‌های خرید</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className="!ps-4 md:!ps-5">خرید</th>
+                    <th scope="col" className="col-num">مقدار</th>
+                    <th scope="col" className="col-num hidden sm:table-cell">قیمت واحد</th>
+                    <th scope="col" className="col-num">هزینهٔ خرید</th>
+                    <th scope="col" className="!pe-4 md:!pe-5"><span className="sr-only">وضعیت</span></th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {lotsSorted.map((l) => (
+                    <tr key={l.id} className={cn(l.closedAt && 'text-muted')}>
+                      <td className="!ps-4 md:!ps-5">
+                        <p className="font-semibold text-ink">
+                          {assetDisplayName(l.asset).name}
+                        </p>
+                        <p className="text-xs text-muted">{formatJalali(l.openedAt)}</p>
+                      </td>
+                      <td className="col-num"><QuantityValue value={l.qty} /></td>
+                      <td className="col-num hidden sm:table-cell"><MoneyValue value={l.unitCost} /></td>
+                      <td className="col-num font-semibold"><MoneyValue value={l.qty * l.unitCost} /></td>
+                      <td className="!pe-4 text-end md:!pe-5">
+                        <Badge tone={l.closedAt ? 'neutral' : 'gain'}>{l.closedAt ? 'بسته' : 'باز'}</Badge>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </Surface>
         )}
       </Section>

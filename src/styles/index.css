@@ -551,7 +551,7 @@
 [data-installed-pwa="true"] .boros-account-tabs { scroll-snap-type: x proximity; }
 [data-installed-pwa="true"] .boros-account-tabs button { scroll-snap-align: start; }
 
-/* Installed PWA & compact mobile typography across all calculator and card sections. */
+/* Installed PWA & compact mobile typography and table protection across the entire app. */
 @media (max-width: 639px) {
   .darino-surface {
     padding: 14px;
@@ -565,6 +565,39 @@
   .persian-amount > span {
     font-size: 0.72em;
     line-height: 1.1;
+  }
+  .sim-table thead th,
+  .data-table thead th {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.6875rem;
+  }
+  .sim-table tbody td,
+  .data-table tbody td,
+  .data-table tbody th {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.75rem;
+  }
+  .overflow-x-auto,
+  .overflow-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+  .overflow-x-auto > table:has(tr > :nth-child(4)):not(.cost-table),
+  .overflow-auto > table:has(tr > :nth-child(4)):not(.cost-table) {
+    min-width: 30rem;
+  }
+  .overflow-x-auto > table:has(tr > :nth-child(6)):not(.cost-table),
+  .overflow-auto > table:has(tr > :nth-child(6)):not(.cost-table) {
+    min-width: 38rem;
+  }
+  .overflow-x-auto > table.table-fixed,
+  .overflow-auto > table.table-fixed {
+    table-layout: auto;
+  }
+  .overflow-x-auto > table th,
+  .overflow-x-auto > table td,
+  .overflow-auto > table th,
+  .overflow-auto > table td {
+    padding-inline: 0.5rem;
   }
 }
 @media (display-mode: standalone) {

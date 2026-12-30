@@ -41,7 +41,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
       <dt className="truncate text-2xs text-muted">{label}</dt>
-      <dd className="mt-0.5 whitespace-nowrap text-sm font-bold text-ink [&_.persian-amount]:flex-nowrap">{children}</dd>
+      <dd className="mt-0.5 whitespace-nowrap text-xs sm:text-sm font-bold text-ink [&_.persian-amount]:flex-nowrap">{children}</dd>
     </div>
   );
 }

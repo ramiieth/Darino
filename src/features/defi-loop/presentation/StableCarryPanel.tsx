@@ -168,69 +168,71 @@ export function StableCarryPanel() {
         <EmptyState message="داده‌ای دریافت نشد" hint="ارتباط با DeFiLlama برقرار نشد یا بازاری با این شرایط نیست." />
       ) : (
         <Surface className="overflow-hidden">
-          <table className="data-table">
-            <caption className="sr-only">بازارهای درآمد استیبل</caption>
-            <thead>
-              <tr>
-                <th scope="col" className="!ps-4 md:!ps-5">بازار</th>
-                <th scope="col" className="col-num hidden sm:table-cell">بازده وثیقه</th>
-                <th scope="col" className="col-num hidden sm:table-cell">نرخ وام</th>
-                <th scope="col" className="col-num">Net APY</th>
-                <th scope="col" className="col-num hidden md:table-cell">اختلاف</th>
-                <th scope="col" className="col-num !pe-4 md:!pe-5">نقدینگی</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.slice(0, limit).map(({ m, r }) => {
-                const days = daysToMaturity(m.maturity);
-                const active = m.id === selectedId;
-                return (
-                  <tr
-                    key={m.id}
-                    onClick={() => setSelectedId(active ? null : m.id)}
-                    className={cn('cursor-pointer', active && 'bg-accent-soft')}
-                    aria-selected={active}
-                  >
-                    <td className="!ps-4 md:!ps-5">
-                      <button type="button" className="min-w-0 text-start" onClick={(e) => { e.stopPropagation(); setSelectedId(active ? null : m.id); }}>
-                        <p className="font-semibold text-ink">
-                          <bdi dir="ltr">{m.collateral} → {m.debt}</bdi>
-                        </p>
-                        <p className="text-xs text-muted">
-                          <bdi dir="ltr">{m.project} · {m.chain}{m.market ? ` · ${m.market}` : ''}</bdi>
-                        </p>
-                        <span className="mt-1 flex flex-wrap gap-1">
-                          {days !== null && (
-                            <Badge tone={days <= NEAR_MATURITY_DAYS ? 'warn' : 'neutral'}>{toFaDigits(days)} روز تا سررسید</Badge>
-                          )}
-                          {(m.utilization ?? 0) >= HIGH_UTILIZATION && <Badge tone="warn">ظرفیت پر</Badge>}
-                          {m.collateralYield === null && <Badge tone="neutral">بازده نامعلوم</Badge>}
+          <div className="overflow-x-auto">
+            <table className="data-table">
+              <caption className="sr-only">بازارهای درآمد استیبل</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="!ps-4 md:!ps-5">بازار</th>
+                  <th scope="col" className="col-num hidden sm:table-cell">بازده وثیقه</th>
+                  <th scope="col" className="col-num hidden sm:table-cell">نرخ وام</th>
+                  <th scope="col" className="col-num">Net APY</th>
+                  <th scope="col" className="col-num hidden md:table-cell">اختلاف</th>
+                  <th scope="col" className="col-num !pe-4 md:!pe-5">نقدینگی</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.slice(0, limit).map(({ m, r }) => {
+                  const days = daysToMaturity(m.maturity);
+                  const active = m.id === selectedId;
+                  return (
+                    <tr
+                      key={m.id}
+                      onClick={() => setSelectedId(active ? null : m.id)}
+                      className={cn('cursor-pointer', active && 'bg-accent-soft')}
+                      aria-selected={active}
+                    >
+                      <td className="!ps-4 md:!ps-5">
+                        <button type="button" className="min-w-0 text-start" onClick={(e) => { e.stopPropagation(); setSelectedId(active ? null : m.id); }}>
+                          <p className="font-semibold text-ink">
+                            <bdi dir="ltr">{m.collateral} → {m.debt}</bdi>
+                          </p>
+                          <p className="text-xs text-muted">
+                            <bdi dir="ltr">{m.project} · {m.chain}{m.market ? ` · ${m.market}` : ''}</bdi>
+                          </p>
+                          <span className="mt-1 flex flex-wrap gap-1">
+                            {days !== null && (
+                              <Badge tone={days <= NEAR_MATURITY_DAYS ? 'warn' : 'neutral'}>{toFaDigits(days)} روز تا سررسید</Badge>
+                            )}
+                            {(m.utilization ?? 0) >= HIGH_UTILIZATION && <Badge tone="warn">ظرفیت پر</Badge>}
+                            {m.collateralYield === null && <Badge tone="neutral">بازده نامعلوم</Badge>}
+                          </span>
+                        </button>
+                      </td>
+                      <td className="col-num hidden sm:table-cell">
+                        <PercentValue value={m.collateralYield} signed={false} tone="none" />
+                      </td>
+                      <td className="col-num hidden sm:table-cell">
+                        <PercentValue value={m.borrowRate} signed={false} tone="none" />
+                      </td>
+                      <td className="col-num font-semibold">
+                        <PercentValue value={r.netApy} />
+                        <span className="block text-2xs font-normal text-muted num-ltr">
+                          {r.leverage === null ? '—' : `${toFaDigits(r.leverage.toFixed(2))}x`}
                         </span>
-                      </button>
-                    </td>
-                    <td className="col-num hidden sm:table-cell">
-                      <PercentValue value={m.collateralYield} signed={false} tone="none" />
-                    </td>
-                    <td className="col-num hidden sm:table-cell">
-                      <PercentValue value={m.borrowRate} signed={false} tone="none" />
-                    </td>
-                    <td className="col-num font-semibold">
-                      <PercentValue value={r.netApy} />
-                      <span className="block text-2xs font-normal text-muted num-ltr">
-                        {r.leverage === null ? '—' : `${toFaDigits(r.leverage.toFixed(2))}x`}
-                      </span>
-                    </td>
-                    <td className="col-num hidden md:table-cell">
-                      <PercentValue value={r.spread} />
-                    </td>
-                    <td className="col-num !pe-4 text-muted md:!pe-5">
-                      <MoneyValue value={m.liquidityUsd} compact />
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      </td>
+                      <td className="col-num hidden md:table-cell">
+                        <PercentValue value={r.spread} />
+                      </td>
+                      <td className="col-num !pe-4 text-muted md:!pe-5">
+                        <MoneyValue value={m.liquidityUsd} compact />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
           {rows.length > limit && (
             <div className="border-t border-divider p-3 text-center">
               <Button variant="ghost" size="sm" onClick={() => setLimit((l) => l + PAGE)}>
