@@ -1,10 +1,8 @@
 /**
  * کارت جمع‌بندی نهایی وضعیت اقتصادی کسب‌وکار (نسخه وب و PWA)
- * - نمایش دو وضعیت مستقل: وضعیت فعالیت جاری + وضعیت مقایسه سرمایه اولیه با دلار و طلا
- * - پاسخ سریع به ۱۰ سؤال کلیدی با حاشیه سفید ظریف و بدون سرریز در نمایشگرهای کوچک
- * - توضیح خودکار و پویا به زبان ساده بر اساس داده‌های واقعی کاربر
+ * چیدمان خلوت، عناوین کوتاه بدون سرریز از کادر و نمایش شفاف سه سطح سربه‌سر.
  */
-import { AlertTriangle, CheckCircle2, Info, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Badge } from '@/shared/components/ui/Badge';
 import { toFaDigits } from '@/shared/utils/formatters';
 import { cn } from '@/shared/lib/cn';
@@ -24,15 +22,15 @@ function TomanInline({
   const abs = toFaDigits(Math.abs(r).toLocaleString('en-US'));
   const prefix = signed ? (r > 0 ? '+' : r < 0 ? '-' : '') : r < 0 ? '-' : '';
   return (
-    <span dir="rtl" className={cn('inline-flex items-baseline gap-0.5 whitespace-nowrap tabular-nums', className)}>
+    <span dir="rtl" className={cn('inline-flex max-w-full flex-wrap items-baseline gap-1 tabular-nums', className)}>
       <bdi dir="ltr" className="num-ltr">{prefix}{abs}</bdi>
-      <span className="text-[0.72em] font-medium opacity-75">تومان</span>
+      <span className="text-[0.76em] font-medium opacity-75">تومان</span>
     </span>
   );
 }
 
-const HAIRLINE =
-  'rounded-2xl border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70';
+const CARD_CLASS =
+  'overflow-hidden rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80';
 
 export function ExecutiveVerdictCard({
   summary,
@@ -50,82 +48,84 @@ export function ExecutiveVerdictCard({
           ? 'loss'
           : 'warn';
 
+  const kpis = [
+    {
+      title: 'سربه‌سر نقدی',
+      monthly: summary.cashBreakEvenMonthly,
+      daily: summary.cashBreakEvenDaily,
+      accent: false
+    },
+    {
+      title: 'سربه‌سر حسابداری',
+      monthly: summary.accountingBreakEvenMonthly,
+      daily: summary.accountingBreakEvenDaily,
+      accent: false
+    },
+    {
+      title: 'سربه‌سر اقتصادی',
+      monthly: summary.economicBreakEvenMonthly,
+      daily: summary.economicBreakEvenDaily,
+      accent: true
+    }
+  ];
+
+  const extraNeeded = summary.extraMonthlyNeededForEconomicBE ?? 0;
+
   return (
-    <section className={cn('overflow-hidden', HAIRLINE)} aria-label="وضعیت فعلی کسب‌وکار">
-      <div className="h-[2px] w-full bg-gradient-to-l from-accent/90 via-accent/45 to-emerald-400/50" aria-hidden />
-      <div className="space-y-3 p-3 sm:p-4">
-        {/* سربرگ و دو وضعیت مستقل */}
+    <section className={CARD_CLASS} aria-label="وضعیت فعلی کسب‌وکار">
+      <div className="h-[3px] w-full bg-gradient-to-l from-accent via-accent/60 to-gain/60" aria-hidden />
+      <div className="space-y-3.5 p-3.5 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <h2 className="flex items-center gap-1.5 text-xs font-extrabold text-ink sm:text-sm">
+            <h2 className="flex items-center gap-2 text-sm font-extrabold text-ink sm:text-base">
               <ShieldCheck className="h-4 w-4 shrink-0 text-accent" aria-hidden />
-              وضعیت فعلی کسب‌وکار؛ سود می‌کنید یا ضرر؟
+              <span className="min-w-0 break-words">وضعیت فعلی کسب‌وکار</span>
             </h2>
-            <p className="mt-0.5 text-2xs text-muted sm:text-2xs">
-              بر اساس فروش فعلی: <TomanInline value={actualMonthlySales} className="font-bold text-ink" /> در ماه
+            <p className="mt-0.5 text-xs text-muted">
+              فروش فعلی: <TomanInline value={actualMonthlySales} className="font-bold text-ink" /> در ماه
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Badge tone={statusTone} className="text-2xs">
-              {statusTone === 'gain' ? (
-                <CheckCircle2 className="h-3 w-3" aria-hidden />
-              ) : (
-                <AlertTriangle className="h-3 w-3" aria-hidden />
-              )}
-              {summary.operatingStatusLabel}
-            </Badge>
-          </div>
+          <Badge tone={statusTone} className="shrink-0">
+            {statusTone === 'gain' ? (
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
+            ) : (
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
+            )}
+            {summary.operatingStatusLabel}
+          </Badge>
         </div>
 
-        {/* سه سطح سربه‌سر + افزایش لازم در یک نگاه */}
-        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2">
-          <div className="min-w-0 rounded-xl border border-white/75 bg-white/50 p-2 dark:border-white/10 dark:bg-surface-2/30 sm:p-2.5">
-            <p className="text-2xs font-semibold text-muted sm:text-2xs">سربه‌سر نقدی (بقا)</p>
-            <p className="mt-0.5 text-xs font-extrabold text-ink sm:text-xs">
-              <TomanInline value={summary.cashBreakEvenMonthly} />
-            </p>
-            <p className="text-2xs text-subtle sm:text-2xs">
-              روزانه: <TomanInline value={summary.cashBreakEvenDaily} />
-            </p>
-          </div>
-
-          <div className="min-w-0 rounded-xl border border-white/75 bg-white/50 p-2 dark:border-white/10 dark:bg-surface-2/30 sm:p-2.5">
-            <p className="text-2xs font-semibold text-muted sm:text-2xs">سربه‌سر حسابداری</p>
-            <p className="mt-0.5 text-xs font-extrabold text-ink sm:text-xs">
-              <TomanInline value={summary.accountingBreakEvenMonthly} />
-            </p>
-            <p className="text-2xs text-subtle sm:text-2xs">
-              روزانه: <TomanInline value={summary.accountingBreakEvenDaily} />
-            </p>
-          </div>
-
-          <div className="min-w-0 rounded-xl border border-white/75 bg-white/50 p-2 dark:border-white/10 dark:bg-surface-2/30 sm:p-2.5">
-            <p className="text-2xs font-semibold text-muted sm:text-2xs">سربه‌سر اقتصادی</p>
-            <p className="mt-0.5 text-xs font-extrabold text-ink sm:text-xs">
-              <TomanInline value={summary.economicBreakEvenMonthly} />
-            </p>
-            <p className="text-2xs text-subtle sm:text-2xs">
-              روزانه: <TomanInline value={summary.economicBreakEvenDaily} />
-            </p>
-          </div>
-
-          <div className="min-w-0 rounded-xl border border-accent/25 bg-accent/[0.04] p-2 sm:p-2.5">
-            <p className="text-2xs font-bold text-accent sm:text-2xs">افزایش لازم تا اقتصادی</p>
-            <p
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {kpis.map((item) => (
+            <div
+              key={item.title}
               className={cn(
-                'mt-0.5 text-xs font-extrabold sm:text-xs',
-                (summary.extraMonthlyNeededForEconomicBE ?? 0) > 0 ? 'text-negative' : 'text-positive'
+                'min-w-0 overflow-hidden rounded-xl border p-3',
+                item.accent
+                  ? 'border-accent/35 bg-accent/[0.05]'
+                  : 'border-divider/70 bg-surface-2/40'
               )}
             >
-              {(summary.extraMonthlyNeededForEconomicBE ?? 0) > 0 ? (
-                <TomanInline value={summary.extraMonthlyNeededForEconomicBE} />
-              ) : (
-                'پوشش داده شده'
-              )}
+              <p className={cn('text-xs font-bold leading-snug', item.accent ? 'text-accent' : 'text-muted')}>
+                {item.title}
+              </p>
+              <p className="mt-1.5 text-sm font-extrabold text-ink">
+                <TomanInline value={item.monthly} />
+              </p>
+              <p className="mt-1 text-2xs text-muted">
+                روزانه: <TomanInline value={item.daily} className="font-semibold text-ink/85" />
+              </p>
+            </div>
+          ))}
+
+          <div className="min-w-0 overflow-hidden rounded-xl border border-divider/70 bg-surface-2/40 p-3">
+            <p className="text-xs font-bold leading-snug text-muted">فاصله تا سود اقتصادی</p>
+            <p className={cn('mt-1.5 text-sm font-extrabold', extraNeeded > 0 ? 'text-negative' : 'text-positive')}>
+              {extraNeeded > 0 ? <TomanInline value={extraNeeded} /> : 'پوشش داده شده'}
             </p>
-            <p className="text-2xs text-subtle sm:text-2xs">
+            <p className="mt-1 text-2xs text-muted">
               {(summary.extraDailyNeededForEconomicBE ?? 0) > 0 ? (
-                <>روزانه: <TomanInline value={summary.extraDailyNeededForEconomicBE} /></>
+                <>روزانه: <TomanInline value={summary.extraDailyNeededForEconomicBE} className="font-semibold text-ink/85" /></>
               ) : (
                 'در محدوده سود اقتصادی'
               )}
@@ -133,61 +133,10 @@ export function ExecutiveVerdictCard({
           </div>
         </div>
 
-        {/* مقایسه سرمایه اولیه با دلار و طلا (در صورت وجود) */}
-        {summary.totalStartupCapital !== null && (
-          <div className="grid grid-cols-2 gap-1.5 border-t border-white/70 pt-2.5 dark:border-white/10 sm:grid-cols-4 sm:gap-2">
-            <div className="min-w-0 text-2xs">
-              <span className="block text-muted">کل سرمایه اولیه</span>
-              <TomanInline value={summary.totalStartupCapital} className="font-bold text-ink" />
-            </div>
-            <div className="min-w-0 text-2xs">
-              <span className="block text-muted">قابل بازیابی (خالص)</span>
-              <TomanInline value={summary.netRecoverableValue} className="font-bold text-positive" />
-            </div>
-            <div className="min-w-0 text-2xs">
-              <span className="block text-muted">غیرقابل‌بازیابی / بدهی</span>
-              <span className="flex flex-wrap gap-x-1.5 font-bold text-negative">
-                <TomanInline value={summary.sunkCostsTotal} />
-              </span>
-            </div>
-            <div className="min-w-0 text-2xs">
-              <span className="block text-muted">{summary.capitalComparisonTitle.includes('بازده') ? 'بازده تجمعی' : 'نسبت به دلار/طلا'}</span>
-              <span className="font-bold text-ink">{summary.capitalStatusLabel}</span>
-            </div>
-          </div>
-        )}
-
-        {/* نتیجه‌گیری خودکار به زبان ساده */}
-        {summary.narrativeLines.length > 0 && (
-          <div className="space-y-1 rounded-xl border border-white/75 bg-white/45 px-2.5 py-2 text-xs leading-5 text-ink/90 dark:border-white/10 dark:bg-surface-2/30 sm:px-3 sm:text-xs">
-            {summary.narrativeLines.map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
-          </div>
-        )}
-
-        {/* گزارش ممیزی خودکار دوباره‌شماری و کمبود داده */}
-        {summary.auditItems.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {summary.auditItems.map((item) => (
-              <span
-                key={item.code}
-                className={cn(
-                  'inline-flex items-center gap-1 rounded-lg px-2 py-1 text-2xs',
-                  item.severity === 'warn'
-                    ? 'bg-amber-500/10 text-amber-800 dark:text-amber-300'
-                    : 'bg-surface-2/80 text-muted'
-                )}
-              >
-                {item.severity === 'warn' ? (
-                  <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden />
-                ) : (
-                  <Info className="h-3 w-3 shrink-0" aria-hidden />
-                )}
-                <span>{item.message}</span>
-              </span>
-            ))}
-          </div>
+        {summary.narrativeLines[0] && (
+          <p className="rounded-xl border border-divider/60 bg-surface-2/35 px-3 py-2 text-xs leading-6 text-ink/90">
+            {summary.narrativeLines[0]}
+          </p>
         )}
       </div>
     </section>

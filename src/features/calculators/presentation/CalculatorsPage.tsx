@@ -264,50 +264,60 @@ export function CalculatorsPage() {
           )}
         </div>
 
-        {/* تب ۸: کسب‌وکار (۱: سربه‌سر بقا | ۲: سود واقعی و قیمت‌گذاری | ۳: فروش قسطی و اعتباری | ۴: دفتر نسیه و چک) */}
+        {/* تب ۸: کسب‌وکار */}
         <div {...panel('shop')} className={cn(tab !== 'shop' && 'hidden', 'space-y-4')}>
           {opened.shop && (
             <>
-              <div className="space-y-2">
-                <div className="overflow-x-auto pb-1 no-scrollbar">
-                  <SegmentedControl<BusinessMode>
-                    label="گام‌های تحلیل کسب‌وکار"
-                    size="sm"
-                    value={businessMode}
-                    onChange={setBusinessMode}
-                    options={[
-                      { value: 'breakeven', label: '۱. فروش سربه‌سر و بقا' },
-                      { value: 'sales-profit', label: '۲. سود واقعی و قیمت‌گذاری' },
-                      { value: 'installment', label: '۳. فروش قسطی و اعتباری' },
-                      { value: 'credit-ledger', label: '۴. دفتر نسیه و چک' },
-                      { value: 'snapp-pay', label: '۵. قیمت اسنپ‌پی' },
-                      { value: 'seller-costing', label: '۶. بهای تمام‌شده فروشنده' },
-                      { value: 'gold-pricing', label: '۷. محاسبه قیمت طلا' },
-                      { value: 'product-price-update', label: '۸. به‌روزرسانی قیمت' },
-                      { value: 'manufacturer-costing', label: '۹. بهای تمام‌شده تولید' }
-                    ]}
-                  />
+              <Surface className="rounded-2xl border border-white/80 bg-card/85 p-2.5 shadow-[0_1px_10px_rgba(15,23,42,0.03)] dark:border-white/10 sm:p-3">
+                <div
+                  className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2"
+                  role="tablist"
+                  aria-label="ابزارهای کسب‌وکار"
+                >
+                  {(
+                    [
+                      { value: 'breakeven', label: 'سربه‌سر و بقا' },
+                      { value: 'sales-profit', label: 'سود و قیمت‌گذاری' },
+                      { value: 'installment', label: 'فروش قسطی' },
+                      { value: 'credit-ledger', label: 'دفتر نسیه و چک' },
+                      { value: 'snapp-pay', label: 'قیمت اسنپ‌پی' },
+                      { value: 'seller-costing', label: 'بهای فروشنده' },
+                      { value: 'gold-pricing', label: 'محاسبه قیمت طلا' },
+                      { value: 'product-price-update', label: 'تغییر لیست قیمت' },
+                      { value: 'manufacturer-costing', label: 'بهای تولید (BOM)' }
+                    ] as { value: BusinessMode; label: string }[]
+                  ).map((item, idx) => {
+                    const active = businessMode === item.value;
+                    return (
+                      <button
+                        key={item.value}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setBusinessMode(item.value)}
+                        className={cn(
+                          'flex min-h-[42px] min-w-0 items-center gap-2 rounded-xl border px-2.5 py-2 text-start transition-all duration-150 sm:px-3',
+                          active
+                            ? 'border-accent/50 bg-accent/[0.08] text-accent shadow-sm'
+                            : 'border-divider/70 bg-card text-ink/85 hover:border-divider-strong hover:bg-surface-2/60'
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-2xs font-extrabold tabular-nums',
+                            active ? 'bg-accent text-on-accent' : 'bg-surface-2 text-muted'
+                          )}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span className="min-w-0 flex-1 break-words text-xs font-bold leading-snug">
+                          {item.label}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
-                <p className="text-xs leading-5 text-muted">
-                  {businessMode === 'breakeven'
-                    ? 'قبل از شروع کار: چقدر باید بفروشم تا فقط هزینه‌ها و افت ارزش پول پیش جبران شود؟'
-                    : businessMode === 'sales-profit'
-                      ? 'بعد از برآورد فروش و هزینه‌ها: سود واقعی ماهانه و قیمت نقدی پیشنهادی هر کالا چقدر باشد؟'
-                      : businessMode === 'installment'
-                        ? 'برای فروش قسطی: با حساب تورم و تأخیر واریز، مبلغ هر قسط و قیمت اعتباری چقدر شود؟'
-                        : businessMode === 'credit-ledger'
-                          ? 'بعد از فروش نسیه: پیگیری طلب‌ها، چک‌های سررسیدشده و ضرر افت ارزش پول در زمان انتظار.'
-                          : businessMode === 'snapp-pay'
-                            ? 'برای فروش با اسنپ‌پی: قیمت پیشنهادی هر کالا با حساب کارمزد، مدت ماندن در انبار و تأخیر تسویه.'
-                            : businessMode === 'seller-costing'
-                              ? 'برای فروشنده: هزینه واقعی هر عدد کالا (با حمل و برگشتی) و هزینه کل کالاهای فروخته‌شده (COGS).'
-                              : businessMode === 'gold-pricing'
-                                ? 'برای طلافروشی و خرید طلا: محاسبه دقیق قیمت طلای نو، دست‌دوم و آب‌شده بر اساس نرخ ۱۸ عیار.'
-                                : businessMode === 'product-price-update'
-                                  ? 'برای تغییر لیست قیمت: اعمال تغییرات درصدی و مبلغی به ترتیب تاریخ روی قیمت خرید و قیمت فروش.'
-                                  : 'برای تولیدکننده: محاسبه هزینه ساخت هر محصول (BOM)، دستمزد و سهم هزینه‌های ثابت کارگاه (سربار).'}
-                </p>
-              </div>
+              </Surface>
               <div {...hide(businessMode === 'breakeven')}>
                 <ShopBreakEvenCalculator incoming={breakEvenHandoff} />
               </div>
