@@ -112,20 +112,24 @@ interface FamilyFundStore {
 /** ذخیرهٔ غیرمسدودکننده روی سرور تا PWA حتی در حالت آفلاین هم سریع کار کند */
 async function postFamilyFund(
   body: { action: 'save'; payload: FamilyFundData } | { action: 'reset' }
-): Promise<{ status: SyncStatus; updatedAt?: number }> {
+): Promise<{ status: SyncStatus; updatedAt?: number; error?: string }> {
   try {
     const res = await fetch('/api/familyFund', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        accept: 'application/json',
+        'x-darino-csrf': '1'
+      },
       credentials: 'include',
       body: JSON.stringify(body)
     });
-    if (res.status === 401) return { status: 'unauth' };
-    if (!res.ok) return { status: 'error' };
-    const json = (await res.json()) as { ok?: boolean; configured?: boolean; updatedAt?: number };
+    if (res.status === 401) return { status: 'unauth', error: 'unauthenticated' };
+    if (!res.ok) return { status: 'error', error: `HTTP ${res.status}` };
+    const json = (await res.json()) as { ok?: boolean; configured?: boolean; updatedAt?: number; error?: string };
     if (json.configured === false) return { status: 'offline' };
     if (json.ok) return { status: 'synced', updatedAt: json.updatedAt };
-    return { status: 'error' };
+    return { status: 'error', error: json.error ?? 'save_failed' };
   } catch {
     return { status: 'offline' };
   }
@@ -155,7 +159,13 @@ export const useFamilyFundStore = create<FamilyFundStore>()(
         syncFromServer: async () => {
           set({ syncStatus: 'syncing' });
           try {
-            const res = await fetch('/api/familyFund', { credentials: 'include' });
+            const res = await fetch('/api/familyFund', {
+              credentials: 'include',
+              headers: {
+                accept: 'application/json',
+                'x-darino-csrf': '1'
+              }
+            });
             if (res.status === 401) {
               set({ syncStatus: 'unauth' });
               return;
