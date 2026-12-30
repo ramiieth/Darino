@@ -78,17 +78,17 @@ export default {
         }
       },
       fontSize: {
-        /* Reference type scale (tuned for Vazirmatn FD Persian legibility on Web & PWA). */
-        '2xs': ['0.75rem', { lineHeight: '1.125rem' }], //     12/18 micro (badges, overlines) — floor
-        xs: ['0.8125rem', { lineHeight: '1.3rem' }], //        13/21 caption · helper · compact labels
-        sm: ['0.875rem', { lineHeight: '1.45rem' }], //        14/23 label · body-sm
-        base: ['1rem', { lineHeight: '1.75rem' }], //           16/28 body
-        lg: ['1.125rem', { lineHeight: '1.75rem' }], //         18/28 heading 3 · body large
-        xl: ['1.25rem', { lineHeight: '1.875rem' }], //         20/30 page title (mobile)
-        '2xl': ['1.5rem', { lineHeight: '2rem' }], //           24/32 figure
-        '3xl': ['1.875rem', { lineHeight: '2.5rem' }], //       30/40 heading 2
-        '4xl': ['2.25rem', { lineHeight: '2.875rem' }], //      36/46 hero figure
-        '5xl': ['3rem', { lineHeight: '3.875rem' }] //          48/62 display
+        /* Reference type scale (balanced for Vazirmatn FD on Web & iPhone PWA). */
+        '2xs': ['0.6875rem', { lineHeight: '1rem' }], //       11/16 micro (badges, overlines) — floor
+        xs: ['0.75rem', { lineHeight: '1.2rem' }], //          12/19 caption · helper · compact labels
+        sm: ['0.84375rem', { lineHeight: '1.375rem' }], //     13.5/22 label · body-sm
+        base: ['0.9375rem', { lineHeight: '1.625rem' }], //    15/26 body
+        lg: ['1.0625rem', { lineHeight: '1.625rem' }], //      17/26 heading 3 · body large
+        xl: ['1.25rem', { lineHeight: '1.875rem' }], //        20/30 page title (mobile)
+        '2xl': ['1.5rem', { lineHeight: '2rem' }], //          24/32 figure
+        '3xl': ['1.875rem', { lineHeight: '2.5rem' }], //      30/40 heading 2
+        '4xl': ['2.25rem', { lineHeight: '2.875rem' }], //     36/46 hero figure
+        '5xl': ['3rem', { lineHeight: '3.875rem' }] //         48/62 display
       },
       borderRadius: {
         /* Reference radii: 8 controls/chips · 12 buttons/inputs · 16 cards · 24 panels */

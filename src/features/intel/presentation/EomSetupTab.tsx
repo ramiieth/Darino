@@ -647,29 +647,31 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
 
           {/* نوار اتصال مستقیم به موجودی این ارز + میانگین خرید فعلی + نقدینگی آزاد کیف پول */}
           <div className="rounded-card border border-divider bg-card/85 p-3 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Wallet className="h-4 w-4 text-accent" aria-hidden />
-                <span className="text-xs font-extrabold text-ink">
-                  وضعیت {selectedAsset.symbolDisplay} در کیف پول شما
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center justify-between gap-2 sm:justify-start">
+                <span className="flex items-center gap-1.5 text-xs font-extrabold text-ink">
+                  <Wallet className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
+                  <span>وضعیت {selectedAsset.symbolDisplay} در کیف پول</span>
                 </span>
                 {walletPos.hasHolding ? (
-                  <Badge tone="gain">متصل به کیف پول</Badge>
+                  <Badge tone="gain" className="shrink-0 whitespace-nowrap">متصل به کیف پول</Badge>
                 ) : (
-                  <Badge tone="neutral">خرید جدید / بدون موجودی</Badge>
+                  <Badge tone="neutral" className="shrink-0 whitespace-nowrap">بدون موجودی</Badge>
                 )}
               </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 {walletPos.stableCashUsd >= 10 && (
                   <Button
                     size="sm"
                     variant="outline"
+                    className="w-full justify-center sm:w-auto"
                     onClick={() => {
                       setCapitalEditedByUser(true);
                       setCapitalStr(String(Math.round(walletPos.stableCashUsd)));
                     }}
                   >
-                    تخصیص نقدینگی آزاد (<MoneyValue value={walletPos.stableCashUsd} />)
+                    <span>تخصیص نقد آزاد:</span>
+                    <MoneyValue value={walletPos.stableCashUsd} />
                   </Button>
                 )}
                 {capitalEditedByUser && walletSuggestion.detectedBalanceUsd > 0 && (
@@ -689,7 +691,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
 
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               <div className="rounded-control bg-surface-2/60 px-2.5 py-2">
-                <p className="text-2xs text-muted">موجودی فعلی این ارز</p>
+                <p className="text-2xs text-muted">موجودی فعلی</p>
                 <p className="mt-0.5 text-xs font-extrabold text-ink">
                   {effectiveQty > 0 ? (
                     <>
@@ -704,7 +706,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                 </p>
               </div>
               <div className="rounded-control bg-surface-2/60 px-2.5 py-2">
-                <p className="text-2xs text-muted">میانگین خرید فعلی شما</p>
+                <p className="text-2xs text-muted">میانگین خرید</p>
                 <p className="mt-0.5 text-xs font-extrabold text-ink">
                   {hasEffectivePosition ? (
                     <>
@@ -721,13 +723,13 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                 </p>
               </div>
               <div className="rounded-control bg-surface-2/60 px-2.5 py-2">
-                <p className="text-2xs text-muted">نقدینگی آزاد (استیبل‌کوین)</p>
+                <p className="text-2xs text-muted">نقدینگی آزاد</p>
                 <p className="mt-0.5 text-xs font-extrabold text-ink">
                   {walletPos.stableCashUsd > 0 ? <MoneyValue value={walletPos.stableCashUsd} /> : '—'}
                 </p>
               </div>
               <div className="rounded-control bg-accent-soft/45 px-2.5 py-2">
-                <p className="text-2xs text-muted">میانگین جدید (پر شدن ۳ پله)</p>
+                <p className="text-2xs text-muted">میانگین جدید (۳ پله)</p>
                 <p className="mt-0.5 text-xs font-extrabold text-accent">
                   {fullFillPostAvg ? (
                     <>
@@ -1054,24 +1056,82 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
               </ul>
             </Surface>
 
-            {/* باکس ۲: خروج پایان ماه + جدول سناریوی پر شدن پله‌ها با ستون «میانگین جدید شما» */}
-            <Surface className="border-s-4 border-s-amber-500 p-4 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-xs font-extrabold text-amber-700 dark:text-amber-300">
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
-                  تأثیر روی میانگین خرید و سود پایان ماه ({dcaPlan.exitDateIso})
-                </span>
-                <Badge tone="gain">برد {toFaDigits(dcaPlan.boostedWinRatePct)}٪</Badge>
+            {/* باکس ۲: خروج پایان ماه + سناریوهای پر شدن پله‌ها (کارت در موبایل/PWA و جدول در دسکتاپ) */}
+            <Surface className="border-s-4 border-s-amber-500 p-3.5 sm:p-4 space-y-3">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <span className="flex items-center gap-1.5 text-xs font-extrabold text-amber-700 dark:text-amber-300">
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
+                    <span>تأثیر روی میانگین و سود پایان ماه</span>
+                  </span>
+                  <p className="mt-0.5 text-2xs text-muted" dir="ltr">
+                    خروج: {dcaPlan.exitDateIso}
+                  </p>
+                </div>
+                <Badge tone="gain" className="shrink-0 whitespace-nowrap">برد {toFaDigits(dcaPlan.boostedWinRatePct)}٪</Badge>
               </div>
 
-              <div className="overflow-x-auto rounded-field border border-divider/70 bg-surface-2/40 p-2">
+              {/* نمای موبایل / PWA: کارت‌های منظم بدون برخورد ستون‌ها */}
+              <div className="space-y-2 md:hidden">
+                {dcaPlan.scenarios.map((sc) => {
+                  const postAvg = hasEffectivePosition
+                    ? computePostDcaAverage({
+                        existingQty: effectiveQty,
+                        existingAvgCost: effectiveAvgCost,
+                        addedCapitalUsd: sc.deployedCapitalUsd,
+                        addedAveragePrice: sc.averageEntryPrice
+                      })
+                    : null;
+                  return (
+                    <div
+                      key={sc.filledStepsCount}
+                      className="rounded-field border border-divider/70 bg-surface-2/45 p-2.5 space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-extrabold text-ink">{toFaDigits(sc.labelFa)}</span>
+                        <span className="shrink-0 whitespace-nowrap rounded-full bg-emerald-500/12 px-2 py-0.5 text-2xs font-extrabold text-positive">
+                          <MoneyValue value={sc.expectedNetProfitUsd} /> ({toFaDigits(sc.expectedNetReturnPct)}٪)
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-1.5 text-xs">
+                        <div>
+                          <span className="block text-2xs text-muted">ورود جدید</span>
+                          <span className="font-bold text-ink whitespace-nowrap">
+                            <MoneyValue value={sc.deployedCapitalUsd} />
+                          </span>
+                        </div>
+                        <div className="text-end">
+                          <span className="block text-2xs text-muted">
+                            {hasEffectivePosition ? 'میانگین جدید شما' : 'میانگین خرید'}
+                          </span>
+                          <span className="font-bold text-ink whitespace-nowrap">
+                            {postAvg ? (
+                              <>
+                                {fmtPriceSmart(postAvg.newAvgCost)} دلار{' '}
+                                <span className={cn('text-2xs', postAvg.deltaPct <= 0 ? 'text-positive' : 'text-muted')}>
+                                  ({fmtPct(postAvg.deltaPct, 1)})
+                                </span>
+                              </>
+                            ) : (
+                              <>{fmtPriceSmart(sc.averageEntryPrice)} دلار</>
+                            )}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* نمای دسکتاپ: جدول ۴ ستونه تراز */}
+              <div className="hidden overflow-x-auto rounded-field border border-divider/70 bg-surface-2/40 p-2 md:block">
                 <table className="w-full text-right text-xs">
                   <thead>
                     <tr className="border-b border-divider text-muted">
-                      <th className="pb-1.5">سناریو</th>
-                      <th className="pb-1.5">ورود جدید</th>
-                      <th className="pb-1.5">{hasEffectivePosition ? 'میانگین جدید شما' : 'میانگین خرید'}</th>
-                      <th className="pb-1.5">سود تخمینی</th>
+                      <th className="pb-1.5 pe-2">سناریو</th>
+                      <th className="pb-1.5 px-2 whitespace-nowrap">ورود جدید</th>
+                      <th className="pb-1.5 px-2 whitespace-nowrap">{hasEffectivePosition ? 'میانگین جدید شما' : 'میانگین خرید'}</th>
+                      <th className="pb-1.5 ps-2 whitespace-nowrap">سود تخمینی</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-divider/50">
@@ -1086,11 +1146,11 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                         : null;
                       return (
                         <tr key={sc.filledStepsCount}>
-                          <td className="py-1.5 font-bold text-ink">{toFaDigits(sc.labelFa)}</td>
-                          <td className="py-1.5 font-bold text-ink">
+                          <td className="py-1.5 pe-2 font-bold text-ink">{toFaDigits(sc.labelFa)}</td>
+                          <td className="py-1.5 px-2 font-bold text-ink whitespace-nowrap">
                             <MoneyValue value={sc.deployedCapitalUsd} />
                           </td>
-                          <td className="py-1.5 font-bold text-ink">
+                          <td className="py-1.5 px-2 font-bold text-ink whitespace-nowrap">
                             {postAvg ? (
                               <span>
                                 {fmtPriceSmart(postAvg.newAvgCost)} دلار{' '}
@@ -1102,7 +1162,7 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
                               <span>{fmtPriceSmart(sc.averageEntryPrice)} دلار</span>
                             )}
                           </td>
-                          <td className="py-1.5 font-extrabold text-positive">
+                          <td className="py-1.5 ps-2 font-extrabold text-positive whitespace-nowrap">
                             <MoneyValue value={sc.expectedNetProfitUsd} /> ({toFaDigits(sc.expectedNetReturnPct)}٪)
                           </td>
                         </tr>
@@ -1113,23 +1173,23 @@ export function EomSetupTab({ externalSymbol, embedded = false }: EomSetupTabPro
               </div>
 
               {mode !== 'holder-monthly-dca' && (
-                <div className="grid grid-cols-3 gap-2 text-xs">
-                  <div className="rounded-field bg-emerald-500/10 p-2">
-                    <p className="text-2xs text-muted">هدف خروج T-0</p>
-                    <p className="font-extrabold text-positive">{fmtPriceSmart(signalTicket.execution.targetPrice)} دلار</p>
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-center">
+                  <div className="rounded-field bg-emerald-500/10 px-2 py-2">
+                    <p className="text-2xs text-muted">هدف T-0</p>
+                    <p className="mt-0.5 whitespace-nowrap text-xs font-extrabold text-positive">{fmtPriceSmart(signalTicket.execution.targetPrice)} دلار</p>
                   </div>
-                  <div className="rounded-field bg-rose-500/10 p-2">
-                    <p className="text-2xs text-muted">حد ضرر اضطراری</p>
-                    <p className="font-extrabold text-negative">{fmtPriceSmart(signalTicket.execution.stopLossPrice)} دلار</p>
+                  <div className="rounded-field bg-rose-500/10 px-2 py-2">
+                    <p className="text-2xs text-muted">حد ضرر</p>
+                    <p className="mt-0.5 whitespace-nowrap text-xs font-extrabold text-negative">{fmtPriceSmart(signalTicket.execution.stopLossPrice)} دلار</p>
                   </div>
-                  <div className="rounded-field bg-surface-2/80 p-2">
+                  <div className="rounded-field bg-surface-2/80 px-2 py-2">
                     <p className="text-2xs text-muted">حداکثر ریسک</p>
-                    <p className="font-extrabold text-negative"><MoneyValue value={dcaPlan.worstCaseLossUsd} /></p>
+                    <p className="mt-0.5 whitespace-nowrap text-xs font-extrabold text-negative"><MoneyValue value={dcaPlan.worstCaseLossUsd} /></p>
                   </div>
                 </div>
               )}
 
-              <p className="rounded-field bg-amber-500/10 px-3 py-2 text-xs font-semibold leading-5 text-ink">
+              <p className="rounded-field bg-amber-500/10 px-3 py-2 text-2xs sm:text-xs font-semibold leading-5 text-ink">
                 {dcaPlan.warningFa}
               </p>
             </Surface>
