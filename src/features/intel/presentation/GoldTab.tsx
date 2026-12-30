@@ -420,12 +420,12 @@ export function GoldTab() {
               <GoldBullionEmblem size="md" className="shrink-0" />
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="whitespace-nowrap text-[11px] font-bold text-muted sm:text-xs">
+                  <span className="whitespace-nowrap text-xs font-bold text-muted sm:text-xs">
                     طلای ۱۸ عیار
                   </span>
                   <Badge
                     tone={!d ? 'neutral' : isOfflineCached ? 'warn' : isStale ? 'neutral' : 'gain'}
-                    className="px-1.5 py-0 text-[9.5px] sm:text-2xs"
+                    className="px-1.5 py-0 text-2xs"
                   >
                     {!d && q.isLoading
                       ? 'در حال دریافت...'
@@ -439,7 +439,7 @@ export function GoldTab() {
                   </Badge>
                 </div>
                 {d && (
-                  <p className="truncate text-[9.5px] text-subtle sm:text-2xs">
+                  <p className="truncate text-2xs text-subtle sm:text-2xs">
                     {d.bazaar ? 'TGJU و ۴ پلتفرم' : 'میانه پلتفرم‌ها'} · {fmtRelativeAge(d.fetchedAt)}
                   </p>
                 )}
@@ -451,7 +451,7 @@ export function GoldTab() {
               icon={<RefreshCw className="h-3 w-3" />}
               loading={q.isFetching}
               onClick={() => void q.refetch()}
-              className="h-7 shrink-0 border-white/80 bg-white/60 px-2 text-[10px] dark:border-white/10 dark:bg-card/60 sm:h-8 sm:px-2.5 sm:text-xs"
+              className="h-7 shrink-0 border-white/80 bg-white/60 px-2 text-2xs dark:border-white/10 dark:bg-card/60 sm:h-8 sm:px-2.5 sm:text-xs"
             >
               به‌روزرسانی
             </Button>
@@ -468,7 +468,7 @@ export function GoldTab() {
                 '—'
               )}
             </p>
-            <span className="whitespace-nowrap text-[10px] text-subtle sm:text-2xs">هر گرم</span>
+            <span className="whitespace-nowrap text-2xs text-subtle sm:text-2xs">هر گرم</span>
           </div>
 
           {/* نوار شاخص‌های ۷/۳۰/۶۰ روزه و اسنپ‌شات — تخت و ظریف بدون کاشی ضخیم */}
@@ -491,36 +491,36 @@ export function GoldTab() {
                       : 'border-white/70 bg-white/45 hover:bg-white/70 dark:border-white/10 dark:bg-surface-2/30'
                   )}
                 >
-                  <p className="whitespace-nowrap text-[9.5px] font-semibold text-muted sm:text-2xs">
+                  <p className="whitespace-nowrap text-2xs font-semibold text-muted sm:text-2xs">
                     {toFaDigits(h.days)} روز گذشته
                   </p>
                   {h.available ? (
                     <div className="mt-0.5 flex flex-col gap-0.5">
-                      <span className={cn('whitespace-nowrap text-[11px] font-extrabold sm:text-xs', up ? 'text-positive' : 'text-negative')}>
+                      <span className={cn('whitespace-nowrap text-xs font-extrabold sm:text-xs', up ? 'text-positive' : 'text-negative')}>
                         {fmtPct(h.changePct)}
                       </span>
                       <TomanInline
                         value={h.changeToman}
                         signed
-                        className="text-[9.5px] text-subtle sm:text-[10.5px]"
+                        className="text-2xs text-subtle sm:text-2xs"
                       />
                     </div>
                   ) : (
-                    <p className="mt-0.5 text-[9.5px] text-subtle">داده ناکافی</p>
+                    <p className="mt-0.5 text-2xs text-subtle">داده ناکافی</p>
                   )}
                 </button>
               );
             })}
 
             <div className="min-w-0 overflow-hidden rounded-xl border border-accent/25 bg-accent/[0.04] px-2 py-1.5 sm:px-2.5 sm:py-2">
-              <p className="truncate text-[9.5px] font-bold text-accent sm:text-2xs">
+              <p className="truncate text-2xs font-bold text-accent sm:text-2xs">
                 از اسنپ‌شات مرجع
               </p>
               {snapshotComparison ? (
                 <div className="mt-0.5 flex flex-col gap-0.5">
                   <span
                     className={cn(
-                      'whitespace-nowrap text-[11px] font-extrabold sm:text-xs',
+                      'whitespace-nowrap text-xs font-extrabold sm:text-xs',
                       snapshotComparison.changePct >= 0 ? 'text-positive' : 'text-negative'
                     )}
                   >
@@ -529,11 +529,11 @@ export function GoldTab() {
                   <TomanInline
                     value={snapshotComparison.diffToman}
                     signed
-                    className="text-[9.5px] text-subtle sm:text-[10.5px]"
+                    className="text-2xs text-subtle sm:text-2xs"
                   />
                 </div>
               ) : (
-                <p className="mt-0.5 text-[9.5px] text-subtle">—</p>
+                <p className="mt-0.5 text-2xs text-subtle">—</p>
               )}
             </div>
           </div>
@@ -571,10 +571,10 @@ export function GoldTab() {
                 {t.icon}
               </span>
               <span className="min-w-0 leading-tight">
-                <span className={cn('block whitespace-nowrap text-[10.5px] font-extrabold sm:text-xs', active ? 'text-ink' : 'text-ink/85')}>
+                <span className={cn('block whitespace-nowrap text-2xs font-extrabold sm:text-xs', active ? 'text-ink' : 'text-ink/85')}>
                   {t.label}
                 </span>
-                <span className="block truncate text-[9px] text-muted sm:text-2xs">{t.sub}</span>
+                <span className="block truncate text-2xs text-muted sm:text-2xs">{t.sub}</span>
               </span>
             </button>
           );
@@ -760,7 +760,7 @@ function MarketAndHistorySection({
         )}
 
         <div className="overflow-x-auto">
-          <table className="data-table w-full text-[10.5px] sm:text-xs">
+          <table className="data-table w-full text-2xs sm:text-xs">
             <thead>
               <tr>
                 <th>بازه زمانی</th>
@@ -871,21 +871,21 @@ function MarketAndHistorySection({
           <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/75 bg-white/45 p-2.5 dark:border-white/10 dark:bg-surface-2/30 sm:grid-cols-4 sm:gap-3 sm:p-3.5">
             <div className="min-w-0">
               <p className="truncate text-2xs text-muted">قیمت مرجع ({snapshotComparison.snapshot.dateLabelFa})</p>
-              <p className="mt-0.5 whitespace-nowrap text-[11px] font-bold leading-snug text-ink sm:text-xs">{fmtToman(snapshotComparison.snapshot.price18kToman)}</p>
+              <p className="mt-0.5 whitespace-nowrap text-xs font-bold leading-snug text-ink sm:text-xs">{fmtToman(snapshotComparison.snapshot.price18kToman)}</p>
             </div>
             <div className="min-w-0">
               <p className="truncate text-2xs text-muted">قیمت فعلی بازار</p>
-              <p className="mt-0.5 whitespace-nowrap text-[11px] font-bold leading-snug text-ink sm:text-xs">{fmtToman(snapshotComparison.currentPriceToman)}</p>
+              <p className="mt-0.5 whitespace-nowrap text-xs font-bold leading-snug text-ink sm:text-xs">{fmtToman(snapshotComparison.currentPriceToman)}</p>
             </div>
             <div className="min-w-0">
               <p className="truncate text-2xs text-muted">اختلاف قیمت با مرجع</p>
-              <p className={cn('mt-0.5 whitespace-nowrap text-[11px] font-bold leading-snug sm:text-xs', snapshotComparison.diffToman >= 0 ? 'text-positive' : 'text-negative')}>
+              <p className={cn('mt-0.5 whitespace-nowrap text-xs font-bold leading-snug sm:text-xs', snapshotComparison.diffToman >= 0 ? 'text-positive' : 'text-negative')}>
                 {fmtToman(snapshotComparison.diffToman, true)}
               </p>
             </div>
             <div className="min-w-0">
               <p className="truncate text-2xs text-muted">درصد رشد یا افت از مرجع</p>
-              <p className={cn('mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug sm:text-xs', snapshotComparison.changePct >= 0 ? 'text-positive' : 'text-negative')}>
+              <p className={cn('mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug sm:text-xs', snapshotComparison.changePct >= 0 ? 'text-positive' : 'text-negative')}>
                 {fmtPct(snapshotComparison.changePct)}
               </p>
             </div>
@@ -1268,13 +1268,13 @@ function OnlineGoldSection({
             <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4 sm:gap-3">
               <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-accent bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
                 <p className="truncate text-2xs font-semibold text-muted">مبلغ کل پرداختی خرید</p>
-                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.totalBuyCostToman)}</p>
-                <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">کارمزد خرید: {fmtToman(calc.buyFeeToman)}</p>
+                <p className="mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.totalBuyCostToman)}</p>
+                <p className="mt-0.5 break-words text-xs text-subtle sm:text-2xs">کارمزد خرید: {fmtToman(calc.buyFeeToman)}</p>
               </div>
               <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-gain bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
                 <p className="truncate text-2xs font-semibold text-muted">مبلغ خالص دریافتی فروش</p>
-                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.netSellProceedsToman)}</p>
-                <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">کارمزد فروش: {fmtToman(calc.sellFeeToman)}</p>
+                <p className="mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.netSellProceedsToman)}</p>
+                <p className="mt-0.5 break-words text-xs text-subtle sm:text-2xs">کارمزد فروش: {fmtToman(calc.sellFeeToman)}</p>
               </div>
               <div
                 className={cn(
@@ -1283,15 +1283,15 @@ function OnlineGoldSection({
                 )}
               >
                 <p className="truncate text-2xs font-semibold text-muted">سود یا زیان خالص لحظه‌ای</p>
-                <p className={cn('mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug sm:text-xs', calc.netProfitToman >= 0 ? 'text-positive' : 'text-negative')}>
+                <p className={cn('mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug sm:text-xs', calc.netProfitToman >= 0 ? 'text-positive' : 'text-negative')}>
                   {fmtToman(calc.netProfitToman, true)} ({fmtPct(calc.roiPct)})
                 </p>
-                <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">هزینه رفت‌وبرگشت و اسپرد</p>
+                <p className="mt-0.5 break-words text-xs text-subtle sm:text-2xs">هزینه رفت‌وبرگشت و اسپرد</p>
               </div>
               <div className="min-w-0 overflow-hidden rounded-xl border border-accent/25 bg-accent/[0.04] p-2 sm:p-2.5">
                 <p className="truncate text-2xs font-bold text-accent">قیمت سربه‌سر هر گرم</p>
-                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.breakEvenSellPricePerGramToman)}</p>
-                <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">وزن خالص: {toFaDigits(calc.netReceivedWeightGrams)} گرم</p>
+                <p className="mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.breakEvenSellPricePerGramToman)}</p>
+                <p className="mt-0.5 break-words text-xs text-subtle sm:text-2xs">وزن خالص: {toFaDigits(calc.netReceivedWeightGrams)} گرم</p>
               </div>
             </div>
           )}
@@ -1570,27 +1570,27 @@ function JewelryAndComparisonSection({
             <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4 sm:gap-3">
               <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-accent bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
                 <p className="truncate text-2xs font-semibold text-muted">ارزش طلای خام داخل محصول</p>
-                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.rawGoldValueToman)}</p>
-                <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">وزن خالص طلا: {toFaDigits(j.netGoldWeightGrams)} گرم</p>
+                <p className="mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.rawGoldValueToman)}</p>
+                <p className="mt-0.5 break-words text-xs text-subtle sm:text-2xs">وزن خالص طلا: {toFaDigits(j.netGoldWeightGrams)} گرم</p>
               </div>
               <div className="min-w-0 overflow-hidden rounded-xl border border-warn/30 border-s-2 border-s-warn bg-warn/[0.04] p-2 sm:p-2.5">
                 <p className="truncate text-2xs font-bold text-warn">مبلغ کل فاکتور خرید</p>
-                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.totalBuyInvoiceToman)}</p>
-                <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">
+                <p className="mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.totalBuyInvoiceToman)}</p>
+                <p className="mt-0.5 break-words text-xs text-subtle sm:text-2xs">
                   اجرت+سود+مالیات: {fmtToman(j.totalOverheadToman)} ({fmtPct(j.overheadPctOfRaw, 1, false)})
                 </p>
               </div>
               <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-loss bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
                 <p className="truncate text-2xs font-semibold text-muted">مبلغ دریافتی فروش مجدد امروز</p>
-                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.resaleNetProceedsToman)}</p>
-                <p className="mt-0.5 break-words text-[11px] font-semibold text-negative sm:text-2xs">
+                <p className="mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.resaleNetProceedsToman)}</p>
+                <p className="mt-0.5 break-words text-xs font-semibold text-negative sm:text-2xs">
                   اختلاف با خرید: {fmtToman(j.netProfitOrLossToman, true)} ({fmtPct(j.roiPct, 1)})
                 </p>
               </div>
               <div className="min-w-0 overflow-hidden rounded-xl border border-accent/25 bg-accent/[0.04] p-2 sm:p-2.5">
                 <p className="truncate text-2xs font-bold text-accent">قیمت سربه‌سر هر گرم ۱۸ عیار</p>
-                <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.breakEven18kPriceToman)}</p>
-                <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">رشد لازم بازار: {fmtPct(j.requiredMarketGrowthPctToBreakEven, 1)}</p>
+                <p className="mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(j.breakEven18kPriceToman)}</p>
+                <p className="mt-0.5 break-words text-xs text-subtle sm:text-2xs">رشد لازم بازار: {fmtPct(j.requiredMarketGrowthPctToBreakEven, 1)}</p>
               </div>
             </div>
           )}
@@ -1686,7 +1686,7 @@ function JewelryAndComparisonSection({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="data-table w-full text-[10.5px] sm:text-xs">
+            <table className="data-table w-full text-2xs sm:text-xs">
               <thead>
                 <tr>
                   <th>شاخص مقایسه</th>
@@ -1773,7 +1773,7 @@ function JewelryAndComparisonSection({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="data-table w-full text-[10.5px] sm:text-xs">
+          <table className="data-table w-full text-2xs sm:text-xs">
             <thead>
               <tr>
                 <th>قیمت فرضی آینده (هر گرم)</th>
@@ -2120,15 +2120,15 @@ function GoldEtfSection({
           <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4 sm:gap-3">
             <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-accent bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
               <p className="truncate text-2xs font-semibold text-muted">تعداد واحد و هزینه واقعی ورود</p>
-              <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">
+              <p className="mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug text-ink sm:text-xs">
                 {toFaDigits(calc.unitsPurchased.toLocaleString('en-US'))} واحد
               </p>
-              <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">ورود: {fmtToman(calc.totalEntryCostToman)}</p>
+              <p className="mt-0.5 break-words text-xs text-subtle sm:text-2xs">ورود: {fmtToman(calc.totalEntryCostToman)}</p>
             </div>
             <div className="min-w-0 overflow-hidden rounded-xl border border-white/80 border-s-2 border-s-gain bg-white/60 p-2 dark:border-white/10 dark:bg-card/65 sm:p-2.5">
               <p className="truncate text-2xs font-semibold text-muted">مبلغ نهایی دریافتی پس از فروش</p>
-              <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.netFinalProceedsToman)}</p>
-              <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">کارمزد معاملات: {fmtToman(calc.totalTradingFeesToman)}</p>
+              <p className="mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.netFinalProceedsToman)}</p>
+              <p className="mt-0.5 break-words text-xs text-subtle sm:text-2xs">کارمزد معاملات: {fmtToman(calc.totalTradingFeesToman)}</p>
             </div>
             <div
               className={cn(
@@ -2139,20 +2139,20 @@ function GoldEtfSection({
               <p className="truncate text-2xs font-semibold text-muted">سود یا زیان خالص و بازدهی</p>
               <p
                 className={cn(
-                  'mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug sm:text-xs',
+                  'mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug sm:text-xs',
                   calc.netProfitOrLossToman >= 0 ? 'text-positive' : 'text-negative'
                 )}
               >
                 {fmtToman(calc.netProfitOrLossToman, true)} ({fmtPct(calc.roiPct)})
               </p>
               {calc.leftoverCashToman > 0 && (
-                <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">باقیمانده نقدی: {fmtToman(calc.leftoverCashToman)}</p>
+                <p className="mt-0.5 break-words text-xs text-subtle sm:text-2xs">باقیمانده نقدی: {fmtToman(calc.leftoverCashToman)}</p>
               )}
             </div>
             <div className="min-w-0 overflow-hidden rounded-xl border border-accent/25 bg-accent/[0.04] p-2 sm:p-2.5">
               <p className="truncate text-2xs font-bold text-accent">قیمت سربه‌سر هر واحد</p>
-              <p className="mt-1 break-words whitespace-nowrap text-[11px] font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.breakEvenUnitPriceToman)}</p>
-              <p className="mt-0.5 break-words text-[11px] text-subtle sm:text-2xs">
+              <p className="mt-1 break-words whitespace-nowrap text-xs font-extrabold leading-snug text-ink sm:text-xs">{fmtToman(calc.breakEvenUnitPriceToman)}</p>
+              <p className="mt-0.5 break-words text-xs text-subtle sm:text-2xs">
                 نسبت به مرجع {GOLD_ETF_SNAPSHOT_DATE_FA}: {fmtPct(calc.futureChangeVsSnapshotPct, 1)}
               </p>
             </div>

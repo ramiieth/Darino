@@ -306,11 +306,11 @@ export function WalletAverageDownPanel({
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-extrabold text-ink">{p.nameFa}</span>
-                    <span className="font-mono text-[11px] font-bold text-muted" dir="ltr">
+                    <span className="font-mono text-xs font-bold text-muted" dir="ltr">
                       ({p.symbol})
                     </span>
                   </div>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-xs text-muted">
                     موجودی: <strong className="text-ink">{toFaDigits(p.currentQuantity)}</strong> · میانگین خرید:{' '}
                     <strong className="text-accent">{fmtUsdFa(p.avgCostUsd)}</strong>
                   </p>
@@ -385,7 +385,7 @@ export function WalletAverageDownPanel({
                     type="button"
                     onClick={() => setSingleBuyUsdStr(String(amt))}
                     className={cn(
-                      'rounded-full border px-2.5 py-0.5 text-[11px] font-bold',
+                      'rounded-full border px-2.5 py-0.5 text-xs font-bold',
                       parseNum(singleBuyUsdStr) === amt
                         ? 'border-accent bg-accent text-on-accent'
                         : 'border-divider bg-surface-2 text-muted hover:text-ink'
@@ -411,7 +411,7 @@ export function WalletAverageDownPanel({
                 <button
                   type="button"
                   onClick={() => setSingleBuyPriceStr(String(marketPrice))}
-                  className="rounded-full border border-divider bg-surface-2 px-2.5 py-0.5 text-[11px] font-bold text-muted hover:text-ink"
+                  className="rounded-full border border-divider bg-surface-2 px-2.5 py-0.5 text-xs font-bold text-muted hover:text-ink"
                 >
                   قیمت فعلی ({toFaDigits(marketPrice)})
                 </button>
@@ -420,14 +420,14 @@ export function WalletAverageDownPanel({
                     <button
                       type="button"
                       onClick={() => setSingleBuyPriceStr('1829')}
-                      className="rounded-full border border-divider bg-surface-2 px-2.5 py-0.5 text-[11px] font-bold text-muted hover:text-ink"
+                      className="rounded-full border border-divider bg-surface-2 px-2.5 py-0.5 text-xs font-bold text-muted hover:text-ink"
                     >
                       پله ۱,۸۲۹ دلار
                     </button>
                     <button
                       type="button"
                       onClick={() => setSingleBuyPriceStr('1729')}
-                      className="rounded-full border border-divider bg-surface-2 px-2.5 py-0.5 text-[11px] font-bold text-muted hover:text-ink"
+                      className="rounded-full border border-divider bg-surface-2 px-2.5 py-0.5 text-xs font-bold text-muted hover:text-ink"
                     >
                       پله ۱,۷۲۹ دلار
                     </button>
@@ -549,11 +549,11 @@ export function WalletAverageDownPanel({
           </div>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <span className="block text-[11px] text-muted">میانگین خرید فعلی:</span>
+              <span className="block text-xs text-muted">میانگین خرید فعلی:</span>
               <span className="text-xl font-extrabold text-ink">{fmtUsdFa(sim.existing.avgCostUsd)}</span>
             </div>
             <div className="text-end">
-              <span className="block text-[11px] text-muted">سود / زیان باز فعلی:</span>
+              <span className="block text-xs text-muted">سود / زیان باز فعلی:</span>
               <span
                 className={cn(
                   'text-sm font-extrabold',
@@ -583,13 +583,13 @@ export function WalletAverageDownPanel({
 
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <span className="block text-[11px] text-muted">میانگین قیمت خرید جدید شما:</span>
+              <span className="block text-xs text-muted">میانگین قیمت خرید جدید شما:</span>
               <span className="text-2xl font-extrabold text-positive">
                 {fmtUsdFa(sim.afterNewBuys.newAverageCostUsd)}
               </span>
             </div>
             <div className="text-end">
-              <span className="block text-[11px] text-muted">کاهش میانگین خرید:</span>
+              <span className="block text-xs text-muted">کاهش میانگین خرید:</span>
               <span className="text-sm font-extrabold text-positive">
                 {fmtUsdFa(sim.afterNewBuys.avgCostChangeUsd, true)} ({fmtPctFa(sim.afterNewBuys.avgCostChangePct, 1)})
               </span>

@@ -206,7 +206,7 @@ export function IranDeskJournalPanel({
                   type="button"
                   onClick={() => toggleTag(tag)}
                   className={cn(
-                    'rounded-full border px-2.5 py-1 text-[11px] font-bold transition',
+                    'rounded-full border px-2.5 py-1 text-xs font-bold transition',
                     active ? 'border-accent bg-accent-soft text-accent' : 'border-divider bg-card text-muted'
                   )}
                 >
@@ -243,7 +243,7 @@ export function IranDeskJournalPanel({
                   )}
                 >
                   <p className="font-bold text-ink">{p.titleFa}</p>
-                  <p className="mt-0.5 text-[11px] text-muted">{p.detailFa}</p>
+                  <p className="mt-0.5 text-xs text-muted">{p.detailFa}</p>
                 </div>
               ))}
             </div>
@@ -260,7 +260,7 @@ export function IranDeskJournalPanel({
                   <div className="flex items-center gap-2">
                     <IranInstrumentLogo item={{ symbol: j.symbol }} size="xs" showCornerIcon={false} />
                     <span className="font-bold text-ink">{j.symbol}</span>{' '}
-                    <span className="text-[11px] text-muted">{j.date} · {j.entryReasonFa}</span>
+                    <span className="text-xs text-muted">{j.date} · {j.entryReasonFa}</span>
                   </div>
                   <Badge tone={j.outcome === 'win' ? 'gain' : j.outcome === 'loss' ? 'loss' : 'neutral'}>
                     {j.pnlPct !== null ? `${j.pnlPct > 0 ? '+' : ''}${toFaDigits(j.pnlPct)}٪` : 'باز'}

@@ -291,7 +291,7 @@ export function TaxGuidePage() {
               </IconTile>
               <div>
                 <p className="text-sm font-extrabold text-blue-600 dark:text-blue-400 sm:text-base">{toFaDigits(3)} آزمون</p>
-                <p className="text-[10px] font-semibold text-muted sm:text-[11px]">تشخیص درآمد</p>
+                <p className="text-2xs font-semibold text-muted sm:text-xs">تشخیص درآمد</p>
               </div>
             </button>
             <button
@@ -304,7 +304,7 @@ export function TaxGuidePage() {
               </IconTile>
               <div>
                 <p className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 sm:text-base">{toFaDigits(12)} مرز قطعی</p>
-                <p className="text-[10px] font-semibold text-muted sm:text-[11px]">همراه مثال واقعی</p>
+                <p className="text-2xs font-semibold text-muted sm:text-xs">همراه مثال واقعی</p>
               </div>
             </button>
             <button
@@ -317,7 +317,7 @@ export function TaxGuidePage() {
               </IconTile>
               <div>
                 <p className="text-sm font-extrabold text-amber-600 dark:text-amber-400 sm:text-base">{toFaDigits(ANNUAL_INFLATION_RATE)}٪ تورم</p>
-                <p className="text-[10px] font-semibold text-muted sm:text-[11px]">مبنای سود واقعی</p>
+                <p className="text-2xs font-semibold text-muted sm:text-xs">مبنای سود واقعی</p>
               </div>
             </button>
           </div>
@@ -352,7 +352,7 @@ export function TaxGuidePage() {
               >
                 <span
                   className={cn(
-                    'inline-flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-extrabold',
+                    'inline-flex h-5 w-5 items-center justify-center rounded-md text-2xs font-extrabold',
                     isAct ? 'bg-white/20 text-white' : cn('bg-gradient-to-br text-white', s.gradient)
                   )}
                 >
@@ -393,19 +393,19 @@ export function TaxGuidePage() {
                       </IconTile>
                       <div>
                         <h3 className="text-base font-extrabold text-ink">{c.title}</h3>
-                        <p className="text-[11px] font-semibold text-muted">
+                        <p className="text-xs font-semibold text-muted">
                           <bdi dir="ltr">{c.enTerm}</bdi>
                         </p>
                       </div>
                     </div>
-                    <span className={cn('rounded-full px-2.5 py-0.5 text-[10px] font-bold', s.pill)}>
+                    <span className={cn('rounded-full px-2.5 py-0.5 text-2xs font-bold', s.pill)}>
                       {c.tag}
                     </span>
                   </div>
                   <p className="text-xs leading-6 text-ink/90 sm:text-[13px]">{c.summary}</p>
                 </div>
 
-                <div className="flex items-start gap-2 rounded-xl border border-divider/70 bg-card/85 p-3 text-[11px] leading-5 text-ink/85">
+                <div className="flex items-start gap-2 rounded-xl border border-divider/70 bg-card/85 p-3 text-xs leading-5 text-ink/85">
                   <Lightbulb className={cn('mt-0.5 h-3.5 w-3.5 shrink-0', s.text)} aria-hidden />
                   <span>
                     <strong className="text-ink">مثال: </strong>
@@ -424,7 +424,7 @@ export function TaxGuidePage() {
               <h3 className="text-sm font-extrabold text-ink sm:text-base">
                 آزمون ۳مرحله‌ای: آیا این پول واقعاً «درآمد» است؟
               </h3>
-              <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
+              <p className="mt-0.5 text-xs text-muted sm:text-xs">
                 هر واریزی یا رشدی فقط وقتی درآمد محسوب می‌شود که هر سه شرط زیر (<bdi dir="ltr">Glenshaw Test</bdi>) هم‌زمان برقرار باشد:
               </p>
             </div>
@@ -442,7 +442,7 @@ export function TaxGuidePage() {
                         <span className={cn('inline-flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br text-xs font-extrabold text-white', s.gradient)}>
                           {step.num}
                         </span>
-                        <span className="text-[10px] font-semibold text-muted">
+                        <span className="text-2xs font-semibold text-muted">
                           <bdi dir="ltr">{step.enTerm}</bdi>
                         </span>
                       </div>
@@ -450,7 +450,7 @@ export function TaxGuidePage() {
                       <p className="text-xs font-bold text-ink/90">{step.question}</p>
                     </div>
 
-                    <div className="space-y-1.5 border-t border-divider/60 pt-2.5 text-[11px] leading-5">
+                    <div className="space-y-1.5 border-t border-divider/60 pt-2.5 text-xs leading-5">
                       <p className="flex items-start gap-1.5 text-emerald-700 dark:text-emerald-300">
                         <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
                         <span><strong>بله: </strong>{step.passExample}</span>
@@ -479,11 +479,11 @@ export function TaxGuidePage() {
             const s = GUIDE_TONE_STYLES[m.tone];
             return (
               <Surface key={m.id} className={cn('flex flex-col justify-between gap-2 border-divider p-4', s.borderAccent)}>
-                <p className="text-[11px] font-bold text-muted">{m.source}</p>
+                <p className="text-xs font-bold text-muted">{m.source}</p>
                 <p className={cn('text-2xl font-extrabold sm:text-3xl', s.text)}>{m.value}</p>
                 <div>
                   <p className="text-xs font-extrabold text-ink">{m.title}</p>
-                  <p className="mt-0.5 text-[11px] leading-5 text-muted">{m.summary}</p>
+                  <p className="mt-0.5 text-xs leading-5 text-muted">{m.summary}</p>
                 </div>
               </Surface>
             );
@@ -522,11 +522,11 @@ export function TaxGuidePage() {
                     <p className="whitespace-nowrap text-xs font-extrabold text-ink lg:whitespace-normal">
                       {sc.label}
                     </p>
-                    <p className="mt-0.5 text-[10px] font-semibold text-muted">
+                    <p className="mt-0.5 text-2xs font-semibold text-muted">
                       <bdi dir="ltr">{sc.shortAsset}</bdi>
                     </p>
                   </div>
-                  <span className={cn('hidden shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold sm:inline-block', s.pill)}>
+                  <span className={cn('hidden shrink-0 rounded-full px-2 py-0.5 text-2xs font-bold sm:inline-block', s.pill)}>
                     {sc.verdictBadge}
                   </span>
                 </button>
@@ -559,7 +559,7 @@ export function TaxGuidePage() {
                           <VerdictIcon />
                         </IconTile>
                         <div>
-                          <span className={cn('rounded-full px-2.5 py-0.5 text-[11px] font-extrabold', s.pill)}>
+                          <span className={cn('rounded-full px-2.5 py-0.5 text-xs font-extrabold', s.pill)}>
                             {selectedScenario.verdictBadge}
                           </span>
                           <h3 className="mt-1 text-base font-extrabold text-ink sm:text-lg">
@@ -571,11 +571,11 @@ export function TaxGuidePage() {
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div className="rounded-2xl border border-divider bg-card/90 p-3.5">
-                        <p className="text-[11px] font-bold text-muted">در چشم مردم و عرف</p>
+                        <p className="text-xs font-bold text-muted">در چشم مردم و عرف</p>
                         <p className="mt-1 text-xs leading-6 text-ink">{selectedScenario.publicView}</p>
                       </div>
                       <div className="rounded-2xl border border-divider bg-card/90 p-3.5">
-                        <p className="text-[11px] font-bold text-accent">در قانون و اقتصاد</p>
+                        <p className="text-xs font-bold text-accent">در قانون و اقتصاد</p>
                         <p className="mt-1 text-xs leading-6 text-ink">{selectedScenario.lawView}</p>
                       </div>
                     </div>
@@ -656,7 +656,7 @@ export function TaxGuidePage() {
                   </div>
                   <p className="text-xs leading-6 text-muted">{lens.summary}</p>
                 </div>
-                <span className={cn('rounded-lg px-2.5 py-1 text-[10px] font-bold', s.pill)}>
+                <span className={cn('rounded-lg px-2.5 py-1 text-2xs font-bold', s.pill)}>
                   معیار: {lens.criterion}
                 </span>
               </Surface>
@@ -675,7 +675,7 @@ export function TaxGuidePage() {
                 <h3 className="text-sm font-extrabold text-ink sm:text-base">
                   جایگاه افراد بدون حقوق ثابت در آمار رسمی (مرکز آمار تابستان ۱۴۰۴)
                 </h3>
-                <p className="text-[11px] text-muted">
+                <p className="text-xs text-muted">
                   جمعیت کل در سن کار: {toFaDigits('66.09')} میلیون نفر · استاندارد <bdi dir="ltr">ILO</bdi>
                 </p>
               </div>
@@ -693,10 +693,10 @@ export function TaxGuidePage() {
                   <div key={slice.id} className={cn('rounded-2xl border p-3.5 text-center', s.card)}>
                     <span className="mx-auto mb-1.5 block h-2 w-8 rounded-full" style={{ backgroundColor: slice.color }} />
                     <p className={cn('text-xl font-extrabold', s.text)}>
-                      {toFaDigits(slice.millions.toFixed(2))} <span className="text-[11px]">م.ن</span>
+                      {toFaDigits(slice.millions.toFixed(2))} <span className="text-xs">م.ن</span>
                     </p>
                     <p className="text-xs font-bold text-ink">{toFaDigits(slice.percent.toFixed(1))}٪</p>
-                    <p className="mt-1 text-[11px] leading-5 text-muted">{slice.label}</p>
+                    <p className="mt-1 text-xs leading-5 text-muted">{slice.label}</p>
                   </div>
                 );
               })}
@@ -725,13 +725,13 @@ export function TaxGuidePage() {
                       <MarkJurisdiction code={rule.code} />
                       <h3 className="text-xs font-extrabold text-ink sm:text-sm">{rule.title}</h3>
                     </div>
-                    <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold', s.pill)}>
+                    <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-2xs font-bold', s.pill)}>
                       <bdi dir="ltr">{rule.badge}</bdi>
                     </span>
                   </div>
                   <p className="text-xs leading-6 text-ink/85">{rule.summary}</p>
                 </div>
-                <span className={cn('self-start rounded-lg px-2.5 py-1 text-[10px] font-bold', s.card)}>
+                <span className={cn('self-start rounded-lg px-2.5 py-1 text-2xs font-bold', s.card)}>
                   معیار: {rule.criterion}
                 </span>
               </Surface>
@@ -793,7 +793,7 @@ export function TaxGuidePage() {
                   </IconTile>
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-bold', s.pill)}>
+                      <span className={cn('rounded-full px-2 py-0.5 text-2xs font-bold', s.pill)}>
                         {layer.badge}
                       </span>
                       <h3 className="text-xs font-extrabold text-ink sm:text-sm">
@@ -801,7 +801,7 @@ export function TaxGuidePage() {
                       </h3>
                     </div>
                     <p className="text-xs leading-6 text-ink/85">{layer.summary}</p>
-                    <p className="text-[11px] font-semibold text-muted">
+                    <p className="text-xs font-semibold text-muted">
                       لحظه مالیاتی: <span className="text-ink">{layer.taxMoment}</span>
                     </p>
                   </div>
@@ -820,7 +820,7 @@ export function TaxGuidePage() {
               <h3 className="text-sm font-extrabold text-ink sm:text-base">
                 حداکثر نرخ مالیات: ایران، آمریکا و آلمان
               </h3>
-              <p className="text-[11px] text-muted">مبنا: قانون مالیات‌های مستقیم و سوداگری ۱۴۰۴</p>
+              <p className="text-xs text-muted">مبنا: قانون مالیات‌های مستقیم و سوداگری ۱۴۰۴</p>
             </div>
           </div>
 
@@ -847,10 +847,10 @@ export function TaxGuidePage() {
                     {logo}
                     <div>
                       <p className="text-xs font-extrabold text-ink"><bdi dir="ltr">{v.name}</bdi></p>
-                      <span className="text-[10px] font-semibold text-muted">{v.tag}</span>
+                      <span className="text-2xs font-semibold text-muted">{v.tag}</span>
                     </div>
                   </div>
-                  <div className="space-y-1 border-t border-divider/60 pt-2 text-[11px] leading-5">
+                  <div className="space-y-1 border-t border-divider/60 pt-2 text-xs leading-5">
                     <p><strong className="text-ink">ساختار: </strong><span className="text-muted">{v.structure}</span></p>
                     <p><strong className="text-ink">ایران: </strong><span className="text-muted">{v.iranStatus}</span></p>
                     <p><strong className="text-ink">جهانی: </strong><span className="text-muted">{v.globalStandard}</span></p>
@@ -882,7 +882,7 @@ export function TaxGuidePage() {
                           {logo}
                           <div>
                             <p className="whitespace-nowrap font-extrabold text-ink"><bdi dir="ltr">{v.name}</bdi></p>
-                            <span className={cn('mt-0.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold', s.pill)}>
+                            <span className={cn('mt-0.5 inline-block rounded-full px-2 py-0.5 text-2xs font-bold', s.pill)}>
                               {v.tag}
                             </span>
                           </div>
@@ -916,7 +916,7 @@ export function TaxGuidePage() {
                 <MarkAtiyeh />
                 <div>
                   <h3 className="text-sm font-extrabold text-ink">بازدهی اسمی در برابر واقعی</h3>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-xs text-muted">
                     {useExactFisher ? `تعدیل‌شده با تورم ${toFaDigits(ANNUAL_INFLATION_RATE)}٪` : 'عدد گزارش PDF (تورم ۷۴.۵٪)'}
                   </p>
                 </div>
@@ -934,7 +934,7 @@ export function TaxGuidePage() {
             </div>
             <RealReturnBarChart useExactFisher={useExactFisher} />
             {FUND_RETURNS.some((f) => f.hasPdfDiscrepancyNote) && (
-              <p className="text-[11px] leading-5 text-muted">
+              <p className="text-xs leading-5 text-muted">
                 نکته دقت: با معادله دقیق فیشر و تورم ۹۵٪، بازدهی واقعی لوتوس <span className="font-bold text-ink">-۳۰.۷٪</span>، آوند <span className="font-bold text-ink">-۲۹.۷٪</span>، افرا <span className="font-bold text-ink">-۲۶.۹٪</span> و آتیه مفید <span className="font-bold text-emerald-600 dark:text-emerald-400">+۳۵.۴٪</span> است.
               </p>
             )}
@@ -945,7 +945,7 @@ export function TaxGuidePage() {
               <MarkAtiyeh />
               <div>
                 <h3 className="text-sm font-extrabold text-ink">ترکیب دارایی آتیه مفید</h3>
-                <p className="text-[11px] text-muted">صدور و ابطالی · مالیات ۰٪</p>
+                <p className="text-xs text-muted">صدور و ابطالی · مالیات ۰٪</p>
               </div>
             </div>
             <AtiyehAllocationDoughnutChart />
@@ -958,7 +958,7 @@ export function TaxGuidePage() {
                       <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
                       <span className={cn('text-sm font-extrabold', s.text)}>{toFaDigits(item.percent.toFixed(2))}٪</span>
                     </div>
-                    <p className="mt-1 text-[10px] font-bold text-ink">{item.label}</p>
+                    <p className="mt-1 text-2xs font-bold text-ink">{item.label}</p>
                   </div>
                 );
               })}
@@ -1020,14 +1020,14 @@ export function TaxGuidePage() {
             </label>
 
             <div className="rounded-xl border border-divider bg-card p-3">
-              <p className="text-[11px] text-muted">استرداد اصل سرمایه (درآمد نیست)</p>
+              <p className="text-xs text-muted">استرداد اصل سرمایه (درآمد نیست)</p>
               <p className="mt-1 text-lg font-extrabold text-ink">
                 {toFaDigits(simResult.principalAmount.toFixed(1))} م.ت{' '}
                 <span className="text-xs font-semibold text-muted">({toFaDigits(simResult.principalPct.toFixed(1))}٪)</span>
               </p>
             </div>
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.08] p-3">
-              <p className="text-[11px] text-emerald-700 dark:text-emerald-300">عایدی سرمایه (درآمد معاف ۰٪)</p>
+              <p className="text-xs text-emerald-700 dark:text-emerald-300">عایدی سرمایه (درآمد معاف ۰٪)</p>
               <p className="mt-1 text-lg font-extrabold text-emerald-700 dark:text-emerald-300">
                 {toFaDigits(simResult.gainAmount.toFixed(1))} م.ت{' '}
                 <span className="text-xs font-semibold">({toFaDigits(simResult.gainPct.toFixed(1))}٪)</span>
@@ -1080,7 +1080,7 @@ export function TaxGuidePage() {
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold', s.pill)}>
+                      <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-2xs font-bold', s.pill)}>
                         {item.isIncome ? <CheckCircle2 className="h-3 w-3" /> : <XCircle className="h-3 w-3" />}
                         {item.badge}
                       </span>
@@ -1094,7 +1094,7 @@ export function TaxGuidePage() {
                     <p className="text-xs leading-5 text-ink/85">{item.summary}</p>
                   </div>
 
-                  <div className="flex items-start gap-1.5 rounded-xl border border-divider/60 bg-card/85 p-2.5 text-[11px] leading-5 text-ink/85">
+                  <div className="flex items-start gap-1.5 rounded-xl border border-divider/60 bg-card/85 p-2.5 text-xs leading-5 text-ink/85">
                     <Lightbulb className={cn('mt-0.5 h-3.5 w-3.5 shrink-0', s.text)} aria-hidden />
                     <span>
                       <strong className="text-ink">مثال: </strong>
@@ -1165,7 +1165,7 @@ export function TaxGuidePage() {
                       )}
                     </div>
                     <p className="text-xs leading-6 text-slate-200">{step.summary}</p>
-                    <span className={cn('self-start rounded-full border px-2 py-0.5 text-[10px] font-bold', pill)}>
+                    <span className={cn('self-start rounded-full border px-2 py-0.5 text-2xs font-bold', pill)}>
                       {step.tag}
                     </span>
                   </button>
@@ -1175,7 +1175,7 @@ export function TaxGuidePage() {
           </div>
         </div>
 
-        <footer className="rounded-2xl border border-divider bg-surface-2/50 px-4 py-3 text-center text-[11px] leading-5 text-muted">
+        <footer className="rounded-2xl border border-divider bg-surface-2/50 px-4 py-3 text-center text-xs leading-5 text-muted">
           محتوای آموزشی و تحلیلی؛ جایگزین مشاوره حقوقی یا حسابرسی رسمی نیست. منابع: قانون مالیات‌های مستقیم، قانون سوداگری ۱۴۰۴، مرکز آمار ایران و بانک مرکزی.
         </footer>
       </section>

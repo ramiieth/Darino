@@ -78,10 +78,10 @@ export default {
         }
       },
       fontSize: {
-        /* Reference type scale. Semantic aliases (.t-*) live in index.css */
-        '2xs': ['0.6875rem', { lineHeight: '1rem' }], //       11/16 micro (badges, overlines) — floor
-        xs: ['0.75rem', { lineHeight: '1.25rem' }], //          12/20 caption
-        sm: ['0.875rem', { lineHeight: '1.375rem' }], //        14/22 label · body-sm
+        /* Reference type scale (tuned for Vazirmatn FD Persian legibility on Web & PWA). */
+        '2xs': ['0.75rem', { lineHeight: '1.125rem' }], //     12/18 micro (badges, overlines) — floor
+        xs: ['0.8125rem', { lineHeight: '1.3rem' }], //        13/21 caption · helper · compact labels
+        sm: ['0.875rem', { lineHeight: '1.45rem' }], //        14/23 label · body-sm
         base: ['1rem', { lineHeight: '1.75rem' }], //           16/28 body
         lg: ['1.125rem', { lineHeight: '1.75rem' }], //         18/28 heading 3 · body large
         xl: ['1.25rem', { lineHeight: '1.875rem' }], //         20/30 page title (mobile)

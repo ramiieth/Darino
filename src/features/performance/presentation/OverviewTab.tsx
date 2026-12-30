@@ -159,7 +159,7 @@ export function OverviewTab({
                   {liveVsLastDelta && (
                     <span
                       className={cn(
-                        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold',
+                        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold',
                         liveVsLastDelta.diffUsd >= 0
                           ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                           : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
@@ -188,7 +188,7 @@ export function OverviewTab({
                         رشد و ریزش دلاری در برابر تومانی (از ابتدا تا آخرین رکورد)
                       </span>
                     </div>
-                    <span className="text-[11px] font-semibold text-muted">
+                    <span className="text-xs font-semibold text-muted">
                       {formatJalali(sinceStart.first.dateTs)} ← {formatJalali(ov.latest.dateTs)} ({toFaDigits(ov.count)} رکورد)
                     </span>
                   </div>
@@ -202,7 +202,7 @@ export function OverviewTab({
                       )}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold text-muted">تغییر دلاری از ابتدا</span>
+                        <span className="text-xs font-bold text-muted">تغییر دلاری از ابتدا</span>
                         <Badge tone={sinceStart.diffUsd >= 0 ? 'gain' : 'loss'}>
                           <Pct v={sinceStart.pctUsd} />
                         </Badge>
@@ -211,12 +211,12 @@ export function OverviewTab({
                         <span className="text-lg font-black">
                           <Usd v={sinceStart.diffUsd} signed />
                         </span>
-                        <span className="text-[11px] text-subtle">
+                        <span className="text-xs text-subtle">
                           <Usd v={sinceStart.first.usd} compact /> ← <Usd v={ov.latest.usd} compact />
                         </span>
                       </div>
                       {sinceStart.liveDiffFromStartUsd !== null && (
-                        <p className="mt-2 border-t border-divider/60 pt-1.5 text-[11px] text-muted">
+                        <p className="mt-2 border-t border-divider/60 pt-1.5 text-xs text-muted">
                           تا لحظهٔ فعلی (کیف پول زنده):{' '}
                           <Usd v={sinceStart.liveDiffFromStartUsd} signed compact className="font-bold" />{' '}
                           (<Pct v={sinceStart.livePctFromStartUsd} />)
@@ -232,7 +232,7 @@ export function OverviewTab({
                       )}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold text-muted">تغییر تومانی از ابتدا</span>
+                        <span className="text-xs font-bold text-muted">تغییر تومانی از ابتدا</span>
                         <Badge tone={(sinceStart.diffToman ?? 0) >= 0 ? 'gain' : 'loss'}>
                           <Pct v={sinceStart.pctToman} />
                         </Badge>
@@ -242,13 +242,13 @@ export function OverviewTab({
                           {sinceStart.diffToman !== null ? <Toman v={sinceStart.diffToman} signed /> : '—'}
                         </span>
                         {sinceStart.firstToman !== null && sinceStart.latestToman !== null && (
-                          <span className="text-[11px] text-subtle">
+                          <span className="text-xs text-subtle">
                             <Toman v={sinceStart.firstToman} /> ← <Toman v={sinceStart.latestToman} />
                           </span>
                         )}
                       </div>
                       {sinceStart.first.rateToman && ov.latest.rateToman && (
-                        <p className="mt-2 border-t border-divider/60 pt-1.5 text-[11px] text-muted">
+                        <p className="mt-2 border-t border-divider/60 pt-1.5 text-xs text-muted">
                           نرخ دلار در همین بازه:{' '}
                           <bdi dir="ltr" className="num-ltr font-semibold text-ink">
                             {faNumber(Math.round(sinceStart.first.rateToman))}
@@ -275,7 +275,7 @@ export function OverviewTab({
                       : 'bg-rose-500/[0.06] ring-rose-500/20'
                   )}
                 >
-                  <p className="text-[11px] font-semibold text-muted">تغییر دلاری از رکورد قبل</p>
+                  <p className="text-xs font-semibold text-muted">تغییر دلاری از رکورد قبل</p>
                   <p className="mt-1 text-base font-black text-ink">
                     {ov.previous ? <Usd v={ov.changeUsd} signed /> : '—'}
                   </p>
@@ -292,7 +292,7 @@ export function OverviewTab({
                       : 'bg-rose-500/[0.06] ring-rose-500/20'
                   )}
                 >
-                  <p className="text-[11px] font-semibold text-muted">تغییر تومانی از رکورد قبل</p>
+                  <p className="text-xs font-semibold text-muted">تغییر تومانی از رکورد قبل</p>
                   <p className="mt-1 text-base font-black text-ink">
                     {ov.previous ? <Toman v={ov.changeToman} signed /> : '—'}
                   </p>
@@ -303,17 +303,17 @@ export function OverviewTab({
 
                 {ov.yearBase ? (
                   <div className="rounded-2xl bg-[#2E5BFF]/[0.06] p-3.5 ring-1 ring-[#2E5BFF]/20">
-                    <p className="text-[11px] font-semibold text-muted">عملکرد یک سال گذشته</p>
+                    <p className="text-xs font-semibold text-muted">عملکرد یک سال گذشته</p>
                     <p className="mt-1 text-base font-black text-ink">
                       <Pct v={ov.yearChangePctUsd} />
                     </p>
-                    <p className="mt-0.5 text-[11px] text-muted">
+                    <p className="mt-0.5 text-xs text-muted">
                       تومانی <Pct v={ov.yearChangePctToman} /> · از {formatJalali(ov.yearBase.dateTs)}
                     </p>
                   </div>
                 ) : (
                   <div className="rounded-2xl bg-[#2E5BFF]/[0.06] p-3.5 ring-1 ring-[#2E5BFF]/20">
-                    <p className="text-[11px] font-semibold text-muted">فاصله از سقف تاریخی</p>
+                    <p className="text-xs font-semibold text-muted">فاصله از سقف تاریخی</p>
                     <p className="mt-1 flex items-center gap-1 text-base font-black text-ink">
                       {drawdown?.atPeak ? (
                         <span className="inline-flex items-center gap-1 text-positive">
@@ -326,7 +326,7 @@ export function OverviewTab({
                         </>
                       )}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-muted">
+                    <p className="mt-0.5 text-xs text-muted">
                       {drawdown && !drawdown.atPeak ? (
                         <>
                           <Usd v={drawdown.diffUsd} signed compact /> نسبت به اوج {formatJalali(ov.max.dateTs)}
@@ -339,17 +339,17 @@ export function OverviewTab({
                 )}
 
                 <div className="rounded-2xl bg-surface-2/70 p-3.5 ring-1 ring-divider/80">
-                  <p className="text-[11px] font-semibold text-muted">سقف و کف تاریخی سبد</p>
+                  <p className="text-xs font-semibold text-muted">سقف و کف تاریخی سبد</p>
                   <p className="mt-1 text-sm font-black text-ink">
                     <Usd v={ov.max.usd} compact /> <span className="text-subtle">/</span> <Usd v={ov.min.usd} compact />
                   </p>
-                  <p className="mt-0.5 text-[11px] text-muted">
+                  <p className="mt-0.5 text-xs text-muted">
                     {formatJalali(ov.max.dateTs)} · {formatJalali(ov.min.dateTs)}
                   </p>
                 </div>
               </div>
 
-              <p className="text-[11px] leading-5 text-subtle">
+              <p className="text-xs leading-5 text-subtle">
                 این اعداد «تغییر ارزش» هستند؛ برای بازده تفکیک‌شده از واریز و برداشت‌ها (TWR/XIRR) به تب «مقایسه با بازارها» مراجعه کنید.
               </p>
             </div>
@@ -360,7 +360,7 @@ export function OverviewTab({
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
               <div>
                 <h2 className="text-sm font-extrabold text-ink">نمودار روند ارزش سرمایه</h2>
-                <p className="text-[11px] text-muted">مقایسه بصری تغییرات سرمایه در طول زمان</p>
+                <p className="text-xs text-muted">مقایسه بصری تغییرات سرمایه در طول زمان</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <SegmentedControl
@@ -444,7 +444,7 @@ export function OverviewTab({
                       <div className="flex items-center justify-between gap-3">
                         <span className="min-w-0 truncate font-semibold text-ink">{s.label}</span>
                         <div className="flex shrink-0 items-center gap-2">
-                          <span className="text-[11px] font-bold text-muted tabular-nums">
+                          <span className="text-xs font-bold text-muted tabular-nums">
                             {toFaDigits(share.toFixed(0))}٪
                           </span>
                           <Usd v={s.value} className="font-extrabold text-ink" />

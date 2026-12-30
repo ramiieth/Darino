@@ -38,7 +38,7 @@ function HelpTip({ k }: { k: keyof typeof GLOSSARY }) {
   return (
     <span
       title={GLOSSARY[k]}
-      className="inline-flex h-4 w-4 cursor-help items-center justify-center rounded-full border border-divider-strong bg-surface-2 text-[10px] font-bold text-muted"
+      className="inline-flex h-4 w-4 cursor-help items-center justify-center rounded-full border border-divider-strong bg-surface-2 text-2xs font-bold text-muted"
     >
       ؟
     </span>

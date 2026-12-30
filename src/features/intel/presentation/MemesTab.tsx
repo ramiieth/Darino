@@ -369,7 +369,7 @@ function TicketLine({ t, onOpen }: { t: MemeRow; onOpen: () => void }) {
         {buyers + sellers > 0 ? (
           <>
             <SplitBar long={buyers} short={sellers} labels={false} />
-            <p className="mt-1 text-[10px] text-subtle">خریدار {toFaDigits(Math.round((buyers / (buyers + sellers)) * 100))}٪</p>
+            <p className="mt-1 text-2xs text-subtle">خریدار {toFaDigits(Math.round((buyers / (buyers + sellers)) * 100))}٪</p>
           </>
         ) : (
           <span className="text-2xs text-subtle">—</span>

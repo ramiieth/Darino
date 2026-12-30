@@ -92,12 +92,12 @@ export function ConnectedWalletCard({
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-ink">{h.label}</p>
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
-              <span className="rounded-md bg-surface-2 px-1.5 py-0.5 text-[11px] font-medium text-muted">
+              <span className="rounded-md bg-surface-2 px-1.5 py-0.5 text-xs font-medium text-muted">
                 {network}
               </span>
               <span
                 className={cn(
-                  'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold',
+                  'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-2xs font-semibold',
                   statusTone
                 )}
               >
@@ -132,7 +132,7 @@ export function ConnectedWalletCard({
             type="button"
             onClick={() => void copyQuick()}
             aria-label={quickCopied ? 'آدرس کپی شد' : `کپی آدرس ${h.label}`}
-            className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-divider/70 bg-card px-2 text-[11px] font-semibold text-muted transition-colors hover:border-accent/40 hover:text-accent"
+            className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-divider/70 bg-card px-2 text-xs font-semibold text-muted transition-colors hover:border-accent/40 hover:text-accent"
           >
             {quickCopied ? <Check className="h-3.5 w-3.5 text-positive" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
             <span className="hidden sm:inline">{quickCopied ? 'کپی شد' : 'کپی'}</span>
@@ -141,7 +141,7 @@ export function ConnectedWalletCard({
 
         {/* باکس ارزش دارایی‌ها — مقاوم در برابر سرریز در نسخه PWA */}
         <div className="mt-auto rounded-xl border border-divider/70 bg-surface-2/40 p-3">
-          <p className="text-[11px] font-semibold text-muted">ارزش دارایی‌ها</p>
+          <p className="text-xs font-semibold text-muted">ارزش دارایی‌ها</p>
           <AssetValue
             value={value}
             stale={stale}
@@ -160,7 +160,7 @@ export function ConnectedWalletCard({
       >
         <div className="space-y-4">
           <div className="rounded-xl border border-divider/70 bg-surface-2/60 p-3">
-            <p className="mb-1 text-[11px] font-semibold text-muted">آدرس عمومی ({network})</p>
+            <p className="mb-1 text-xs font-semibold text-muted">آدرس عمومی ({network})</p>
             <bdi dir="ltr" className="block break-all font-mono text-xs leading-6 text-ink sm:text-sm">
               {address}
             </bdi>

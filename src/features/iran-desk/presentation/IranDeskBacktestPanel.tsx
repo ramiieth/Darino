@@ -191,35 +191,35 @@ export function IranDeskBacktestPanel({
 
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             <div className="rounded-field bg-surface-2/60 p-2.5">
-              <span className="text-[11px] text-muted">بازده کل استراتژی</span>
+              <span className="text-xs text-muted">بازده کل استراتژی</span>
               <p className={cn('mt-0.5 text-base font-extrabold', result.totalReturnPct >= 0 ? 'text-positive' : 'text-negative')}>
                 {result.totalReturnPct > 0 ? '+' : ''}{toFaDigits(result.totalReturnPct)}٪
               </p>
-              <span className="text-[10px] text-subtle">
+              <span className="text-2xs text-subtle">
                 خرید و نگهداری: {result.buyAndHoldReturnPct > 0 ? '+' : ''}{toFaDigits(result.buyAndHoldReturnPct)}٪
               </span>
             </div>
 
             <div className="rounded-field bg-surface-2/60 p-2.5">
-              <span className="text-[11px] text-muted">نرخ برد (Win Rate)</span>
+              <span className="text-xs text-muted">نرخ برد (Win Rate)</span>
               <p className="mt-0.5 text-base font-extrabold text-ink">{toFaDigits(result.winRatePct)}٪</p>
-              <span className="text-[10px] text-subtle">
+              <span className="text-2xs text-subtle">
                 میانگین سود +{toFaDigits(result.avgWinPct)}٪ / زیان {toFaDigits(result.avgLossPct)}٪
               </span>
             </div>
 
             <div className="rounded-field bg-surface-2/60 p-2.5">
-              <span className="text-[11px] text-muted">بیشترین افت سرمایه (Max DD)</span>
+              <span className="text-xs text-muted">بیشترین افت سرمایه (Max DD)</span>
               <p className="mt-0.5 text-base font-extrabold text-negative">-{toFaDigits(result.maxDrawdownPct)}٪</p>
-              <span className="text-[10px] text-subtle">حداکثر افت از سقف سرمایه</span>
+              <span className="text-2xs text-subtle">حداکثر افت از سقف سرمایه</span>
             </div>
 
             <div className="rounded-field bg-surface-2/60 p-2.5">
-              <span className="text-[11px] text-muted">تأثیر کل کارمزدها</span>
+              <span className="text-xs text-muted">تأثیر کل کارمزدها</span>
               <p className="mt-0.5 text-sm font-extrabold text-ink">
                 {toFaDigits(result.totalCommissionRial.toLocaleString('en-US'))} ریال
               </p>
-              <span className="text-[10px] text-subtle">نرخ {toFaDigits(result.config.roundTripCommissionPct)}٪</span>
+              <span className="text-2xs text-subtle">نرخ {toFaDigits(result.config.roundTripCommissionPct)}٪</span>
             </div>
           </div>
 
@@ -273,7 +273,7 @@ export function IranDeskBacktestPanel({
                   <li key={i}>{a}</li>
                 ))}
               </ul>
-              <pre dir="ltr" className="overflow-x-auto rounded-field bg-surface-2 p-3 text-[11px] text-ink">
+              <pre dir="ltr" className="overflow-x-auto rounded-field bg-surface-2 p-3 text-xs text-ink">
                 <span className="mb-1 flex items-center gap-1 font-sans text-xs font-bold text-accent">
                   <Code2 className="h-3.5 w-3.5" /> Python Script
                 </span>

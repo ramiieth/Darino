@@ -467,7 +467,7 @@ export function UnifiedDeskTab({
       {/* نوار انتخاب هدف خرید: تمرکز روی BTC، SOL، HYPE و سهام (مثل NVDA) + نقدینگی آزاد استیبل‌کوین */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-0.5">
-          <span className="flex shrink-0 items-center gap-1 text-[11px] font-bold text-muted">
+          <span className="flex shrink-0 items-center gap-1 text-xs font-bold text-muted">
             <Sparkles className="h-3.5 w-3.5 text-amber-500" />
             هدف خرید:
           </span>
@@ -503,7 +503,7 @@ export function UnifiedDeskTab({
                   {badge && (
                     <span
                       className={cn(
-                        'rounded-full px-1.5 py-0.5 text-[9px] font-bold',
+                        'rounded-full px-1.5 py-0.5 text-2xs font-bold',
                         active ? 'bg-card/15 text-card/90' : 'bg-surface-2 text-muted'
                       )}
                     >
@@ -515,7 +515,7 @@ export function UnifiedDeskTab({
             });
           })()}
           {walletPos.stableCashUsd >= 10 && (
-            <span className="ms-1 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/[0.08] px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+            <span className="ms-1 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/[0.08] px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
               <Wallet className="h-3 w-3" />
               نقد آزاد (استیبل): <UsdShort value={walletPos.stableCashUsd} />
             </span>
@@ -546,9 +546,9 @@ export function UnifiedDeskTab({
                   <span className="flex items-center gap-2 font-bold text-ink">
                     <MarketAssetLogo symbol={item.symbol} size={20} />
                     <span>{item.nameFa}</span>
-                    <span className="text-[10px] text-subtle" dir="ltr">{item.symbol}</span>
+                    <span className="text-2xs text-subtle" dir="ltr">{item.symbol}</span>
                   </span>
-                  <span className="text-[11px] font-semibold text-muted tabular-nums">
+                  <span className="text-xs font-semibold text-muted tabular-nums">
                     <MoneyValue value={item.price} />
                   </span>
                 </button>
@@ -573,12 +573,12 @@ export function UnifiedDeskTab({
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-xl font-black tracking-tight text-ink">{assetData.nameFa}</h2>
-                  <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-[11px] font-extrabold text-muted" dir="ltr">
+                  <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-extrabold text-muted" dir="ltr">
                     {activeSymbol}
                   </span>
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ring-1',
+                      'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-extrabold ring-1',
                       theme.pill
                     )}
                   >
@@ -603,7 +603,7 @@ export function UnifiedDeskTab({
                 <PercentValue value={assetData.change24h} />
                 <span
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold',
+                    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-bold',
                     assetData.isLivePrice
                       ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                       : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
@@ -674,17 +674,17 @@ export function UnifiedDeskTab({
 
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               <div className="rounded-2xl bg-card/85 px-4 py-3 ring-1 ring-divider/75">
-                <p className="text-[11px] font-semibold text-muted">{unifiedLevels.entryLabel}</p>
+                <p className="text-xs font-semibold text-muted">{unifiedLevels.entryLabel}</p>
                 <p className="mt-1 text-sm font-black text-ink">{unifiedLevels.entryValue}</p>
               </div>
               <div className="rounded-2xl bg-rose-500/[0.06] px-4 py-3 ring-1 ring-rose-500/20">
-                <p className="text-[11px] font-semibold text-rose-700/85 dark:text-rose-300/85">
+                <p className="text-xs font-semibold text-rose-700/85 dark:text-rose-300/85">
                   {unifiedLevels.stopLabel}
                 </p>
                 <p className="num-ltr mt-1 text-sm font-black text-negative">{unifiedLevels.stopValue}</p>
               </div>
               <div className="rounded-2xl bg-emerald-500/[0.06] px-4 py-3 ring-1 ring-emerald-500/20">
-                <p className="text-[11px] font-semibold text-emerald-700/85 dark:text-emerald-300/85">
+                <p className="text-xs font-semibold text-emerald-700/85 dark:text-emerald-300/85">
                   {unifiedLevels.targetLabel}
                 </p>
                 <p className="num-ltr mt-1 text-sm font-black text-positive">{unifiedLevels.targetValue}</p>
@@ -707,7 +707,7 @@ export function UnifiedDeskTab({
               <span>{detailsOpen ? 'بستن جزئیات و دلایل' : 'مشاهده دلایل حکم (کمیته، سوینگ و رژیم بازار)'}</span>
             </button>
 
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <span className="inline-flex items-center gap-1 rounded-full bg-card/85 px-2.5 py-1 text-muted ring-1 ring-divider/70">
                 {consensus.committeeDirection === 'long' ? (
                   <TrendingUp className="h-3 w-3 text-positive" />
@@ -729,7 +729,7 @@ export function UnifiedDeskTab({
               <div className="rounded-2xl bg-card/85 p-3.5 ring-1 ring-divider/75 space-y-2 text-xs">
                 <p className="font-extrabold text-ink">۱. رژیم کل بازار</p>
                 {regime ? (
-                  <div className="space-y-1.5 text-[11px]">
+                  <div className="space-y-1.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex items-center gap-1.5 text-muted">
                         <span className={cn('flex h-4 w-4 items-center justify-center rounded-full', regime.btcAbove200 ? 'bg-gain/15 text-positive' : 'bg-negative/12 text-negative')}>
@@ -754,7 +754,7 @@ export function UnifiedDeskTab({
                     </div>
                   </div>
                 ) : (
-                  <p className="text-[11px] text-muted">در حال همگام‌سازی…</p>
+                  <p className="text-xs text-muted">در حال همگام‌سازی…</p>
                 )}
               </div>
 
@@ -766,15 +766,15 @@ export function UnifiedDeskTab({
                     ۲. کمیته (کوتاه‌مدت)
                   </span>
                   {committeeVerdict && (
-                    <span className="text-[11px] font-black text-ink tabular-nums">
+                    <span className="text-xs font-black text-ink tabular-nums">
                       {toFaDigits(committeeVerdict.sentiment.overallScore)}/۱۰
                     </span>
                   )}
                 </div>
                 {committeeVerdict && (
                   <>
-                    <p className="text-[11px] leading-5 text-muted">{committeeVerdict.ratingMeta.actionHint}</p>
-                    <p className="text-[11px] text-muted">
+                    <p className="text-xs leading-5 text-muted">{committeeVerdict.ratingMeta.actionHint}</p>
+                    <p className="text-xs text-muted">
                       حد ضرر: <strong className="num-ltr text-negative">{committeeVerdict.stop ? fmtPrice(committeeVerdict.stop) : '—'}</strong> · هدف:{' '}
                       <strong className="num-ltr text-positive">{committeeVerdict.target ? fmtPrice(committeeVerdict.target) : '—'}</strong>
                     </p>
@@ -789,12 +789,12 @@ export function UnifiedDeskTab({
                     <Compass className="h-3.5 w-3.5 text-indigo-500" />
                     ۳. سوینگ (میان‌مدت)
                   </span>
-                  <span className="text-[11px] font-black text-ink tabular-nums">
+                  <span className="text-xs font-black text-ink tabular-nums">
                     {toFaDigits(swingForAsset.score)}/۱۰۰
                   </span>
                 </div>
-                <p className="text-[11px] leading-5 text-muted">{swingForAsset.reason}</p>
-                <p className="text-[11px] text-muted">
+                <p className="text-xs leading-5 text-muted">{swingForAsset.reason}</p>
+                <p className="text-xs text-muted">
                   حد زیان: <strong className="num-ltr text-negative">{fmtPrice(swingForAsset.stop)}</strong> · هدف ۲.۵R:{' '}
                   <strong className="num-ltr text-positive">{fmtPrice(swingForAsset.target2)}</strong>
                 </p>
@@ -809,7 +809,7 @@ export function UnifiedDeskTab({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-extrabold text-ink">برنامه اجرا برای {assetData.nameFa}</h3>
-            <p className="text-[11px] text-muted">فقط روشی را انتخاب کنید که قصد انجامش را دارید</p>
+            <p className="text-xs text-muted">فقط روشی را انتخاب کنید که قصد انجامش را دارید</p>
           </div>
 
           <SegmentedControl<ExecutionMode>
@@ -894,7 +894,7 @@ export function UnifiedDeskTab({
             {sizerRel && (
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="relative overflow-hidden rounded-2xl bg-gradient-to-bl from-emerald-500/[0.09] via-card to-card p-4 ring-1 ring-emerald-500/25">
-                  <p className="text-[11px] font-semibold text-muted">سقف حجم مجاز در اسپات</p>
+                  <p className="text-xs font-semibold text-muted">سقف حجم مجاز در اسپات</p>
                   <p className="mt-1.5 text-xl font-black text-ink tabular-nums">
                     {numFa(sizerRel.spotMaxUsd)}٪ سرمایه
                   </p>
@@ -906,7 +906,7 @@ export function UnifiedDeskTab({
                 </div>
 
                 <div className="relative overflow-hidden rounded-2xl bg-gradient-to-bl from-indigo-500/[0.09] via-card to-card p-4 ring-1 ring-indigo-500/25">
-                  <p className="text-[11px] font-semibold text-muted">سقف اهرم امن در پرپ (ایزوله)</p>
+                  <p className="text-xs font-semibold text-muted">سقف اهرم امن در پرپ (ایزوله)</p>
                   <p className="mt-1.5 text-xl font-black text-ink tabular-nums" dir="ltr">
                     {numFa(sizerRel.perpMaxLeverage)}x
                   </p>

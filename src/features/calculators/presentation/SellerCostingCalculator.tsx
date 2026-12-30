@@ -290,14 +290,11 @@ export function SellerCostingCalculator({
   return (
     <div className="space-y-4">
       {/* نوار معرفی بخش اول و دکمه‌های کنترل */}
-      <Surface className="space-y-3.5 border-divider/85 p-3.5 sm:p-4">
+      <Surface className="space-y-3.5 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-3.5 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
               بهای تمام‌شده هر کالا و حداقل قیمت فروش
-            </p>
-            <p className="mt-0.5 text-xs leading-5 text-muted">
-              هزینه واقعی تهیه هر کالا را با احتساب حمل، هزینه‌های جانبی، تخفیف و برگشتی محاسبه کنید و قیمت پیشنهادی فروش را بر اساس سود موردنظرتان ببینید.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -323,7 +320,7 @@ export function SellerCostingCalculator({
             </Button>
           </div>
         </div>
-        <p className="text-[11px] leading-5 text-muted">
+        <p className="text-xs leading-5 text-muted">
           این تب شامل دو محاسبه مستقل است: <strong>۱) بهای تمام‌شده هر کالا</strong> برای تعیین هزینه واقعی هر عدد و قیمت فروش، و <strong>۲) هزینه کالاهای فروخته‌شده (COGS)</strong> برای محاسبه هزینه فروش کل یک دوره مالی.
         </p>
       </Surface>
@@ -479,7 +476,7 @@ export function SellerCostingCalculator({
       <Surface className="space-y-3 p-4 md:p-5">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+            <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
               <PackageCheck className="h-4 w-4 text-accent" aria-hidden />
               بهای تمام‌شده و قیمت فروش پیشنهادی هر کالا ({toFaDigits(filteredRows.length)})
             </h3>
@@ -515,7 +512,7 @@ export function SellerCostingCalculator({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-sm font-bold text-ink">{row.name}</p>
-                      <p className="mt-0.5 text-[11px] text-muted">
+                      <p className="mt-0.5 text-xs text-muted">
                         خرید هر عدد: {tomanExact(row.unitBuyPrice)} · خرید: {toFaDigits(row.purchasedQty)} · برگشتی:{' '}
                         {toFaDigits(row.returnedQty)} · خالص: {toFaDigits(row.netQty)}
                       </p>
@@ -528,7 +525,7 @@ export function SellerCostingCalculator({
                   {!row.isValid ? (
                     <Notice tone="error">{row.errorReason}</Notice>
                   ) : (
-                    <div className="grid grid-cols-1 gap-2 border-t border-divider/50 pt-2 text-[10px] sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-2 border-t border-divider/50 pt-2 text-2xs sm:grid-cols-2">
                       <div className="min-w-0">
                         <p className="text-muted">بهای تمام‌شده هر عدد</p>
                         <p className="font-bold text-ink">{tomanExact(row.roundedUnitCost)}</p>
@@ -536,11 +533,11 @@ export function SellerCostingCalculator({
                       <div className="min-w-0">
                         <p className="text-muted">سهم حمل، هزینه جانبی و تخفیف</p>
                         <p className="font-semibold text-muted">
-                          + {tomanExact(row.shippingCost + row.otherCosts)} <span className="text-[9px]">(اضافه به هزینه)</span>
+                          + {tomanExact(row.shippingCost + row.otherCosts)} <span className="text-2xs">(اضافه به هزینه)</span>
                         </p>
                         {row.purchaseDiscount > 0 && (
-                          <p className="text-[10px] text-positive">
-                            − {tomanExact(row.purchaseDiscount)} <span className="text-[9px]">(کسر از هزینه)</span>
+                          <p className="text-2xs text-positive">
+                            − {tomanExact(row.purchaseDiscount)} <span className="text-2xs">(کسر از هزینه)</span>
                           </p>
                         )}
                       </div>
@@ -617,7 +614,7 @@ export function SellerCostingCalculator({
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
+                  <tr className="border-b border-divider text-right text-xs font-bold text-muted">
                     <th className="py-2 pe-3">نام کالا و تعداد</th>
                     <th className="py-2 pe-3">قیمت خرید هر عدد</th>
                     <th className="py-2 pe-3">سهم حمل، هزینه جانبی و تخفیف</th>
@@ -633,7 +630,7 @@ export function SellerCostingCalculator({
                     <tr key={row.id} className="hover:bg-surface-2/30">
                       <td className="py-2.5 pe-3">
                         <p className="font-bold text-ink">{row.name}</p>
-                        <p className="mt-0.5 text-[11px] text-muted">
+                        <p className="mt-0.5 text-xs text-muted">
                           خرید: {toFaDigits(row.purchasedQty)} · برگشتی: {toFaDigits(row.returnedQty)} · خالص:{' '}
                           <span className="font-semibold text-ink">{toFaDigits(row.netQty)} عدد</span>
                         </p>
@@ -642,7 +639,7 @@ export function SellerCostingCalculator({
                       <td className="py-2.5 pe-3 text-muted">
                         <span className="block">+ {tomanExact(row.shippingCost + row.otherCosts)} (اضافه به هزینه)</span>
                         {row.purchaseDiscount > 0 && (
-                          <span className="block text-[11px] text-positive">− {tomanExact(row.purchaseDiscount)} (کسر از هزینه)</span>
+                          <span className="block text-xs text-positive">− {tomanExact(row.purchaseDiscount)} (کسر از هزینه)</span>
                         )}
                       </td>
                       {!row.isValid ? (
@@ -686,21 +683,18 @@ export function SellerCostingCalculator({
           </>
         )}
 
-        <p className="text-[11px] leading-5 text-muted">
+        <p className="text-xs leading-5 text-muted">
           حداقل قیمت فروش بر اساس سود هدف انتخابی شما محاسبه می‌شود. هزینه‌های عمومی مغازه (اجاره، حقوق، قبوض)، مالیات و سایر هزینه‌های عملیاتی در این بخش کسر نمی‌شوند؛ برای محاسبه سود خالص و قیمت‌گذاری نهایی، از تب «سود واقعی و قیمت‌گذاری» استفاده کنید.
         </p>
       </Surface>
 
       {/* بخش دوم: محاسبه هزینه کالاهای فروخته‌شده در ماه یا سال (COGS) */}
-      <Surface className="space-y-4 border-divider/85 p-4 md:p-5">
+      <Surface className="space-y-4 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4 md:p-5">
         <div>
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+          <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
             <Calculator className="h-4 w-4 text-accent" aria-hidden />
             محاسبه هزینه کالاهای فروخته‌شده در ماه یا سال (COGS)
           </h3>
-          <p className="mt-0.5 text-xs leading-5 text-muted">
-            محاسبه ارزش بهای تمام‌شده کالاهایی که در یک دوره فروخته‌اید؛ با درنظرگرفتن موجودی ابتدای دوره، خریدهای جدید و موجودی پایان دوره. (این محاسبه مستقل از جدول بهای تمام‌شده هر کالا در بالا است و هزینه خرید و حمل را دوباره‌شماری نمی‌کند.)
-          </p>
         </div>
 
         <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">

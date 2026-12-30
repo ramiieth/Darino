@@ -104,7 +104,7 @@ export function ActivityExplorer({
           </Button>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2/80 px-2.5 py-1 font-medium text-ink">
               <span className="h-1.5 w-1.5 rounded-full bg-positive" />

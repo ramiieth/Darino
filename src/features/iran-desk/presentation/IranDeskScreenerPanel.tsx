@@ -390,7 +390,7 @@ export function IranDeskScreenerPanel({
                   type="button"
                   onClick={() => setFilterScope(id)}
                   className={cn(
-                    'rounded-full border px-3 py-1 text-[11px] font-bold transition',
+                    'rounded-full border px-3 py-1 text-xs font-bold transition',
                     filterScope === id
                       ? 'border-ink bg-ink text-card shadow-2xs'
                       : 'border-divider/80 bg-card text-muted hover:border-divider-strong hover:text-ink'
@@ -401,7 +401,7 @@ export function IranDeskScreenerPanel({
               ))}
             </div>
 
-            <span className="text-[11px] text-muted">
+            <span className="text-xs text-muted">
               روی هر نماد کلیک کنید تا با تیم ۶ نفره و کدال بررسی شود
             </span>
           </div>
@@ -449,7 +449,7 @@ export function IranDeskScreenerPanel({
                         <div className="flex shrink-0 items-center gap-1">
                           <span
                             className={cn(
-                              'inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-[11px] font-black tabular-nums',
+                              'inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-black tabular-nums',
                               f.hits.length > 0 ? vis.countPill : 'bg-surface-2 text-subtle'
                             )}
                           >
@@ -471,7 +471,7 @@ export function IranDeskScreenerPanel({
                       </div>
 
                       {showFormula && (
-                        <p className="rounded-lg border border-divider/70 bg-surface-2/75 px-2.5 py-1.5 text-[10px] leading-4 text-muted">
+                        <p className="rounded-lg border border-divider/70 bg-surface-2/75 px-2.5 py-1.5 text-2xs leading-4 text-muted">
                           {f.formulaFa}
                         </p>
                       )}
@@ -487,7 +487,7 @@ export function IranDeskScreenerPanel({
                                 title={`${h.symbol} — ${h.nameFa} (${h.metricFa})`}
                                 onClick={() => onSelectSymbol(h.symbol)}
                                 className={cn(
-                                  'inline-flex items-center gap-1.5 rounded-full border border-divider/85 bg-card/95 py-0.5 pe-2.5 ps-1 text-[11px] font-bold text-ink shadow-2xs transition duration-150 hover:-translate-y-0.5 hover:shadow-sm',
+                                  'inline-flex items-center gap-1.5 rounded-full border border-divider/85 bg-card/95 py-0.5 pe-2.5 ps-1 text-xs font-bold text-ink shadow-2xs transition duration-150 hover:-translate-y-0.5 hover:shadow-sm',
                                   vis.chipHover
                                 )}
                               >
@@ -499,7 +499,7 @@ export function IranDeskScreenerPanel({
                                 <span>{h.symbol}</span>
                                 <span
                                   dir="ltr"
-                                  className="rounded-full bg-surface-2 px-1.5 py-0.5 text-[9px] font-bold text-muted tabular-nums"
+                                  className="rounded-full bg-surface-2 px-1.5 py-0.5 text-2xs font-bold text-muted tabular-nums"
                                 >
                                   {toFaDigits(h.metricFa)}
                                 </span>
@@ -510,7 +510,7 @@ export function IranDeskScreenerPanel({
                             <button
                               type="button"
                               onClick={() => toggleExpand(f.id)}
-                              className="inline-flex items-center rounded-full border border-dashed border-accent/50 bg-accent-soft/20 px-2.5 py-0.5 text-[10px] font-bold text-accent transition hover:bg-accent-soft/45"
+                              className="inline-flex items-center rounded-full border border-dashed border-accent/50 bg-accent-soft/20 px-2.5 py-0.5 text-2xs font-bold text-accent transition hover:bg-accent-soft/45"
                             >
                               +{toFaDigits(remaining)} نماد دیگر
                             </button>
@@ -519,14 +519,14 @@ export function IranDeskScreenerPanel({
                             <button
                               type="button"
                               onClick={() => toggleExpand(f.id)}
-                              className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold text-muted hover:text-ink"
+                              className="inline-flex items-center rounded-full px-2 py-0.5 text-2xs font-bold text-muted hover:text-ink"
                             >
                               بستن
                             </button>
                           )}
                         </div>
                       ) : (
-                        <div className="rounded-xl border border-dashed border-divider/70 bg-surface-2/30 px-3 py-2.5 text-center text-[11px] text-subtle">
+                        <div className="rounded-xl border border-dashed border-divider/70 bg-surface-2/30 px-3 py-2.5 text-center text-xs text-subtle">
                           فعلاً نمادی منطبق نیست
                         </div>
                       )}
@@ -559,13 +559,13 @@ export function IranDeskScreenerPanel({
                       {/* گاوی: خروج از اشباع فروشندگان */}
                       <div className="space-y-2.5 bg-gradient-to-l from-emerald-500/[0.06] via-emerald-500/[0.025] to-transparent p-3.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
                             <span className="inline-flex h-5 w-5 items-center justify-center rounded-lg bg-emerald-500/18 ring-1 ring-emerald-500/30">
                               <TrendingUp className="h-3 w-3" aria-hidden />
                             </span>
                             خروج از اشباع فروشندگان
                           </span>
-                          <span className="rounded-full bg-emerald-500/18 px-2 py-0.5 text-[10px] font-black text-emerald-700 dark:text-emerald-300 tabular-nums">
+                          <span className="rounded-full bg-emerald-500/18 px-2 py-0.5 text-2xs font-black text-emerald-700 dark:text-emerald-300 tabular-nums">
                             {toFaDigits(card.bullishHits.length)}
                           </span>
                         </div>
@@ -580,7 +580,7 @@ export function IranDeskScreenerPanel({
                                   type="button"
                                   title={`${h.symbol} — ${h.nameFa} (${h.valueLabel})`}
                                   onClick={() => onSelectSymbol(h.symbol)}
-                                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-card py-0.5 pe-2.5 ps-1 text-[11px] font-bold text-ink shadow-2xs transition duration-150 hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-sm"
+                                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-card py-0.5 pe-2.5 ps-1 text-xs font-bold text-ink shadow-2xs transition duration-150 hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-sm"
                                 >
                                   <IranInstrumentLogo
                                     item={liveMeta ?? { symbol: h.symbol, nameFa: h.nameFa }}
@@ -590,7 +590,7 @@ export function IranDeskScreenerPanel({
                                   <span>{h.symbol}</span>
                                   <span
                                     dir="ltr"
-                                    className="rounded-full bg-emerald-500/14 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700 dark:text-emerald-300 tabular-nums"
+                                    className="rounded-full bg-emerald-500/14 px-1.5 py-0.5 text-2xs font-bold text-emerald-700 dark:text-emerald-300 tabular-nums"
                                   >
                                     {toFaDigits(h.valueLabel)}
                                   </span>
@@ -599,20 +599,20 @@ export function IranDeskScreenerPanel({
                             })}
                           </div>
                         ) : (
-                          <p className="text-[11px] text-subtle">—</p>
+                          <p className="text-xs text-subtle">—</p>
                         )}
                       </div>
 
                       {/* خرسی: خروج از اشباع خریداران */}
                       <div className="space-y-2.5 bg-gradient-to-l from-rose-500/[0.06] via-rose-500/[0.025] to-transparent p-3.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-rose-700 dark:text-rose-300">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-700 dark:text-rose-300">
                             <span className="inline-flex h-5 w-5 items-center justify-center rounded-lg bg-rose-500/18 ring-1 ring-rose-500/30">
                               <TrendingDown className="h-3 w-3" aria-hidden />
                             </span>
                             خروج از اشباع خریداران
                           </span>
-                          <span className="rounded-full bg-rose-500/18 px-2 py-0.5 text-[10px] font-black text-rose-700 dark:text-rose-300 tabular-nums">
+                          <span className="rounded-full bg-rose-500/18 px-2 py-0.5 text-2xs font-black text-rose-700 dark:text-rose-300 tabular-nums">
                             {toFaDigits(card.bearishHits.length)}
                           </span>
                         </div>
@@ -627,7 +627,7 @@ export function IranDeskScreenerPanel({
                                   type="button"
                                   title={`${h.symbol} — ${h.nameFa} (${h.valueLabel})`}
                                   onClick={() => onSelectSymbol(h.symbol)}
-                                  className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/35 bg-card py-0.5 pe-2.5 ps-1 text-[11px] font-bold text-ink shadow-2xs transition duration-150 hover:-translate-y-0.5 hover:border-rose-500 hover:shadow-sm"
+                                  className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/35 bg-card py-0.5 pe-2.5 ps-1 text-xs font-bold text-ink shadow-2xs transition duration-150 hover:-translate-y-0.5 hover:border-rose-500 hover:shadow-sm"
                                 >
                                   <IranInstrumentLogo
                                     item={liveMeta ?? { symbol: h.symbol, nameFa: h.nameFa }}
@@ -637,7 +637,7 @@ export function IranDeskScreenerPanel({
                                   <span>{h.symbol}</span>
                                   <span
                                     dir="ltr"
-                                    className="rounded-full bg-rose-500/14 px-1.5 py-0.5 text-[9px] font-bold text-rose-700 dark:text-rose-300 tabular-nums"
+                                    className="rounded-full bg-rose-500/14 px-1.5 py-0.5 text-2xs font-bold text-rose-700 dark:text-rose-300 tabular-nums"
                                   >
                                     {toFaDigits(h.valueLabel)}
                                   </span>
@@ -646,7 +646,7 @@ export function IranDeskScreenerPanel({
                             })}
                           </div>
                         ) : (
-                          <p className="text-[11px] text-subtle">—</p>
+                          <p className="text-xs text-subtle">—</p>
                         )}
                       </div>
                     </div>
@@ -668,11 +668,11 @@ export function IranDeskScreenerPanel({
                         </span>
                         <span
                           dir="ltr"
-                          className="mt-1 rounded-full bg-white/20 px-2 py-0.5 text-[9px] font-bold tracking-wider backdrop-blur-xs"
+                          className="mt-1 rounded-full bg-white/20 px-2 py-0.5 text-2xs font-bold tracking-wider backdrop-blur-xs"
                         >
                           {vis.periodLabel}
                         </span>
-                        <span className="mt-2 text-[10px] font-semibold text-white/90">
+                        <span className="mt-2 text-2xs font-semibold text-white/90">
                           {vis.descFa}
                         </span>
                       </div>
@@ -685,7 +685,7 @@ export function IranDeskScreenerPanel({
                             style={{ width: `${total > 0 ? bullPct : 0}%` }}
                           />
                         </div>
-                        <div className="flex items-center justify-between text-[9px] font-bold text-white/85 tabular-nums">
+                        <div className="flex items-center justify-between text-2xs font-bold text-white/85 tabular-nums">
                           <span>{toFaDigits(card.bullishHits.length)} گاوی</span>
                           <span>{toFaDigits(card.bearishHits.length)} خرسی</span>
                         </div>
@@ -697,7 +697,7 @@ export function IranDeskScreenerPanel({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-field bg-surface-2/50 px-3 py-2 text-[11px] text-muted">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-field bg-surface-2/50 px-3 py-2 text-xs text-muted">
             <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300">
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
@@ -773,7 +773,7 @@ export function IranDeskScreenerPanel({
                                   : 'ضعیف'}
                             </Badge>
                           </td>
-                          <td className="py-2.5 text-[11px] text-muted">
+                          <td className="py-2.5 text-xs text-muted">
                             {r.sourceName} ({r.dataDate})
                           </td>
                         </tr>
@@ -788,7 +788,7 @@ export function IranDeskScreenerPanel({
               <p className="text-xs font-bold text-ink">
                 اسکنر هوشمند ورود پول ۳ روزه، جهش حجم ۲×، شکست ۲۰ روزه، کدال و تخفیف NAV
               </p>
-              <p className="text-[11px] text-muted">
+              <p className="text-xs text-muted">
                 برای بررسی جامع روی {toFaDigits(datasets.length)} فایل قیمت و {toFaDigits(documents.length)} سند کدال، دکمه «اسکن کدال» را بزنید.
               </p>
             </div>

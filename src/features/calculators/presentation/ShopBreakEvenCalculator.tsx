@@ -1,28 +1,27 @@
 /**
- * ماشین‌حساب «فروش سربه‌سر و بقا» — بازطراحی حرفه‌ای با دو تب مستقل:
- *  - تب «داشبورد و نتایج»: کارت جمع‌بندی اجرایی، سه سطح سربه‌سر، نردبان وضعیت، سرمایه اولیه و بهای جایگزینی
- *  - تب «ورودی‌ها و محاسبات»: نرخ‌های زنده دلار و طلا (بدون عدد فرضی)، ویرایش دستی قیمت خرید،
- *    و انتخاب خودکار رشد آینده دلار فقط با کلیک روی درصدها
+ * ماشین‌حساب «سربه‌سر، بقا و پیش‌بینی سال آینده کسب‌وکار» — نسخه وب و PWA
+ * جریان شفاف بالا به پایین:
+ *   ۱. ورود اطلاعات کسب‌وکار + پیش‌بینی نرخ دلار و طلای سال آینده
+ *   ۲. دریافت کامل نتایج، سه سطح سربه‌سر، تحلیل سال آینده دلار/طلا و بخش‌های تخصصی
  */
 import { useMemo, useState, type ReactNode } from 'react';
 import {
   AlertTriangle,
-  BarChart3,
   CheckCircle2,
-  Landmark,
+  Coins,
+  DollarSign,
   PackageCheck,
-  Siren,
+  SlidersHorizontal,
   Store,
   TrendingUp,
   Zap
 } from 'lucide-react';
 import { Field, Input } from '@/shared/components/ui/Input';
 import { Surface } from '@/shared/components/ui/GlassCard';
-import { KeyValueList, Metric, MetricGrid } from '@/shared/components/ui/FinancialValue';
+import { KeyValueList } from '@/shared/components/ui/FinancialValue';
 import { Notice } from '@/shared/components/ui/StateViews';
 import { SegmentedControl } from '@/shared/components/ui/SegmentedControl';
 import { Badge, StatusDot } from '@/shared/components/ui/Badge';
-import { Button } from '@/shared/components/ui/Button';
 import { Disclosure } from '@/shared/components/ui/Disclosure';
 import { useUsdRate } from '@/shared/store/usdtStore';
 import { useGold } from '@/features/intel/data/intelApi';
@@ -46,21 +45,20 @@ import { StartupCapitalSection } from './StartupCapitalSection';
 import { ReplacementInventorySection } from './ReplacementInventorySection';
 import { numOr } from './parse';
 
-type ViewTab = 'dashboard' | 'inputs';
 type CreditRatio = '0' | '30' | '50' | '100' | 'custom';
 
-const GROWTH_PERCENT_OPTIONS = [0, 10, 20, 30, 50, 70, 100, 110] as const;
+const GROWTH_PERCENT_OPTIONS = [20, 30, 50, 70, 100, 125, 150, 175, 200] as const;
 
-const CREDIT_OPTIONS: { value: CreditRatio; label: string; hint: string }[] = [
-  { value: '0', label: 'همه نقد', hint: 'کل خرید به‌صورت نقدی است و بدهی چکی ندارید.' },
-  { value: '30', label: '۷۰ / ۳۰', hint: '۷۰٪ خرید نقدی و ۳۰٪ با چک انجام می‌شود.' },
-  { value: '50', label: '۵۰ / ۵۰', hint: 'نصف خرید نقدی و نصف آن با چک انجام می‌شود.' },
-  { value: '100', label: 'همه چک', hint: 'کل خرید به‌صورت چکی انجام می‌شود.' },
-  { value: 'custom', label: 'دلخواه', hint: 'درصد خرید چکی را خودتان مشخص کنید.' }
+const CREDIT_OPTIONS: { value: CreditRatio; label: string }[] = [
+  { value: '0', label: 'نقد' },
+  { value: '30', label: '۷۰ / ۳۰' },
+  { value: '50', label: '۵۰ / ۵۰' },
+  { value: '100', label: 'چکی' },
+  { value: 'custom', label: 'دلخواه' }
 ];
 
-const HAIRLINE =
-  'rounded-2xl border border-white/80 bg-card/75 shadow-[0_1px_10px_rgba(15,23,42,0.03)] backdrop-blur-md dark:border-white/10 dark:bg-card/70';
+const CARD_CLASS =
+  'rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80';
 
 function groupDigits(s: string): string {
   const digits = toEnDigits(s).replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '');
@@ -92,55 +90,83 @@ function TomanInput({
 
 const toman = (v: number | null) => fmtTomanAmount(v === null ? null : Math.round(v));
 const faPct = (v: number, digits = 1) => `${toFaDigits(Number(v.toFixed(digits)).toLocaleString('en-US'))}٪`;
-const faNum = (v: number, digits = 2) =>
+const faNum = (v: number, digits = 1) =>
   toFaDigits(Number(v.toFixed(digits)).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }));
 
-function ApplyLiveButton({ rate, label = 'اعمال نرخ زنده', onApply }: { rate: number | null; label?: string; onApply: (r: number) => void }) {
+function TomanSpan({ value, className }: { value: number | null; className?: string }) {
+  if (value === null || !Number.isFinite(value)) return <span className={className}>—</span>;
+  const r = Math.round(value);
+  const abs = toFaDigits(Math.abs(r).toLocaleString('en-US'));
+  const sign = r < 0 ? '-' : '';
+  return (
+    <span dir="rtl" className={cn('inline-flex max-w-full flex-wrap items-baseline gap-1 tabular-nums', className)}>
+      <bdi dir="ltr" className="num-ltr">{sign}{abs}</bdi>
+      <span className="text-[0.76em] font-medium opacity-75">تومان</span>
+    </span>
+  );
+}
+
+function ApplyLiveButton({ rate, onApply }: { rate: number | null; onApply: (r: number) => void }) {
   return (
     <button
       type="button"
       disabled={rate === null}
       onClick={() => rate !== null && onApply(rate)}
-      className="flex items-center gap-1 rounded-control px-1.5 py-0.5 text-[10px] font-semibold text-accent hover:bg-accent-soft disabled:opacity-40"
+      className="inline-flex shrink-0 items-center gap-1 rounded-control px-1.5 py-0.5 text-2xs font-semibold text-accent hover:bg-accent-soft disabled:opacity-40"
     >
       <Zap aria-hidden className="h-3 w-3" />
-      {label}
+      نرخ زنده
     </button>
   );
 }
 
-function ResultCard({
+function SectionHeading({
+  step,
+  title,
+  icon
+}: {
+  step: string;
+  title: string;
+  icon: ReactNode;
+}) {
+  return (
+    <div className="flex items-center gap-2.5 px-0.5">
+      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-xs font-extrabold text-accent">
+        {step}
+      </span>
+      <h2 className="flex min-w-0 items-center gap-1.5 text-sm font-extrabold text-ink sm:text-base [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0 [&_svg]:text-accent">
+        {icon}
+        <span className="min-w-0 break-words">{title}</span>
+      </h2>
+    </div>
+  );
+}
+
+function PanelCard({
   icon,
   title,
-  subtitle,
+  aside,
   children,
   tone
 }: {
   icon: ReactNode;
   title: string;
-  subtitle?: string;
+  aside?: ReactNode;
   children: ReactNode;
   tone?: 'danger';
 }) {
   return (
-    <Surface className={cn('space-y-3 p-3 sm:space-y-4 sm:p-4 md:p-5', HAIRLINE, tone === 'danger' && 'ring-1 ring-negative/30')}>
-      <div className="space-y-0.5">
-        <h3 className="flex items-center gap-1.5 text-xs font-bold text-ink sm:text-sm [&_svg]:h-4 [&_svg]:w-4">
+    <Surface className={cn('min-w-0 space-y-3.5 p-3.5 sm:p-5', CARD_CLASS, tone === 'danger' && 'ring-1 ring-negative/30')}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold text-ink [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0">
           <span className={tone === 'danger' ? 'text-negative' : 'text-accent'}>{icon}</span>
-          {title}
+          <span className="min-w-0 break-words leading-snug">{title}</span>
         </h3>
-        {subtitle && <p className="text-[10.5px] leading-5 text-muted sm:text-xs">{subtitle}</p>}
+        {aside}
       </div>
       {children}
     </Surface>
   );
-}
-
-function formatGapText(gap: number | null): string {
-  if (gap === null) return '—';
-  const abs = Math.abs(Math.round(gap));
-  if (abs === 0) return 'دقیقاً روی خط سربه‌سر';
-  return gap > 0 ? `${toman(abs)} بالاتر از حداقل` : `${toman(abs)} پایین‌تر از حداقل`;
 }
 
 export interface BreakEvenHandoff {
@@ -163,23 +189,29 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
     return m && m > 0 ? Math.round(m) : null;
   }, [goldQuery.data]);
 
-  // تب‌بندی مستقل برای جلوگیری از شلوغی در PWA و وب
-  const [viewTab, setViewTab] = useState<ViewTab>('dashboard');
-
-  // ورودی‌های کسب‌وکار (بدون هیچ نرخ فرضی برای دلار/طلای خرید)
+  // گام ۱: ورودی‌های اصلی کسب‌وکار
   const [inventory, setInventory] = useState('3,000,000,000');
-  const [buyRate, setBuyRate] = useState(''); // کاربر دستی وارد می‌کند یا نرخ زنده را می‌زند
-  const [growthPct, setGrowthPct] = useState<number>(20); // انتخاب خودکار فقط با کلیک روی درصد
   const [deposit, setDeposit] = useState('2,000,000,000');
   const [rent, setRent] = useState('200,000,000');
   const [opex, setOpex] = useState('25,000,000');
   const [margin, setMargin] = useState('30');
+  const [actualSales, setActualSales] = useState('800,000,000');
+
+  // نرخ خرید و پیش‌بینی سال آینده (دلار و طلا)
+  const [buyRate, setBuyRate] = useState('');
+  const [usdGrowthPct, setUsdGrowthPct] = useState<number>(30);
+  const [customNextYearUsd, setCustomNextYearUsd] = useState('');
+
+  const [benchGoldBuy, setBenchGoldBuy] = useState('');
+  const [goldGrowthPct, setGoldGrowthPct] = useState<number>(30);
+  const [customNextYearGold, setCustomNextYearGold] = useState('');
+
+  // روش پرداخت خرید کالا
   const [credit, setCredit] = useState<CreditRatio>('0');
   const [customCreditPct, setCustomCreditPct] = useState('30');
   const [creditCost, setCreditCost] = useState('42');
-  const [actualSales, setActualSales] = useState('800,000,000');
 
-  // سطوح سه‌گانه سربه‌سر
+  // تنظیمات تکمیلی (بسته به‌صورت پیش‌فرض)
   const [monthlyDep, setMonthlyDep] = useState('10,000,000');
   const [ownerLabor, setOwnerLabor] = useState(DEFAULT_OWNER_LABOR_MONTHLY.toLocaleString('en-US'));
   const [ownerPaidInFixed, setOwnerPaidInFixed] = useState('0');
@@ -191,12 +223,11 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
   const [operatingDays, setOperatingDays] = useState(String(DEFAULT_OPERATING_DAYS_PER_MONTH));
   const [avgOrderVal, setAvgOrderVal] = useState('');
 
-  // بنچمارک سرمایه و حفظ موجودی با دلار و طلا (نرخ زنده خودکار، قابل ویرایش دستی)
+  // بنچمارک سرمایه‌گذاری اولیه
   const [benchCurrentUsdOverride, setBenchCurrentUsdOverride] = useState('');
+  const [benchGoldNowOverride, setBenchGoldNowOverride] = useState('');
   const [benchDecorPaid, setBenchDecorPaid] = useState('200,000,000');
   const [benchDecorRecoverable, setBenchDecorRecoverable] = useState('60,000,000');
-  const [benchGoldBuy, setBenchGoldBuy] = useState(''); // بدون عدد ثابت ۶,۰۰۰,۰۰۰
-  const [benchGoldNowOverride, setBenchGoldNowOverride] = useState(''); // بدون عدد ثابت ۱۲,۰۰۰,۰۰۰
   const [appliedIncomingKey, setAppliedIncomingKey] = useState<string | null>(null);
 
   if (incoming) {
@@ -221,17 +252,37 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
 
   const fmtRate = (r: number) => Math.round(r).toLocaleString('en-US');
 
-  // نرخ‌های مؤثر: اگر کاربر دستی وارد نکرده باشد، از نرخ زنده برنامه استفاده می‌شود
+  // نرخ‌های مؤثر امروز و خرید
   const effectiveCurrentUsd = numOr(benchCurrentUsdOverride) > 0 ? numOr(benchCurrentUsdOverride) : (live.rate ?? 0);
   const effectiveCurrentGold = numOr(benchGoldNowOverride) > 0 ? numOr(benchGoldNowOverride) : (liveGold18k ?? 0);
 
-  // نرخ خرید دلار مبنا: ورودی دستی کاربر یا (اگر خالی بود) نرخ زنده تا محاسبات بلافاصله نمایش داده شوند
-  const buyUsdManual = numOr(buyRate);
-  const effectiveBuyUsd = buyUsdManual > 0 ? buyUsdManual : effectiveCurrentUsd;
-  const usingLiveAsBuyUsd = buyUsdManual <= 0 && effectiveCurrentUsd > 0;
+  const effectiveBuyUsd = numOr(buyRate) > 0 ? numOr(buyRate) : effectiveCurrentUsd;
+  const effectiveBuyGold = numOr(benchGoldBuy) > 0 ? numOr(benchGoldBuy) : effectiveCurrentGold;
 
-  // نرخ پایان دوره کاملاً خودکار از درصد انتخابی کاربر
-  const effectiveTargetRate = effectiveBuyUsd > 0 ? presetTargetRate(effectiveBuyUsd, growthPct) : 0;
+  // نرخ‌های پیش‌بینی‌شده سال آینده (دلار و طلا)
+  const nextYearUsdRate =
+    numOr(customNextYearUsd) > 0
+      ? numOr(customNextYearUsd)
+      : effectiveBuyUsd > 0
+        ? presetTargetRate(effectiveBuyUsd, usdGrowthPct)
+        : 0;
+
+  const nextYearGoldRate =
+    numOr(customNextYearGold) > 0
+      ? numOr(customNextYearGold)
+      : effectiveBuyGold > 0
+        ? presetTargetRate(effectiveBuyGold, goldGrowthPct)
+        : 0;
+
+  const effectiveUsdGrowthLabel =
+    effectiveBuyUsd > 0 && nextYearUsdRate > 0
+      ? ((nextYearUsdRate - effectiveBuyUsd) / effectiveBuyUsd) * 100
+      : usdGrowthPct;
+
+  const effectiveGoldGrowthLabel =
+    effectiveBuyGold > 0 && nextYearGoldRate > 0
+      ? ((nextYearGoldRate - effectiveBuyGold) / effectiveBuyGold) * 100
+      : goldGrowthPct;
 
   const effectiveCreditRatio =
     credit === 'custom' ? Math.max(0, Math.min(100, numOr(customCreditPct))) : Number(credit);
@@ -246,13 +297,13 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
         depositTomans: numOr(deposit),
         monthlyRentTomans: numOr(rent),
         monthlyOpexTomans: numOr(opex),
-        targetExchangeRate: effectiveTargetRate,
+        targetExchangeRate: nextYearUsdRate,
         grossMarginPercent: numOr(margin),
         creditRatioPercent: effectiveCreditRatio,
         annualCreditCostPercent: numOr(creditCost),
         actualMonthlySales: numOr(actualSales)
       }),
-    [inventory, effectiveBuyUsd, deposit, rent, opex, effectiveTargetRate, margin, effectiveCreditRatio, creditCost, actualSales]
+    [inventory, effectiveBuyUsd, deposit, rent, opex, nextYearUsdRate, margin, effectiveCreditRatio, creditCost, actualSales]
   );
 
   const threeTier = calcThreeTierBreakEven({
@@ -286,521 +337,484 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
   const preservation = calcInventoryPreservation({
     initialInventoryTomans: numOr(inventory),
     usdRateAtBuy: effectiveBuyUsd,
-    currentUsdRate: effectiveTargetRate,
-    gold18kPriceAtBuy: numOr(benchGoldBuy),
-    currentGold18kPrice: effectiveCurrentGold
+    currentUsdRate: nextYearUsdRate,
+    gold18kPriceAtBuy: effectiveBuyGold,
+    currentGold18kPrice: nextYearGoldRate
   });
 
+  // محاسبه پیش‌بینی طلای سال آینده برای کل سرمایه (کالا + پول پیش)
+  const totalBaseCapital = numOr(inventory) + numOr(deposit);
+  const capitalGoldGrams = effectiveBuyGold > 0 ? totalBaseCapital / effectiveBuyGold : null;
+  const capitalGoldNextYearTomans = capitalGoldGrams !== null && nextYearGoldRate > 0 ? capitalGoldGrams * nextYearGoldRate : null;
+  const goldCapitalGapTomans =
+    capitalGoldNextYearTomans !== null ? Math.max(0, capitalGoldNextYearTomans - totalBaseCapital) : null;
+  const goldMonthlyProfitNeeded = goldCapitalGapTomans !== null ? goldCapitalGapTomans / 12 : null;
+
   const liveTone = live.kind === 'live' ? 'gain' : live.kind === 'stale' ? 'warn' : 'loss';
-  const liveRatesBar = (
-    <div className={cn('grid grid-cols-1 gap-2 p-2.5 sm:grid-cols-2 sm:p-3', HAIRLINE)}>
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[10.5px] font-semibold text-muted sm:text-xs">دلار / تتر زنده</span>
-        <span className="flex items-center gap-1.5">
-          <span className="whitespace-nowrap text-xs font-extrabold tabular-nums text-ink sm:text-sm">
-            {live.rate !== null ? toman(live.rate) : '—'}
-          </span>
-          <StatusDot
-            tone={liveTone}
-            pulse={live.kind === 'live'}
-            label={live.kind === 'live' ? 'زنده' : live.kind === 'stale' ? fmtRelativeAge(live.fetchedAt) : 'نامشخص'}
-          />
-        </span>
-      </div>
-      <div className="flex items-center justify-between gap-2 border-t border-divider/50 pt-2 sm:border-s sm:border-t-0 sm:ps-3 sm:pt-0">
-        <span className="text-[10.5px] font-semibold text-muted sm:text-xs">طلای ۱۸ عیار زنده (گرم)</span>
-        <span className="flex items-center gap-1.5">
-          <span className="whitespace-nowrap text-xs font-extrabold tabular-nums text-ink sm:text-sm">
-            {liveGold18k !== null ? toman(liveGold18k) : goldQuery.isLoading ? 'در حال دریافت...' : '—'}
-          </span>
-          {liveGold18k !== null && <StatusDot tone="gain" pulse label="زنده" />}
-        </span>
-      </div>
-    </div>
-  );
-
   const markupEq = marginToMarkupPercent(numOr(margin));
-  const daysFa = toFaDigits(threeTier.operatingDaysPerMonth);
-  const statusTone =
-    beStatus.kind === 'economic_profit' || beStatus.kind === 'at_economic_be'
-      ? 'gain'
-      : beStatus.kind === 'cash_loss'
-        ? 'loss'
-        : 'warn';
-
-  const tabSwitcher = (
-    <div className={cn('p-1.5', HAIRLINE)}>
-      <SegmentedControl<ViewTab>
-        label="بخش‌های تحلیل فروش سربه‌سر"
-        fill
-        size="sm"
-        value={viewTab}
-        onChange={setViewTab}
-        options={[
-          { value: 'dashboard', label: 'داشبورد و نتایج' },
-          { value: 'inputs', label: 'ورودی‌ها و محاسبات' }
-        ]}
-      />
-    </div>
-  );
-
-  const inputsView = (
-    <div className="space-y-3 sm:space-y-4">
-      <ResultCard
-        icon={<Store aria-hidden />}
-        title="سرمایه اولیه و نرخ‌های خرید"
-        subtitle="قیمت دلار و طلا به‌صورت زنده از بازار خوانده می‌شوند؛ برای محاسبه دقیق نسبت به زمان خرید، نرخ خرید خودتان را دستی وارد کنید."
-      >
-        <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
-          <Field label="سرمایه اولیه خرید کالا" hint="سرمایه در گردش؛ هزینه ثابت ماهانه نیست.">
-            <TomanInput value={inventory} onChange={setInventory} />
-          </Field>
-          <Field label="ودیعه / پول پیش مغازه" hint="پول قابل استرداد در پایان قرارداد">
-            <TomanInput value={deposit} onChange={setDeposit} />
-          </Field>
-          <Field
-            label="قیمت دلار در زمان خرید کالا"
-            hint={usingLiveAsBuyUsd ? 'خالی است؛ فعلاً با نرخ زنده محاسبه می‌شود.' : 'مبنای تبدیل موجودی اولیه به دلار'}
-            labelAside={<ApplyLiveButton rate={live.rate} label="اعمال زنده" onApply={(r) => setBuyRate(fmtRate(r))} />}
-          >
-            <TomanInput
-              value={buyRate}
-              placeholder={live.rate !== null ? `زنده: ${fmtRate(live.rate)}` : 'وارد کردن دستی'}
-              onChange={setBuyRate}
-            />
-          </Field>
-          <Field
-            label="قیمت طلای ۱۸ عیار در زمان خرید (گرم)"
-            hint="برای مقایسه با طلا؛ خالی = بدون مقایسه"
-            labelAside={<ApplyLiveButton rate={liveGold18k} label="اعمال زنده" onApply={(r) => setBenchGoldBuy(fmtRate(r))} />}
-          >
-            <TomanInput
-              value={benchGoldBuy}
-              placeholder={liveGold18k !== null ? `زنده: ${fmtRate(liveGold18k)}` : 'وارد کردن دستی'}
-              onChange={setBenchGoldBuy}
-            />
-          </Field>
-        </div>
-
-        <div className="space-y-2 rounded-xl border border-white/80 bg-surface-2/35 p-3 dark:border-white/10">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <p className="text-[11px] font-bold text-ink sm:text-xs">پیش‌بینی رشد آینده دلار (فقط انتخاب درصد)</p>
-              <p className="text-[10px] text-muted">نرخ پایان دوره به‌صورت خودکار از درصد انتخابی محاسبه می‌شود.</p>
-            </div>
-            <span className="whitespace-nowrap rounded-lg bg-accent/10 px-2 py-1 text-[11px] font-extrabold tabular-nums text-accent sm:text-xs">
-              {effectiveTargetRate > 0 ? toman(effectiveTargetRate) : '—'}
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="سناریوهای رشد دلار">
-            {GROWTH_PERCENT_OPTIONS.map((p) => {
-              const active = growthPct === p;
-              return (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => setGrowthPct(p)}
-                  className={cn(
-                    'h-8 rounded-lg border px-2.5 text-[11px] font-bold transition-colors',
-                    active
-                      ? 'border-accent bg-accent text-white shadow-sm'
-                      : 'border-white/80 bg-card text-muted hover:border-accent/40 hover:text-ink dark:border-white/10'
-                  )}
-                >
-                  {p === 0 ? '۰٪ (ثابت)' : `+${toFaDigits(p)}٪`}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </ResultCard>
-
-      <ResultCard
-        icon={<TrendingUp aria-hidden />}
-        title="هزینه‌های ماهانه، فروش و سود ناخالص"
-        subtitle="برای محاسبه سه سطح سربه‌سر نقدی، حسابداری و اقتصادی."
-      >
-        <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
-          <Field label="اجاره ماهانه" hint="مبلغ ثابت ماهانه">
-            <TomanInput value={rent} onChange={setRent} />
-          </Field>
-          <Field label="سایر هزینه‌های جاری ماهانه" hint="قبض، حقوق، اینترنت، مالیات">
-            <TomanInput value={opex} onChange={setOpex} />
-          </Field>
-          <Field
-            label="درصد سود ناخالص روی قیمت فروش"
-            hint={markupEq !== null ? `معادل ${faPct(markupEq, 1)} افزایش روی قیمت خرید` : 'قبل از کسر هزینه‌ها'}
-          >
-            <Input dir="ltr" inputMode="decimal" value={margin} onChange={(e) => setMargin(e.target.value)} suffix="٪" />
-          </Field>
-          <Field label="فروش واقعی فعلی در ماه" hint="برای مقایسه با فروش موردنیاز">
-            <TomanInput value={actualSales} onChange={setActualSales} />
-          </Field>
-          <Field label="استهلاک ماهانه دکور و تجهیزات" hint="تومان در ماه">
-            <TomanInput value={monthlyDep} onChange={setMonthlyDep} />
-          </Field>
-          <Field label="ارزش کار صاحب مغازه" hint="تومان در ماه">
-            <TomanInput value={ownerLabor} onChange={setOwnerLabor} />
-          </Field>
-          <Field label="روزهای فعالیت در ماه" hint="برای محاسبه فروش روزانه">
-            <Input
-              dir="ltr"
-              inputMode="numeric"
-              value={operatingDays}
-              onChange={(e) => setOperatingDays(groupDigits(e.target.value))}
-              suffix="روز"
-            />
-          </Field>
-          <Field label="میانگین هر سفارش (اختیاری)" hint="تومان — برای تعداد سفارش">
-            <TomanInput value={avgOrderVal} onChange={setAvgOrderVal} />
-          </Field>
-        </div>
-
-        <div className="space-y-2 border-t border-divider/60 pt-3">
-          <p className="text-[11px] font-semibold text-muted sm:text-xs">روش پرداخت سرمایه اولیه کالا (نقدی یا چکی)</p>
-          <SegmentedControl<CreditRatio>
-            label="روش خرید کالا"
-            fill
-            size="sm"
-            value={credit}
-            onChange={setCredit}
-            options={CREDIT_OPTIONS.map(({ value, label }) => ({ value, label }))}
-          />
-          <p className="text-[10.5px] text-muted">
-            {CREDIT_OPTIONS.find((o) => o.value === credit)!.hint}
-            {effectiveCreditRatio > 0 && ` (${toFaDigits(cashSharePct)}٪ نقد / ${toFaDigits(effectiveCreditRatio)}٪ چک)`}
-          </p>
-          {credit === 'custom' && (
-            <Field label="درصد خرید چکی (۰ تا ۱۰۰)" hint="مابقی به‌صورت نقدی ثبت می‌شود">
-              <Input dir="ltr" inputMode="decimal" value={customCreditPct} onChange={(e) => setCustomCreditPct(e.target.value)} suffix="٪" />
-            </Field>
-          )}
-          {effectiveCreditRatio > 0 && (
-            <Field label="کارمزد سالانه خرید چکی" hint="تفاوت نقد و چک در سال">
-              <Input dir="ltr" inputMode="decimal" value={creditCost} onChange={(e) => setCreditCost(e.target.value)} suffix="٪" />
-            </Field>
-          )}
-        </div>
-
-        <Disclosure summary="تنظیمات تکمیلی (دستمزد پرداختی مالک، کارمزد فروش و هزینه فرصت ماهانه سرمایه)">
-          <div className="space-y-3 pt-2">
-            <label className="flex cursor-pointer items-center gap-2 text-[11px] text-muted sm:text-xs">
-              <input
-                type="checkbox"
-                checked={ownerIncluded}
-                onChange={(e) => setOwnerIncluded(e.target.checked)}
-                className="h-4 w-4 rounded border-divider accent-accent"
-              />
-              کل دستمزد صاحب مغازه قبلاً در هزینه‌های جاری ثبت شده است
-            </label>
-            <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
-              {!ownerIncluded && (
-                <Field label="حقوق واقعی پرداختی مالک" hint="فقط مابه‌التفاوت اضافه می‌شود">
-                  <TomanInput value={ownerPaidInFixed} onChange={setOwnerPaidInFixed} />
-                </Field>
-              )}
-              <Field label="کارمزد و متغیر فروش (٪)" hint="درگاه، کمیسیون، مرجوعی">
-                <Input dir="ltr" inputMode="decimal" value={variableSalesPct} onChange={(e) => setVariableSalesPct(e.target.value)} suffix="٪" />
-              </Field>
-              <Field label="هزینه فرصت پول پیش (ماه)" hint="اختیاری">
-                <TomanInput value={depositOppMonthly} onChange={setDepositOppMonthly} />
-              </Field>
-              <Field label="هزینه فرصت تجهیزات (ماه)" hint="اختیاری">
-                <TomanInput value={equipmentOppMonthly} onChange={setEquipmentOppMonthly} />
-              </Field>
-              <Field label="هزینه فرصت موجودی (ماه)" hint="اختیاری">
-                <TomanInput value={inventoryOppMonthly} onChange={setInventoryOppMonthly} />
-              </Field>
-            </div>
-          </div>
-        </Disclosure>
-      </ResultCard>
-
-      <Button type="button" variant="primary" className="w-full" onClick={() => setViewTab('dashboard')}>
-        <BarChart3 className="h-4 w-4" aria-hidden />
-        مشاهده داشبورد و نتایج محاسبات
-      </Button>
-    </div>
-  );
-
-  const dashboardView = !result ? (
-    <ResultPlaceholder>
-      <div className="space-y-3">
-        <p className="text-xs leading-6 sm:text-sm">برای مشاهده داشبورد، ابتدا نرخ دلار را در تب «ورودی‌ها و محاسبات» وارد کنید یا منتظر دریافت نرخ زنده بمانید.</p>
-        <Button type="button" variant="outline" size="sm" onClick={() => setViewTab('inputs')}>
-          رفتن به ورودی‌ها و محاسبات
-        </Button>
-      </div>
-    </ResultPlaceholder>
-  ) : (() => {
-    const r = result;
-    const s = r.stress;
-    const marginPct = Math.max(0, Math.min(100, numOr(margin)));
-    const restockSharePct = Math.max(0, 100 - marginPct);
-    const restockAmountFromActualSales = (numOr(actualSales) * restockSharePct) / 100;
-    const grossProfitFromActualSales = s.actualMonthlyGrossProfit;
-    const operatingGap = grossProfitFromActualSales - r.monthlyFixedCosts;
-
-    return (
-      <div className="space-y-3 sm:space-y-4">
-        <ExecutiveVerdictCard summary={executiveSummary} actualMonthlySales={numOr(actualSales)} />
-
-        {usingLiveAsBuyUsd && (
-          <Notice tone="info">
-            نرخ دلار خرید هنوز دستی وارد نشده است؛ فعلاً نرخ زنده ({toman(effectiveBuyUsd)}) مبنا قرار گرفته. برای تغییر، به تب «ورودی‌ها و محاسبات» بروید.
-          </Notice>
-        )}
-
-        {/* بخش ۱: سه سطح سربه‌سر */}
-        <ResultCard
-          icon={<TrendingUp aria-hidden />}
-          title="حداقل فروش لازم برای ضرر نکردن"
-          subtitle={`بر مبنای ${daysFa} روز فعالیت در ماه`}
-        >
-          {threeTier.ownerLaborDoubleCountPrevented && (
-            <Notice tone="info">
-              {ownerIncluded
-                ? 'کل دستمزد صاحب مغازه در هزینه‌های جاری ثبت شده است؛ بنابراین دوباره محاسبه نمی‌شود.'
-                : `حقوق پرداختی مالک (${toman(numOr(ownerPaidInFixed))}) کسر شد و فقط مابه‌التفاوت (${toman(threeTier.effectiveOwnerLaborMonthly)}) به سطح اقتصادی اضافه شد.`}
-            </Notice>
-          )}
-          {threeTier.tierOrderWarning && <Notice tone="warn">{threeTier.tierOrderWarning}</Notice>}
-          {threeTier.warning && <Notice tone="warn">{threeTier.warning}</Notice>}
-
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            {/* سطح ۱: نقدی */}
-            <div className="flex min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-2xl border border-white/80 bg-surface-2/35 p-3 dark:border-white/10">
-              <div className="space-y-0.5">
-                <p className="text-[11px] font-extrabold text-ink sm:text-xs">۱. سربه‌سر نقدی (بقا)</p>
-                <p className="text-[10px] leading-4 text-muted">هزینه‌های نقدی و جاری</p>
-              </div>
-              <div className="space-y-1.5 border-t border-divider/60 pt-2">
-                <div>
-                  <span className="block text-[9.5px] text-muted">ماهانه</span>
-                  <span className="block whitespace-nowrap text-xs font-extrabold tabular-nums text-ink sm:text-[13px]">
-                    {toman(threeTier.cash.monthlyRequiredSales)}
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-[9.5px] text-muted">روزانه</span>
-                  <span className="block whitespace-nowrap text-[11px] font-bold tabular-nums text-ink sm:text-xs">
-                    {toman(threeTier.cash.dailyRequiredSales)}
-                  </span>
-                </div>
-                <p className="border-t border-divider/50 pt-1 text-[9.5px] leading-4 text-muted">{formatGapText(beStatus.gapToCash)}</p>
-              </div>
-            </div>
-
-            {/* سطح ۲: حسابداری */}
-            <div className="flex min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-2xl border border-white/80 bg-surface-2/35 p-3 dark:border-white/10">
-              <div className="space-y-0.5">
-                <p className="text-[11px] font-extrabold text-ink sm:text-xs">۲. سربه‌سر حسابداری</p>
-                <p className="text-[10px] leading-4 text-muted">جاری + استهلاک تجهیزات</p>
-              </div>
-              <div className="space-y-1.5 border-t border-divider/60 pt-2">
-                <div>
-                  <span className="block text-[9.5px] text-muted">ماهانه</span>
-                  <span className="block whitespace-nowrap text-xs font-extrabold tabular-nums text-ink sm:text-[13px]">
-                    {toman(threeTier.accounting.monthlyRequiredSales)}
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-[9.5px] text-muted">روزانه</span>
-                  <span className="block whitespace-nowrap text-[11px] font-bold tabular-nums text-ink sm:text-xs">
-                    {toman(threeTier.accounting.dailyRequiredSales)}
-                  </span>
-                </div>
-                <p className="border-t border-divider/50 pt-1 text-[9.5px] leading-4 text-muted">{formatGapText(beStatus.gapToAccounting)}</p>
-              </div>
-            </div>
-
-            {/* سطح ۳: اقتصادی */}
-            <div className="flex min-w-0 flex-col justify-between gap-2 overflow-hidden rounded-2xl border border-accent/35 bg-accent/[0.04] p-3">
-              <div className="space-y-0.5">
-                <p className="text-[11px] font-extrabold text-accent sm:text-xs">۳. سربه‌سر اقتصادی</p>
-                <p className="text-[10px] leading-4 text-muted">ارزش کار مالک و هزینه فرصت</p>
-              </div>
-              <div className="space-y-1.5 border-t border-accent/20 pt-2">
-                <div>
-                  <span className="block text-[9.5px] text-muted">ماهانه</span>
-                  <span className="block whitespace-nowrap text-xs font-extrabold tabular-nums text-accent sm:text-[13px]">
-                    {toman(threeTier.economic.monthlyRequiredSales)}
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-[9.5px] text-muted">روزانه</span>
-                  <span className="block whitespace-nowrap text-[11px] font-bold tabular-nums text-ink sm:text-xs">
-                    {toman(threeTier.economic.dailyRequiredSales)}
-                  </span>
-                </div>
-                <p className="border-t border-accent/15 pt-1 text-[9.5px] leading-4 text-muted">{formatGapText(beStatus.gapToEconomic)}</p>
-              </div>
-            </div>
-          </div>
-
-          {/* نردبان ۵ مرحله‌ای وضعیت کل کسب‌وکار */}
-          <div className="space-y-2.5 rounded-xl border border-white/80 bg-surface-2/35 p-3 dark:border-white/10">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-[11px] font-extrabold text-ink sm:text-xs">
-                  وضعیت فعلی با فروش {toman(numOr(actualSales))}
-                </p>
-                <p className="text-[10px] text-muted">{beStatus.description}</p>
-              </div>
-              <Badge tone={statusTone}>
-                {statusTone === 'gain' ? <CheckCircle2 className="h-3 w-3" aria-hidden /> : <AlertTriangle className="h-3 w-3" aria-hidden />}
-                {beStatus.label}
-              </Badge>
-            </div>
-            <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="پله‌های وضعیت کل کسب‌وکار">
-              {[
-                { key: 'cash_loss', title: 'زیان نقدی', range: `کمتر از ${toman(threeTier.cash.monthlyRequiredSales)}`, desc: 'هزینه‌های روزمره پوشش داده نمی‌شوند.', active: beStatus.kind === 'cash_loss', tone: 'loss' as const },
-                { key: 'cash_be', title: 'سربه‌سر نقدی', range: `کف: ${toman(threeTier.cash.monthlyRequiredSales)}`, desc: 'هزینه‌های نقدی پوشش داده می‌شوند.', active: beStatus.kind === 'at_cash_be' || beStatus.kind === 'cash_surplus_accounting_loss', tone: 'warn' as const },
-                { key: 'accounting_be', title: 'سربه‌سر حسابداری', range: `کف: ${toman(threeTier.accounting.monthlyRequiredSales)}`, desc: 'استهلاک هم پوشش داده می‌شود.', active: beStatus.kind === 'at_accounting_be' || beStatus.kind === 'accounting_profit_economic_loss', tone: 'warn' as const },
-                { key: 'economic_be', title: 'سربه‌سر اقتصادی', range: `کف: ${toman(threeTier.economic.monthlyRequiredSales)}`, desc: 'هزینه فرصت و ارزش کار مالک پوشش داده می‌شوند.', active: beStatus.kind === 'at_economic_be', tone: 'neutral' as const },
-                { key: 'economic_profit', title: 'سود اقتصادی', range: `بالاتر از ${toman(threeTier.economic.monthlyRequiredSales)}`, desc: 'مازاد فروش به سود اقتصادی تبدیل می‌شود.', active: beStatus.kind === 'economic_profit', tone: 'gain' as const }
-              ].map((step) => {
-                const activeClasses =
-                  step.tone === 'loss'
-                    ? 'border-negative/50 bg-negative/10 ring-1 ring-negative/25'
-                    : step.tone === 'gain'
-                      ? 'border-positive/50 bg-positive/10 ring-1 ring-positive/25'
-                      : step.tone === 'neutral'
-                        ? 'border-accent/50 bg-accent/10 ring-1 ring-accent/25'
-                        : 'border-amber-500/50 bg-amber-500/10 ring-1 ring-amber-500/25';
-                return (
-                  <li
-                    key={step.key}
-                    className={cn(
-                      'flex min-w-0 flex-col justify-between gap-1 rounded-lg border p-2 text-[10px] transition-colors',
-                      step.active ? activeClasses : 'border-divider/70 bg-card/70 opacity-85'
-                    )}
-                  >
-                    <div className="space-y-0.5">
-                      <div className="flex items-center justify-between gap-1">
-                        <span className={cn('font-extrabold', step.active ? 'text-ink' : 'text-muted')}>{step.title}</span>
-                        {step.active && <span className="rounded bg-card/90 px-1.5 py-0.5 text-[9px] font-bold text-ink ring-1 ring-divider/70">فعلی</span>}
-                      </div>
-                      <p className="text-[9.5px] leading-4 text-muted">{step.desc}</p>
-                    </div>
-                    <p className="border-t border-divider/50 pt-1 text-[9.5px] font-semibold tabular-nums text-ink">{step.range}</p>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </ResultCard>
-
-        {/* بخش ۲: کل سرمایه‌گذاری و هزینه راه‌اندازی */}
-        <StartupCapitalSection
-          deposit={deposit}
-          inventoryCashPortion={inventoryCashPortion}
-          creditDebtTomans={r.creditDebtTomans}
-          buyUsdRate={buyRate || (effectiveBuyUsd > 0 ? fmtRate(effectiveBuyUsd) : '')}
-          currentUsdRate={benchCurrentUsdOverride || (live.rate !== null ? fmtRate(live.rate) : '')}
-          onChangeCurrentUsd={setBenchCurrentUsdOverride}
-          liveUsdRate={live.rate}
-          goldBuyRate={benchGoldBuy}
-          onChangeGoldBuy={setBenchGoldBuy}
-          goldNowRate={benchGoldNowOverride || (liveGold18k !== null ? fmtRate(liveGold18k) : '')}
-          onChangeGoldNow={setBenchGoldNowOverride}
-          decorPaid={benchDecorPaid}
-          onChangeDecorPaid={setBenchDecorPaid}
-          decorRecoverable={benchDecorRecoverable}
-          onChangeDecorRecoverable={setBenchDecorRecoverable}
-          contributionMarginRatioPercent={threeTier.contributionMarginRatioPercent}
-          operatingDaysPerMonth={threeTier.operatingDaysPerMonth}
-          economicBreakEvenMonthlySales={threeTier.economic.monthlyRequiredSales}
-        />
-
-        {/* بخش ۳: افت ارزش پول پیش و خرید چکی */}
-        <ResultCard
-          icon={<Landmark aria-hidden />}
-          title="افت ارزش پول پیش و خرید چکی"
-          subtitle={`سناریوی رشد دلار: +${toFaDigits(growthPct)}٪ (نرخ هدف: ${toman(effectiveTargetRate)})`}
-        >
-          <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
-            <Metric label="پول پیش به دلار (زمان خرید)" value={fmtUSD(r.depositUSD)} sub={`دلار ${toman(effectiveBuyUsd)}`} />
-            <Metric label="ارزش دلاری در پایان دوره" value={fmtUSD(r.depositEndUSD)} sub={`دلار ${toman(effectiveTargetRate)}`} />
-            <Metric
-              label="افت ارزش نسبت به دلار"
-              value={<span className="text-negative">{fmtUSD(r.depositLossUSD)}</span>}
-              sub={toman(r.depositLossTomans)}
-            />
-          </MetricGrid>
-          <KeyValueList
-            dense
-            rows={[
-              { label: 'مانده بدهی خرید چکی', value: <span className="whitespace-nowrap tabular-nums">{toman(r.creditDebtTomans)}</span> },
-              { label: 'بازده خالص خرید چکی', value: faPct(r.netCreditShieldRate * 100) },
-              { label: 'جبران‌شده با خرید چکی', value: <span className="whitespace-nowrap tabular-nums text-positive">{toman(r.creditShieldTomans)}</span> },
-              { label: 'باقی‌مانده برای جبران از فروش', value: <span className="whitespace-nowrap tabular-nums text-negative">{toman(r.uncoveredDepositLossTomans)}</span>, emphasis: true }
-            ]}
-          />
-        </ResultCard>
-
-        {/* بخش ۴: وضعیت فعلی با فروش امروز */}
-        <ResultCard
-          icon={<Siren aria-hidden />}
-          title="وضعیت کسب‌وکار با فروش فعلی"
-          tone={s.meetsBreakEven ? undefined : 'danger'}
-        >
-          <MetricGrid cols={3} className="grid-cols-1 sm:grid-cols-3">
-            <Metric label="فروش واقعی ماهانه" value={toman(numOr(actualSales))} sub={`سود ناخالص: ${toman(s.actualMonthlyGrossProfit)}`} />
-            <Metric label="کل هزینه ماهانه" value={<span className="text-negative">{toman(r.monthlyFixedCosts)}</span>} sub="اجاره + جاری" />
-            <Metric label="فروش لازم برای جبران" value={toman(r.breakEvenMonthlySales)} sub={`روزانه: ${toman(r.breakEvenDailySales)}`} />
-          </MetricGrid>
-          {s.meetsBreakEven ? (
-            <Notice tone="success" title="فروش فعلی کافی است">
-              سود ناخالص فعلی هم هزینه‌های ماهانه و هم سهم ماهانه جبران افت ارزش پول پیش را پوشش می‌دهد.
-            </Notice>
-          ) : (
-            <div role="alert" className="space-y-1.5 rounded-xl border border-negative/30 bg-negative/8 p-3 text-[11px] leading-5 text-ink sm:text-xs">
-              <p className="flex items-center gap-1.5 font-bold text-negative">
-                <AlertTriangle aria-hidden className="h-3.5 w-3.5" />
-                {operatingGap < 0 ? `کسری عملیاتی ماهانه: ${toman(Math.abs(operatingGap))}` : `مازاد عملیاتی: ${toman(operatingGap)} (ناکافی برای افت پول پیش)`}
-              </p>
-              <p className="text-muted">
-                فاصله سود ناخالص فعلی تا هدف: <span className="font-bold text-negative">{toman(s.monthlyShortfallTomans)}</span> در ماه ({fmtUSD(s.monthlyShortfallUSD)}).
-              </p>
-              {s.chequeRisk && (
-                <p className="font-semibold text-negative">هشدار چک: {toman(r.creditDebtTomans)} مانده بدهی چکی دارید.</p>
-              )}
-            </div>
-          )}
-        </ResultCard>
-
-        {/* بخش ۵: بهای جایگزینی کالا */}
-        <ReplacementInventorySection />
-
-        {/* بخش ۶: حفظ موجودی کالا */}
-        <ResultCard icon={<PackageCheck aria-hidden />} title="حفظ موجودی کالا (مقایسه با دلار و طلا)">
-          <KeyValueList
-            dense
-            rows={[
-              { label: 'ارزش اولیه موجودی کالا', value: toman(preservation.initialInventoryTomans) },
-              { label: 'معادل امروز بر اساس دلار', value: toman(preservation.usdReplacementTodayTomans), emphasis: true },
-              {
-                label: 'معادل امروز بر اساس طلای ۱۸ عیار',
-                value: preservation.goldReplacementTodayTomans !== null ? toman(preservation.goldReplacementTodayTomans) : 'نرخ طلای خرید ثبت نشده'
-              }
-            ]}
-          />
-          <p className="rounded-xl border border-white/80 bg-surface-2/35 p-2.5 text-[10.5px] leading-5 text-muted dark:border-white/10 sm:text-xs">
-            با فروش واقعی فعلی ({toman(numOr(actualSales))})، حدود{' '}
-            <span className="font-bold text-ink">{toman(restockAmountFromActualSales)}</span> باید برای خرید مجدد کالا کنار گذاشته شود و{' '}
-            <span className="font-bold text-ink">{toman(grossProfitFromActualSales)}</span> برای هزینه‌ها و سود می‌ماند.
-          </p>
-        </ResultCard>
-      </div>
-    );
-  })();
 
   return (
-    <div className="space-y-3 sm:space-y-4">
-      {liveRatesBar}
-      {tabSwitcher}
-      {viewTab === 'dashboard' ? dashboardView : inputsView}
+    <div className="space-y-5">
+      {/* نوار نرخ‌های زنده بازار */}
+      <div className={cn('grid grid-cols-1 gap-2.5 p-3 sm:grid-cols-2 sm:p-3.5', CARD_CLASS)}>
+        <div className="flex min-w-0 items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-muted">دلار / تتر زنده</span>
+          <span className="flex shrink-0 items-center gap-2">
+            <TomanSpan value={live.rate} className="text-sm font-extrabold text-ink" />
+            <StatusDot
+              tone={liveTone}
+              pulse={live.kind === 'live'}
+              label={live.kind === 'live' ? 'زنده' : live.kind === 'stale' ? fmtRelativeAge(live.fetchedAt) : 'نامشخص'}
+            />
+          </span>
+        </div>
+        <div className="flex min-w-0 items-center justify-between gap-2 border-t border-divider/60 pt-2.5 sm:border-s sm:border-t-0 sm:ps-3.5 sm:pt-0">
+          <span className="text-xs font-semibold text-muted">طلای ۱۸ عیار زنده (گرم)</span>
+          <span className="flex shrink-0 items-center gap-2">
+            <TomanSpan value={liveGold18k} className="text-sm font-extrabold text-ink" />
+            {liveGold18k !== null && <StatusDot tone="gain" pulse label="زنده" />}
+          </span>
+        </div>
+      </div>
+
+      {/* ================= گام ۱: ورود داده‌های کسب‌وکار ================= */}
+      <div className="space-y-3">
+        <SectionHeading step="۱" title="داده‌های کسب‌وکار و پیش‌بینی سال آینده" icon={<Store aria-hidden />} />
+
+        <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
+          {/* کارت ۱: سرمایه، هزینه‌ها و فروش */}
+          <PanelCard icon={<Store aria-hidden />} title="سرمایه، فروش و هزینه‌های ماهانه">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field label="سرمایه اولیه خرید کالا">
+                <TomanInput value={inventory} onChange={setInventory} />
+              </Field>
+              <Field label="ودیعه / پول پیش مغازه">
+                <TomanInput value={deposit} onChange={setDeposit} />
+              </Field>
+              <Field label="اجاره ماهانه">
+                <TomanInput value={rent} onChange={setRent} />
+              </Field>
+              <Field label="سایر هزینه‌های جاری ماهانه">
+                <TomanInput value={opex} onChange={setOpex} />
+              </Field>
+              <Field label="فروش فعلی ماهانه">
+                <TomanInput value={actualSales} onChange={setActualSales} />
+              </Field>
+              <Field
+                label="درصد سود ناخالص فروش"
+                labelAside={
+                  markupEq !== null ? (
+                    <span className="text-2xs font-medium text-subtle">روی خرید: {faPct(markupEq, 0)}</span>
+                  ) : undefined
+                }
+              >
+                <Input dir="ltr" inputMode="decimal" value={margin} onChange={(e) => setMargin(e.target.value)} suffix="٪" />
+              </Field>
+            </div>
+
+            <div className="space-y-2 border-t border-divider/60 pt-3">
+              <p className="text-xs font-semibold text-muted">روش پرداخت خرید کالا</p>
+              <SegmentedControl<CreditRatio>
+                label="روش خرید کالا"
+                fill
+                size="sm"
+                value={credit}
+                onChange={setCredit}
+                options={CREDIT_OPTIONS}
+              />
+              {credit === 'custom' && (
+                <Field label="درصد خرید چکی (۰ تا ۱۰۰)">
+                  <Input dir="ltr" inputMode="decimal" value={customCreditPct} onChange={(e) => setCustomCreditPct(e.target.value)} suffix="٪" />
+                </Field>
+              )}
+              {effectiveCreditRatio > 0 && (
+                <Field label="کارمزد سالانه خرید چکی">
+                  <Input dir="ltr" inputMode="decimal" value={creditCost} onChange={(e) => setCreditCost(e.target.value)} suffix="٪" />
+                </Field>
+              )}
+            </div>
+          </PanelCard>
+
+          {/* کارت ۲: نرخ خرید و پیش‌بینی دلار و طلا سال آینده */}
+          <PanelCard icon={<TrendingUp aria-hidden />} title="پیش‌بینی نرخ دلار و طلا (سال آینده)">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field
+                label="دلار زمان خرید (مبنا)"
+                labelAside={<ApplyLiveButton rate={live.rate} onApply={(r) => setBuyRate(fmtRate(r))} />}
+              >
+                <TomanInput
+                  value={buyRate}
+                  placeholder={live.rate !== null ? fmtRate(live.rate) : 'نرخ دلار'}
+                  onChange={setBuyRate}
+                />
+              </Field>
+              <Field
+                label="طلای ۱۸ زمان خرید (گرم)"
+                labelAside={<ApplyLiveButton rate={liveGold18k} onApply={(r) => setBenchGoldBuy(fmtRate(r))} />}
+              >
+                <TomanInput
+                  value={benchGoldBuy}
+                  placeholder={liveGold18k !== null ? fmtRate(liveGold18k) : 'نرخ طلا'}
+                  onChange={setBenchGoldBuy}
+                />
+              </Field>
+            </div>
+
+            {/* پیش‌بینی دلار سال آینده */}
+            <div className="space-y-2 rounded-xl border border-divider/70 bg-surface-2/40 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
+                  <DollarSign className="h-3.5 w-3.5 text-accent" aria-hidden />
+                  دلار سال آینده
+                </span>
+                <span className="rounded-lg bg-accent/12 px-2 py-0.5 text-xs font-extrabold text-accent">
+                  <TomanSpan value={nextYearUsdRate || null} />
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="درصد رشد دلار سال آینده">
+                {GROWTH_PERCENT_OPTIONS.map((p) => {
+                  const active = customNextYearUsd === '' && usdGrowthPct === p;
+                  return (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => {
+                        setCustomNextYearUsd('');
+                        setUsdGrowthPct(p);
+                      }}
+                      className={cn(
+                        'h-8 rounded-lg border px-2.5 text-xs font-bold transition-colors',
+                        active
+                          ? 'border-accent bg-accent text-on-accent shadow-sm'
+                          : 'border-divider/80 bg-card text-muted hover:border-accent/40 hover:text-ink'
+                      )}
+                    >
+                      +{toFaDigits(p)}٪
+                    </button>
+                  );
+                })}
+              </div>
+              <Input
+                dir="ltr"
+                inputMode="numeric"
+                value={customNextYearUsd}
+                placeholder="یا وارد کردن نرخ دلخواه دلار سال آینده..."
+                onChange={(e) => setCustomNextYearUsd(groupDigits(e.target.value))}
+                suffix="تومان"
+                className="h-9 text-xs"
+              />
+            </div>
+
+            {/* پیش‌بینی طلای ۱۸ عیار سال آینده */}
+            <div className="space-y-2 rounded-xl border border-gold/30 bg-gold/[0.05] p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
+                  <Coins className="h-3.5 w-3.5 text-gold-text" aria-hidden />
+                  طلای ۱۸ عیار سال آینده (گرم)
+                </span>
+                <span className="rounded-lg bg-gold/15 px-2 py-0.5 text-xs font-extrabold text-gold-text">
+                  <TomanSpan value={nextYearGoldRate || null} />
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="درصد رشد طلا سال آینده">
+                {GROWTH_PERCENT_OPTIONS.map((p) => {
+                  const active = customNextYearGold === '' && goldGrowthPct === p;
+                  return (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => {
+                        setCustomNextYearGold('');
+                        setGoldGrowthPct(p);
+                      }}
+                      className={cn(
+                        'h-8 rounded-lg border px-2.5 text-xs font-bold transition-colors',
+                        active
+                          ? 'border-gold bg-gold text-white shadow-sm'
+                          : 'border-divider/80 bg-card text-muted hover:border-gold/50 hover:text-ink'
+                      )}
+                    >
+                      +{toFaDigits(p)}٪
+                    </button>
+                  );
+                })}
+              </div>
+              <Input
+                dir="ltr"
+                inputMode="numeric"
+                value={customNextYearGold}
+                placeholder="یا وارد کردن نرخ دلخواه طلای سال آینده..."
+                onChange={(e) => setCustomNextYearGold(groupDigits(e.target.value))}
+                suffix="تومان"
+                className="h-9 text-xs"
+              />
+            </div>
+          </PanelCard>
+        </div>
+
+        {/* تنظیمات پیشرفته (جمع‌شونده تا فرم اصلی شلوغ نشود) */}
+        <Surface className={cn('px-3.5 py-2 sm:px-5', CARD_CLASS)}>
+          <Disclosure summary="تنظیمات تکمیلی (استهلاک، ارزش کار مالک، روزهای کاری و هزینه فرصت)">
+            <div className="space-y-3 pt-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <Field label="استهلاک ماهانه دکور">
+                  <TomanInput value={monthlyDep} onChange={setMonthlyDep} />
+                </Field>
+                <Field label="ارزش کار مالک (ماهانه)">
+                  <TomanInput value={ownerLabor} onChange={setOwnerLabor} />
+                </Field>
+                <Field label="روزهای کاری در ماه">
+                  <Input dir="ltr" inputMode="numeric" value={operatingDays} onChange={(e) => setOperatingDays(groupDigits(e.target.value))} suffix="روز" />
+                </Field>
+                <Field label="میانگین هر سفارش">
+                  <TomanInput value={avgOrderVal} onChange={setAvgOrderVal} placeholder="اختیاری" />
+                </Field>
+              </div>
+              <label className="flex cursor-pointer items-center gap-2 text-xs text-muted">
+                <input
+                  type="checkbox"
+                  checked={ownerIncluded}
+                  onChange={(e) => setOwnerIncluded(e.target.checked)}
+                  className="h-4 w-4 rounded border-divider accent-accent"
+                />
+                حقوق مالک در هزینه‌های جاری ماهانه لحاظ شده است
+              </label>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {!ownerIncluded && (
+                  <Field label="حقوق پرداختی مالک">
+                    <TomanInput value={ownerPaidInFixed} onChange={setOwnerPaidInFixed} />
+                  </Field>
+                )}
+                <Field label="کارمزد متغیر فروش (٪)">
+                  <Input dir="ltr" inputMode="decimal" value={variableSalesPct} onChange={(e) => setVariableSalesPct(e.target.value)} suffix="٪" />
+                </Field>
+                <Field label="هزینه فرصت پول پیش (ماه)">
+                  <TomanInput value={depositOppMonthly} onChange={setDepositOppMonthly} />
+                </Field>
+                <Field label="هزینه فرصت تجهیزات (ماه)">
+                  <TomanInput value={equipmentOppMonthly} onChange={setEquipmentOppMonthly} />
+                </Field>
+                <Field label="هزینه فرصت موجودی (ماه)">
+                  <TomanInput value={inventoryOppMonthly} onChange={setInventoryOppMonthly} />
+                </Field>
+              </div>
+            </div>
+          </Disclosure>
+        </Surface>
+      </div>
+
+      {/* ================= گام ۲: نتایج و تحلیل کامل ================= */}
+      <div className="space-y-3.5">
+        <SectionHeading step="۲" title="نتایج تحلیل و پیش‌بینی سال آینده" icon={<SlidersHorizontal aria-hidden />} />
+
+        {!result ? (
+          <ResultPlaceholder>
+            <p className="text-sm leading-6">برای نمایش نتایج، نرخ دلار زمان خرید را وارد کنید یا منتظر دریافت نرخ زنده بمانید.</p>
+          </ResultPlaceholder>
+        ) : (() => {
+          const r = result;
+          const s = r.stress;
+          const marginPct = Math.max(0, Math.min(100, numOr(margin)));
+          const restockAmount = (numOr(actualSales) * Math.max(0, 100 - marginPct)) / 100;
+          const operatingGap = s.actualMonthlyGrossProfit - r.monthlyFixedCosts;
+
+          return (
+            <div className="space-y-3.5">
+              {/* کارت ۱: جمع‌بندی اجرایی و سه سطح سربه‌سر */}
+              <ExecutiveVerdictCard summary={executiveSummary} actualMonthlySales={numOr(actualSales)} />
+
+              {/* کارت ۲: تحلیل پیش‌بینی دلار و طلا سال آینده */}
+              <PanelCard
+                icon={<TrendingUp aria-hidden />}
+                title="تأثیر پیش‌بینی دلار و طلای سال آینده روی کسب‌وکار"
+                aside={
+                  <Badge tone={s.meetsBreakEven ? 'gain' : 'loss'}>
+                    {s.meetsBreakEven ? (
+                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
+                    ) : (
+                      <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
+                    )}
+                    {s.meetsBreakEven ? 'فروش فعلی کافی است' : 'نیاز به افزایش فروش'}
+                  </Badge>
+                }
+              >
+                <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                  {/* ستون دلار سال آینده */}
+                  <div className="min-w-0 space-y-2.5 rounded-xl border border-accent/25 bg-accent/[0.03] p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-divider/60 pb-2">
+                      <span className="flex items-center gap-1.5 text-xs font-extrabold text-accent">
+                        <DollarSign className="h-4 w-4 shrink-0" aria-hidden />
+                        سناریوی دلار سال آینده
+                      </span>
+                      <Badge tone="brand">
+                        {effectiveUsdGrowthLabel >= 0 ? `+${faPct(effectiveUsdGrowthLabel, 0)}` : faPct(effectiveUsdGrowthLabel, 0)}
+                      </Badge>
+                    </div>
+                    <KeyValueList
+                      dense
+                      rows={[
+                        { label: 'نرخ دلار سال آینده', value: <TomanSpan value={nextYearUsdRate} className="text-accent" />, emphasis: true },
+                        { label: 'ارزش دلاری پول پیش (امروز)', value: fmtUSD(r.depositUSD) },
+                        { label: 'ارزش دلاری پول پیش (سال آینده)', value: fmtUSD(r.depositEndUSD) },
+                        { label: 'افت قدرت خرید پول پیش', value: <TomanSpan value={r.depositLossTomans} className="text-negative" /> },
+                        { label: 'جایگزینی موجودی کالا با دلار هدف', value: <TomanSpan value={preservation.usdReplacementTodayTomans} /> },
+                        ...(r.creditDebtTomans > 0
+                          ? [{ label: 'جبران‌شده با خرید چکی', value: <TomanSpan value={r.creditShieldTomans} className="text-positive" /> }]
+                          : []),
+                        {
+                          label: 'حداقل فروش ماهانه (با جبران پول پیش)',
+                          value: <TomanSpan value={r.breakEvenMonthlySales} className="text-ink" />,
+                          emphasis: true
+                        }
+                      ]}
+                    />
+                  </div>
+
+                  {/* ستون طلای ۱۸ عیار سال آینده */}
+                  <div className="min-w-0 space-y-2.5 rounded-xl border border-gold/30 bg-gold/[0.04] p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-divider/60 pb-2">
+                      <span className="flex items-center gap-1.5 text-xs font-extrabold text-gold-text">
+                        <Coins className="h-4 w-4 shrink-0" aria-hidden />
+                        سناریوی طلای ۱۸ عیار سال آینده
+                      </span>
+                      <Badge tone="gold">
+                        {effectiveGoldGrowthLabel >= 0 ? `+${faPct(effectiveGoldGrowthLabel, 0)}` : faPct(effectiveGoldGrowthLabel, 0)}
+                      </Badge>
+                    </div>
+                    <KeyValueList
+                      dense
+                      rows={[
+                        { label: 'نرخ هر گرم طلای ۱۸ سال آینده', value: <TomanSpan value={nextYearGoldRate || null} className="text-gold-text" />, emphasis: true },
+                        {
+                          label: 'معادل طلای کل سرمایه (کالا + پیش)',
+                          value: capitalGoldGrams !== null ? `${faNum(capitalGoldGrams, 1)} گرم` : '—'
+                        },
+                        {
+                          label: 'ارزش تومانی معادل طلا سال آینده',
+                          value: <TomanSpan value={capitalGoldNextYearTomans} />
+                        },
+                        {
+                          label: 'جایگزینی موجودی کالا بر پایه طلا',
+                          value: <TomanSpan value={preservation.goldReplacementTodayTomans} />
+                        },
+                        {
+                          label: 'رشد لازم برای هم‌پایی با طلا',
+                          value: <TomanSpan value={goldCapitalGapTomans} className="text-negative" />
+                        },
+                        {
+                          label: 'سود ماهانه اضافه برای حفظ ارزش طلایی',
+                          value: <TomanSpan value={goldMonthlyProfitNeeded} className="text-gold-text" />,
+                          emphasis: true
+                        }
+                      ]}
+                    />
+                  </div>
+                </div>
+
+                {!s.meetsBreakEven && (
+                  <Notice tone="warn" title={operatingGap < 0 ? `کسری عملیاتی ماهانه: ${toman(Math.abs(operatingGap))}` : 'فروش فعلی برای پوشش افت ارزش پول پیش کافی نیست'}>
+                    فاصله سود ناخالص فعلی تا هدف سال آینده: <strong>{toman(s.monthlyShortfallTomans)}</strong> در ماه ({fmtUSD(s.monthlyShortfallUSD)}).
+                    {s.chequeRisk && ` مانده بدهی چکی شما ${toman(r.creditDebtTomans)} است.`}
+                  </Notice>
+                )}
+              </PanelCard>
+
+              {/* کارت ۳: جریان نقدی فروش فعلی و سهم خرید مجدد */}
+              <PanelCard icon={<PackageCheck aria-hidden />} title="تفکیک فروش فعلی و خرید مجدد کالا">
+                <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+                  <div className="min-w-0 rounded-xl border border-divider/70 bg-surface-2/40 p-3">
+                    <p className="text-xs font-semibold text-muted">فروش ماهانه فعلی</p>
+                    <p className="mt-1 text-sm font-extrabold text-ink"><TomanSpan value={numOr(actualSales)} /></p>
+                  </div>
+                  <div className="min-w-0 rounded-xl border border-divider/70 bg-surface-2/40 p-3">
+                    <p className="text-xs font-semibold text-muted">سهم خرید مجدد کالا</p>
+                    <p className="mt-1 text-sm font-extrabold text-ink"><TomanSpan value={restockAmount} /></p>
+                  </div>
+                  <div className="min-w-0 rounded-xl border border-divider/70 bg-surface-2/40 p-3">
+                    <p className="text-xs font-semibold text-muted">سود ناخالص ماهانه</p>
+                    <p className="mt-1 text-sm font-extrabold text-positive"><TomanSpan value={s.actualMonthlyGrossProfit} /></p>
+                  </div>
+                  <div className="min-w-0 rounded-xl border border-divider/70 bg-surface-2/40 p-3">
+                    <p className="text-xs font-semibold text-muted">کل هزینه ثابت ماهانه</p>
+                    <p className="mt-1 text-sm font-extrabold text-negative"><TomanSpan value={r.monthlyFixedCosts} /></p>
+                  </div>
+                </div>
+
+                {/* پله‌های وضعیت ۵ مرحله‌ای (فشرده و تمیز) */}
+                <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5" aria-label="پله‌های وضعیت کسب‌وکار">
+                  {[
+                    { key: 'cash_loss', title: 'زیان نقدی', range: `< ${toman(threeTier.cash.monthlyRequiredSales)}`, active: beStatus.kind === 'cash_loss', tone: 'loss' as const },
+                    { key: 'cash_be', title: 'سربه‌سر نقدی', range: toman(threeTier.cash.monthlyRequiredSales), active: beStatus.kind === 'at_cash_be' || beStatus.kind === 'cash_surplus_accounting_loss', tone: 'warn' as const },
+                    { key: 'accounting_be', title: 'سربه‌سر حسابداری', range: toman(threeTier.accounting.monthlyRequiredSales), active: beStatus.kind === 'at_accounting_be' || beStatus.kind === 'accounting_profit_economic_loss', tone: 'warn' as const },
+                    { key: 'economic_be', title: 'سربه‌سر اقتصادی', range: toman(threeTier.economic.monthlyRequiredSales), active: beStatus.kind === 'at_economic_be', tone: 'neutral' as const },
+                    { key: 'economic_profit', title: 'سود اقتصادی', range: `> ${toman(threeTier.economic.monthlyRequiredSales)}`, active: beStatus.kind === 'economic_profit', tone: 'gain' as const }
+                  ].map((step) => {
+                    const activeCls =
+                      step.tone === 'loss'
+                        ? 'border-negative/50 bg-negative/10 text-negative'
+                        : step.tone === 'gain'
+                          ? 'border-positive/50 bg-positive/10 text-positive'
+                          : step.tone === 'neutral'
+                            ? 'border-accent/50 bg-accent/10 text-accent'
+                            : 'border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300';
+                    return (
+                      <li
+                        key={step.key}
+                        className={cn(
+                          'flex min-w-0 flex-col justify-between gap-1 rounded-xl border p-2.5 text-xs',
+                          step.active ? activeCls : 'border-divider/70 bg-card/70 text-muted opacity-80'
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="min-w-0 break-words font-bold leading-snug">{step.title}</span>
+                          {step.active && <span className="shrink-0 rounded bg-card px-1.5 py-0.5 text-2xs font-extrabold text-ink ring-1 ring-divider">فعلی</span>}
+                        </div>
+                        <span className="truncate text-2xs font-semibold tabular-nums opacity-90">{step.range}</span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </PanelCard>
+
+              {/* بخش‌های تخصصی قابل باز کردن برای جلوگیری از شلوغی */}
+              <Surface className={cn('px-3.5 py-2 sm:px-5', CARD_CLASS)}>
+                <Disclosure summary="تفکیک سرمایه اولیه، دکور و جبران عقب‌ماندگی (دلار و طلا)">
+                  <div className="pt-3">
+                    <StartupCapitalSection
+                      deposit={deposit}
+                      inventoryCashPortion={inventoryCashPortion}
+                      creditDebtTomans={r.creditDebtTomans}
+                      buyUsdRate={buyRate || (effectiveBuyUsd > 0 ? fmtRate(effectiveBuyUsd) : '')}
+                      currentUsdRate={benchCurrentUsdOverride || (live.rate !== null ? fmtRate(live.rate) : '')}
+                      onChangeCurrentUsd={setBenchCurrentUsdOverride}
+                      liveUsdRate={live.rate}
+                      goldBuyRate={benchGoldBuy}
+                      onChangeGoldBuy={setBenchGoldBuy}
+                      goldNowRate={benchGoldNowOverride || (liveGold18k !== null ? fmtRate(liveGold18k) : '')}
+                      onChangeGoldNow={setBenchGoldNowOverride}
+                      decorPaid={benchDecorPaid}
+                      onChangeDecorPaid={setBenchDecorPaid}
+                      decorRecoverable={benchDecorRecoverable}
+                      onChangeDecorRecoverable={setBenchDecorRecoverable}
+                      contributionMarginRatioPercent={threeTier.contributionMarginRatioPercent}
+                      operatingDaysPerMonth={threeTier.operatingDaysPerMonth}
+                      economicBreakEvenMonthlySales={threeTier.economic.monthlyRequiredSales}
+                    />
+                  </div>
+                </Disclosure>
+              </Surface>
+
+              <Surface className={cn('px-3.5 py-2 sm:px-5', CARD_CLASS)}>
+                <Disclosure summary="بررسی بهای جایگزینی و خرید مجدد به‌تفکیک هر کالا">
+                  <div className="pt-3">
+                    <ReplacementInventorySection />
+                  </div>
+                </Disclosure>
+              </Surface>
+            </div>
+          );
+        })()}
+      </div>
     </div>
   );
 }

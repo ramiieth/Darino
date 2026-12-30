@@ -63,10 +63,10 @@ function RowCard({ r }: { r: CompareRow }) {
       </div>
       {ok ? (
         <dl className="mt-2.5 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-          <div className="rounded-xl bg-surface-2/45 px-2.5 py-2"><dt className="text-[10px] text-subtle">ارزش فرضی امروز</dt><dd className="mt-0.5 font-bold text-ink"><Toman v={r.endToman} /></dd></div>
-          <div className="rounded-xl bg-surface-2/45 px-2.5 py-2"><dt className="text-[10px] text-subtle">سود/زیان</dt><dd className="mt-0.5 font-bold"><Usd v={r.pnlUsd} signed compact /> · <Toman v={r.pnlToman} signed /></dd></div>
-          <div className="rounded-xl bg-surface-2/45 px-2.5 py-2"><dt className="text-[10px] text-subtle">بازده تومانی</dt><dd className="mt-0.5 font-bold"><Pct v={r.returnToman} /></dd></div>
-          <div className={cn('rounded-xl px-2.5 py-2', ahead ? 'bg-emerald-500/[0.08]' : 'bg-rose-500/[0.08]')}><dt className="text-[10px] text-subtle">اختلاف با سبد شما</dt><dd className="mt-0.5 font-extrabold"><Usd v={r.vsPortfolioUsd} signed compact /></dd></div>
+          <div className="rounded-xl bg-surface-2/45 px-2.5 py-2"><dt className="text-2xs text-subtle">ارزش فرضی امروز</dt><dd className="mt-0.5 font-bold text-ink"><Toman v={r.endToman} /></dd></div>
+          <div className="rounded-xl bg-surface-2/45 px-2.5 py-2"><dt className="text-2xs text-subtle">سود/زیان</dt><dd className="mt-0.5 font-bold"><Usd v={r.pnlUsd} signed compact /> · <Toman v={r.pnlToman} signed /></dd></div>
+          <div className="rounded-xl bg-surface-2/45 px-2.5 py-2"><dt className="text-2xs text-subtle">بازده تومانی</dt><dd className="mt-0.5 font-bold"><Pct v={r.returnToman} /></dd></div>
+          <div className={cn('rounded-xl px-2.5 py-2', ahead ? 'bg-emerald-500/[0.08]' : 'bg-rose-500/[0.08]')}><dt className="text-2xs text-subtle">اختلاف با سبد شما</dt><dd className="mt-0.5 font-extrabold"><Usd v={r.vsPortfolioUsd} signed compact /></dd></div>
         </dl>
       ) : (
         <>

@@ -77,23 +77,23 @@ export function RecordsTab({
       {/* نوار خلاصه آماری سوابق */}
       <div className="grid gap-3 sm:grid-cols-3">
         <Surface className="border border-divider/80 p-3.5">
-          <p className="text-[11px] font-semibold text-muted">تعداد سوابق ثبت‌شده</p>
+          <p className="text-xs font-semibold text-muted">تعداد سوابق ثبت‌شده</p>
           <p className="mt-1 text-lg font-black text-ink tabular-nums">{toFaDigits(rs.length)} سابقه</p>
-          <p className="mt-0.5 text-[11px] text-subtle">
+          <p className="mt-0.5 text-xs text-subtle">
             {rs.length >= 2 ? `${formatJalali(rs[0].dateTs)} تا ${formatJalali(rs[rs.length - 1].dateTs)}` : 'نیاز به حداقل ۲ سابقه'}
           </p>
         </Surface>
 
         <Surface className="border border-divider/80 p-3.5">
-          <p className="text-[11px] font-semibold text-muted">خالص واریز / برداشت خارجی</p>
+          <p className="text-xs font-semibold text-muted">خالص واریز / برداشت خارجی</p>
           <p className="mt-1 text-lg font-black text-ink">
             {flows.length > 0 ? <Usd v={netFlowsUsd} signed /> : '۰ دلار'}
           </p>
-          <p className="mt-0.5 text-[11px] text-subtle">{toFaDigits(flows.length)} جریان نقدی ثبت‌شده</p>
+          <p className="mt-0.5 text-xs text-subtle">{toFaDigits(flows.length)} جریان نقدی ثبت‌شده</p>
         </Surface>
 
         <Surface className="border border-divider/80 p-3.5 flex flex-col justify-between">
-          <p className="text-[11px] font-semibold text-muted">وضعیت محاسبه بازده واقعی (TWR)</p>
+          <p className="text-xs font-semibold text-muted">وضعیت محاسبه بازده واقعی (TWR)</p>
           <div className="mt-1.5">
             <Badge tone={settings.flowsComplete ? 'gain' : 'warn'}>
               {settings.flowsComplete ? 'بازده واقعی TWR / XIRR فعال' : 'فقط تغییر ارزش (جریان‌ها تکمیل نشده)'}
@@ -109,7 +109,7 @@ export function RecordsTab({
             <History className="h-4 w-4 text-accent" aria-hidden />
             <div>
               <h2 className="text-sm font-extrabold text-ink">تاریخچه سوابق ارزش دارایی</h2>
-              <p className="text-[11px] text-muted">هر رکورد = مجموع ارزش کل سرمایه در یک تاریخ مشخص</p>
+              <p className="text-xs text-muted">هر رکورد = مجموع ارزش کل سرمایه در یک تاریخ مشخص</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -144,7 +144,7 @@ export function RecordsTab({
                       {ch !== null && (
                         <span
                           className={cn(
-                            'rounded-full px-2 py-0.5 text-[10px] font-extrabold',
+                            'rounded-full px-2 py-0.5 text-2xs font-extrabold',
                             ch >= 0 ? 'bg-emerald-500/12 text-positive' : 'bg-rose-500/12 text-negative'
                           )}
                         >
@@ -192,7 +192,7 @@ export function RecordsTab({
         </div>
 
         {opsInfo && opsInfo.internal > 0 && (
-          <p className="rounded-xl bg-surface-2/50 px-3 py-2 text-[11px] text-muted">
+          <p className="rounded-xl bg-surface-2/50 px-3 py-2 text-xs text-muted">
             {opsInfo.internal.toLocaleString('fa-IR')} عملیات داخلی (سواپ، بریج، انتقال) به‌صورت خودکار کنار گذاشته شدند تا بازده واقعی مخدوش نشود.
           </p>
         )}
@@ -232,7 +232,7 @@ export function RecordsTab({
           />
           <span>
             <strong className="font-bold">همهٔ واریز و برداشت‌های خارجی از اولین سابقه تا امروز را ثبت کرده‌ام</strong>
-            <span className="block text-[11px] text-muted">
+            <span className="block text-xs text-muted">
               با فعال کردن این گزینه، بازده واقعی سرمایه‌گذاری (TWR و XIRR) در تب مقایسه نمایش داده می‌شود.
             </span>
           </span>

@@ -63,7 +63,7 @@ export function VanWestendorpChart({
               stroke="rgb(var(--c-divider))"
               strokeDasharray="3,3"
             />
-            <text x={padL - 8} y={yOf(pct) + 4} textAnchor="end" fontSize="11" fill="rgb(var(--c-ink-subtle))">
+            <text x={padL - 8} y={yOf(pct) + 4} textAnchor="end" fontSize="12" fill="rgb(var(--c-ink-subtle))">
               {formatNum(pct)}٪
             </text>
           </g>
@@ -71,7 +71,7 @@ export function VanWestendorpChart({
         {[0, 0.25, 0.5, 0.75, 1].map((f) => {
           const p = minP + f * spanP;
           return (
-            <text key={f} x={xOf(p)} y={H - 12} textAnchor="middle" fontSize="10.5" fill="rgb(var(--c-ink-subtle))">
+            <text key={f} x={xOf(p)} y={H - 12} textAnchor="middle" fontSize="12" fill="rgb(var(--c-ink-subtle))">
               {formatNum(p)}
             </text>
           );
@@ -84,14 +84,14 @@ export function VanWestendorpChart({
 
         <line x1={xOpp} y1={padT} x2={xOpp} y2={padT + plotH} stroke="rgb(var(--c-brand-500))" strokeWidth="1.5" strokeDasharray="4,3" />
         <circle cx={xOpp} cy={yOf(vw.oppPct)} r="5" fill="rgb(var(--c-brand-500))" />
-        <text x={xOpp} y={padT - 7} textAnchor="middle" fontSize="11" fontWeight="700" fill="rgb(var(--c-brand-500))">
+        <text x={xOpp} y={padT - 7} textAnchor="middle" fontSize="12" fontWeight="700" fill="rgb(var(--c-brand-500))">
           OPP: {formatNum(vw.opp)}
         </text>
 
         {xProp !== null && (
           <g>
             <line x1={xProp} y1={padT} x2={xProp} y2={padT + plotH} stroke="rgb(var(--c-ink))" strokeWidth="2" />
-            <text x={xProp} y={padT + 14} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="rgb(var(--c-ink))">
+            <text x={xProp} y={padT + 14} textAnchor="middle" fontSize="12" fontWeight="700" fill="rgb(var(--c-ink))">
               قیمت شما
             </text>
           </g>
@@ -161,7 +161,7 @@ export function CfoMonthlyChart({ cfo, currency }: { cfo: CfoResult; currency: C
               stroke={v === 0 ? 'rgb(var(--c-ink-muted))' : 'rgb(var(--c-divider))'}
               strokeDasharray={v === 0 ? undefined : '3,3'}
             />
-            <text x={padL - 8} y={yOf(v) + 4} textAnchor="end" fontSize="10" fill="rgb(var(--c-ink-subtle))">
+            <text x={padL - 8} y={yOf(v) + 4} textAnchor="end" fontSize="12" fill="rgb(var(--c-ink-subtle))">
               {formatNum(v)}
             </text>
           </g>
@@ -187,7 +187,7 @@ export function CfoMonthlyChart({ cfo, currency }: { cfo: CfoResult; currency: C
                   ماه {formatNum(m.month)} — سود عملیاتی: {formatMoney(m.opProfit, currency)}
                 </title>
               </rect>
-              <text x={cx} y={H - 10} textAnchor="middle" fontSize="11" fill="rgb(var(--c-ink-subtle))">
+              <text x={cx} y={H - 10} textAnchor="middle" fontSize="12" fill="rgb(var(--c-ink-subtle))">
                 م{formatNum(m.month)}
               </text>
             </g>

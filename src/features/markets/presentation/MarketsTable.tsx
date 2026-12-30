@@ -178,21 +178,21 @@ export function MarketsTable({
       {assets.length > 0 && (
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
           <Surface variant="subtle" className="p-3.5">
-            <div className="flex items-center justify-between gap-1 text-[11px] font-semibold text-muted">
+            <div className="flex items-center justify-between gap-1 text-xs font-semibold text-muted">
               <span className="flex items-center gap-1.5"><Activity className="h-3.5 w-3.5 text-accent" />نبض ۲۴ ساعته</span>
-              <span className="num-ltr text-[11px] font-bold text-ink">{toFaDigits(pulse.upPct)}٪ صعودی</span>
+              <span className="num-ltr text-xs font-bold text-ink">{toFaDigits(pulse.upPct)}٪ صعودی</span>
             </div>
             <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-rose-500/25" dir="ltr">
               <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${pulse.upPct}%` }} />
             </div>
-            <div className="mt-1.5 flex items-center justify-between text-[10px] text-subtle">
+            <div className="mt-1.5 flex items-center justify-between text-2xs text-subtle">
               <span className="text-positive">{toFaDigits(pulse.up)} مثبت</span>
               <span className="text-negative">{toFaDigits(pulse.down)} منفی</span>
             </div>
           </Surface>
 
           <Surface variant="subtle" className="p-3.5">
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-muted">
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-muted">
               <TrendingUp className="h-3.5 w-3.5 text-positive" />پیشتاز رشد ۲۴س
             </p>
             {pulse.topGain ? (
@@ -201,7 +201,7 @@ export function MarketsTable({
                   <Logo src={pulse.topGain.image} symbol={pulse.topGain.symbol} size={20} />
                   <span className="truncate text-xs font-extrabold text-ink">{assetDisplayName(pulse.topGain.symbol).name}</span>
                 </span>
-                <span className="shrink-0 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                <span className="shrink-0 rounded-full bg-emerald-500/12 px-2 py-0.5 text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
                   <PercentValue value={pulse.topGain.change24h} tone="none" />
                 </span>
               </button>
@@ -209,7 +209,7 @@ export function MarketsTable({
           </Surface>
 
           <Surface variant="subtle" className="p-3.5">
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-muted">
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-muted">
               <TrendingDown className="h-3.5 w-3.5 text-negative" />بیشترین افت ۲۴س
             </p>
             {pulse.topLoss ? (
@@ -218,7 +218,7 @@ export function MarketsTable({
                   <Logo src={pulse.topLoss.image} symbol={pulse.topLoss.symbol} size={20} />
                   <span className="truncate text-xs font-extrabold text-ink">{assetDisplayName(pulse.topLoss.symbol).name}</span>
                 </span>
-                <span className="shrink-0 rounded-full bg-rose-500/12 px-2 py-0.5 text-[11px] font-extrabold text-rose-600 dark:text-rose-300">
+                <span className="shrink-0 rounded-full bg-rose-500/12 px-2 py-0.5 text-xs font-extrabold text-rose-600 dark:text-rose-300">
                   <PercentValue value={pulse.topLoss.change24h} tone="none" />
                 </span>
               </button>
@@ -226,11 +226,11 @@ export function MarketsTable({
           </Surface>
 
           <Surface variant="subtle" className="p-3.5">
-            <p className="text-[11px] font-semibold text-muted">ارزش کل فهرست</p>
+            <p className="text-xs font-semibold text-muted">ارزش کل فهرست</p>
             <p className="mt-1.5 whitespace-nowrap text-sm font-extrabold text-ink">
               <MoneyValue value={pulse.totalMcap} compact />
             </p>
-            <p className="mt-0.5 text-[10px] text-subtle">{toFaDigits(assets.length)} دارایی فعال</p>
+            <p className="mt-0.5 text-2xs text-subtle">{toFaDigits(assets.length)} دارایی فعال</p>
           </Surface>
         </div>
       )}
@@ -488,12 +488,12 @@ export function AthDistanceCell({ info }: { info: ComputedAthAndRangeInfo | null
   return (
     <div className="min-w-[165px] max-w-[215px] space-y-1 text-xs">
       <div className="flex items-center justify-between gap-1.5">
-        <span className="whitespace-nowrap text-[11px] text-muted">
+        <span className="whitespace-nowrap text-xs text-muted">
           سقف: <strong className="font-extrabold text-ink">{info.athPriceFa}</strong>
         </span>
         <span
           className={cn(
-            'shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-extrabold',
+            'shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-2xs font-extrabold',
             isNearAth
               ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
               : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
@@ -502,7 +502,7 @@ export function AthDistanceCell({ info }: { info: ComputedAthAndRangeInfo | null
           {info.drawdownClearFa}
         </span>
       </div>
-      <p className="truncate text-[10px] text-subtle">زمان سقف: {info.elapsedSinceAthFa}</p>
+      <p className="truncate text-2xs text-subtle">زمان سقف: {info.elapsedSinceAthFa}</p>
     </div>
   );
 }
@@ -512,10 +512,10 @@ export function RangeDurationCell({ info }: { info: ComputedAthAndRangeInfo | nu
   return (
     <div className="min-w-[175px] max-w-[225px] space-y-1 text-xs">
       <div className="flex items-center justify-between gap-1.5">
-        <span className="truncate text-[11px] font-bold text-ink" title={info.rangeBandFormatted}>
+        <span className="truncate text-xs font-bold text-ink" title={info.rangeBandFormatted}>
           {info.rangeBandFormatted}
         </span>
-        <span className="shrink-0 whitespace-nowrap rounded-full bg-indigo-500/15 px-2 py-0.5 text-[10px] font-extrabold text-indigo-700 dark:text-indigo-300">
+        <span className="shrink-0 whitespace-nowrap rounded-full bg-indigo-500/15 px-2 py-0.5 text-2xs font-extrabold text-indigo-700 dark:text-indigo-300">
           {info.rangeDurationFa}
         </span>
       </div>
@@ -533,7 +533,7 @@ export function RangeDurationCell({ info }: { info: ComputedAthAndRangeInfo | nu
             style={{ width: `${Math.max(6, Math.min(100, info.positionInRangePct))}%` }}
           />
         </div>
-        <span className="shrink-0 whitespace-nowrap text-[10px] text-muted">{info.rangeStatusLabelFa}</span>
+        <span className="shrink-0 whitespace-nowrap text-2xs text-muted">{info.rangeStatusLabelFa}</span>
       </div>
     </div>
   );
@@ -765,7 +765,7 @@ const MarketCard = memo(function MarketCard({
               <MoneyValue value={asset.price && asset.price > 0 ? asset.price : null} />
             </p>
             <div className="mt-0.5 flex justify-end">
-              <span className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold', changePillTone)}>
+              <span className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-xs font-bold', changePillTone)}>
                 <PercentValue value={asset.change24h} tone="none" />
               </span>
             </div>
@@ -774,15 +774,15 @@ const MarketCard = memo(function MarketCard({
 
         {/* ردیف دوم: کارت فشرده سقف تاریخی و وضعیت کانال رنج */}
         {athRange && (
-          <div className="space-y-1.5 rounded-field border border-divider/60 bg-surface-2/45 px-3 py-2 text-[11px]">
+          <div className="space-y-1.5 rounded-field border border-divider/60 bg-surface-2/45 px-3 py-2 text-xs">
             <div className="flex items-center justify-between gap-2">
               <span className="truncate text-muted">
                 سقف: <strong className="font-bold text-ink">{athRange.athPriceFa}</strong>
-                <span className="ms-1 text-[10px] text-subtle">({athRange.elapsedSinceAthFa})</span>
+                <span className="ms-1 text-2xs text-subtle">({athRange.elapsedSinceAthFa})</span>
               </span>
               <span
                 className={cn(
-                  'shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-extrabold',
+                  'shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-2xs font-extrabold',
                   athRange.drawdownFromAthPct >= -5
                     ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                     : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
@@ -795,7 +795,7 @@ const MarketCard = memo(function MarketCard({
               <span className="truncate text-muted">
                 رنج: <strong className="font-bold text-ink">{athRange.rangeBandFormatted}</strong>
               </span>
-              <span className="shrink-0 whitespace-nowrap rounded-full bg-indigo-500/15 px-2 py-0.5 text-[10px] font-extrabold text-indigo-700 dark:text-indigo-300">
+              <span className="shrink-0 whitespace-nowrap rounded-full bg-indigo-500/15 px-2 py-0.5 text-2xs font-extrabold text-indigo-700 dark:text-indigo-300">
                 {athRange.rangeDurationFa}
               </span>
             </div>
@@ -813,27 +813,27 @@ const MarketCard = memo(function MarketCard({
                   style={{ width: `${Math.max(6, Math.min(100, athRange.positionInRangePct))}%` }}
                 />
               </div>
-              <span className="shrink-0 whitespace-nowrap text-[10px] text-muted">{athRange.rangeStatusLabelFa}</span>
+              <span className="shrink-0 whitespace-nowrap text-2xs text-muted">{athRange.rangeStatusLabelFa}</span>
             </div>
           </div>
         )}
 
         {/* ردیف سوم: بازده ۷ روز، ۳۰ روز و ارزش بازار بدون شکستگی */}
-        <div className="grid grid-cols-3 gap-2 border-t border-divider/50 pt-2 text-[11px]">
+        <div className="grid grid-cols-3 gap-2 border-t border-divider/50 pt-2 text-xs">
           <div className="min-w-0">
-            <span className="block text-[10px] text-subtle">۷ روز</span>
+            <span className="block text-2xs text-subtle">۷ روز</span>
             <span className="whitespace-nowrap font-semibold">
               <PercentValue value={asset.change7d} />
             </span>
           </div>
           <div className="min-w-0 text-center">
-            <span className="block text-[10px] text-subtle">۳۰ روز</span>
+            <span className="block text-2xs text-subtle">۳۰ روز</span>
             <span className="whitespace-nowrap font-semibold">
               <PercentValue value={asset.change30d} />
             </span>
           </div>
           <div className="min-w-0 text-end">
-            <span className="block text-[10px] text-subtle">ارزش بازار</span>
+            <span className="block text-2xs text-subtle">ارزش بازار</span>
             <span className="whitespace-nowrap font-semibold text-muted">
               <MoneyValue value={asset.marketCap && asset.marketCap > 0 ? asset.marketCap : null} compact />
             </span>

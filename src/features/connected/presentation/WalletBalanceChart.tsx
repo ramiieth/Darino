@@ -232,7 +232,7 @@ export function WalletBalanceChart({ portfolio, network }: { portfolio: Connecte
         </div>
 
         {high !== null && low !== null && (
-          <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
             <span className="inline-flex items-center gap-1 rounded-full bg-surface-2/70 px-2.5 py-1">
               <span>بیشینه:</span>
               <MoneyValue value={high} className="font-semibold text-ink" />

@@ -77,7 +77,7 @@ export function CoinPicker({
                   <bdi dir="ltr" className={cn('font-latin text-xs font-bold', active ? 'text-accent' : 'text-ink')}>
                     {coin.symbol}
                   </bdi>
-                  <span className="w-full truncate text-[11px] text-muted">{coin.name}</span>
+                  <span className="w-full truncate text-xs text-muted">{coin.name}</span>
                 </button>
               );
             })}

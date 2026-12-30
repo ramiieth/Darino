@@ -53,7 +53,7 @@ function Understood({ a }: { a: ShopAnswer }) {
   return (
     <ul className="flex flex-wrap items-center gap-1.5" aria-label="برداشت دستیار از درخواست">
       {chips.map((c) => <li key={c} className="rounded-full bg-surface-2 px-2.5 py-1 text-xs text-muted">{toFaDigits(c)}</li>)}
-      <li className="text-[11px] text-subtle">به‌روزرسانی {fmtRelativeAge(a.fetchedAt)}</li>
+      <li className="text-xs text-subtle">به‌روزرسانی {fmtRelativeAge(a.fetchedAt)}</li>
     </ul>
   );
 }
@@ -90,7 +90,7 @@ function TopPicks({ a }: { a: ShopAnswer }) {
                 <Surface className="flex h-full gap-3 p-3">
                   <div className="relative shrink-0">
                     <Thumb src={p.item.image} className="h-16 w-16" />
-                    <span className="absolute -top-1.5 start-1 rounded-full bg-warn px-1.5 text-[10px] font-bold text-white">{toFaDigits(n + 2)}</span>
+                    <span className="absolute -top-1.5 start-1 rounded-full bg-warn px-1.5 text-2xs font-bold text-white">{toFaDigits(n + 2)}</span>
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">
                     <a href={p.item.url} target="_blank" rel="noopener noreferrer" className="line-clamp-2 text-sm font-semibold leading-6 text-ink hover:text-accent">{p.item.title}</a>
@@ -124,7 +124,7 @@ function InstallmentStores({ a }: { a: ShopAnswer }) {
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <p className="truncate text-sm font-bold text-ink">{st.title}</p>
                   {st.summary && <p className="line-clamp-1 text-xs text-muted">{st.summary}</p>}
-                  <p className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <p className="flex flex-wrap items-center gap-1.5 text-xs">
                     {st.facts.map((f) => <span key={f.label} className="rounded-full bg-positive/10 px-2 py-0.5 font-semibold text-positive">{toFaDigits(f.value)}</span>)}
                     {st.location && <span className="text-subtle">{st.location}</span>}
                   </p>
@@ -160,7 +160,7 @@ function DirectLinks({ a }: { a: ShopAnswer }) {
 function SourcesLine({ a }: { a: ShopAnswer }) {
   if (!a.sources.length) return null;
   return (
-    <p className="text-[11px] leading-5 text-subtle">
+    <p className="text-xs leading-5 text-subtle">
       منابع: {a.sources.map((s, n) => (
         <span key={s.service}>
           {n > 0 && ' · '}

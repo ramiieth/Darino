@@ -274,7 +274,7 @@ export default function VariationalPage() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="font-bold text-ink">بازارهای شاخص پروتکل وریشنال (Omni)</h2>
-              <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-muted tabular-nums">
+              <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-muted tabular-nums">
                 {toFaDigits(filteredMarkets.length)}
               </span>
             </div>

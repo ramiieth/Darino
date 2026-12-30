@@ -110,7 +110,7 @@ function TradeLevelsPreview({
                   <text
                     x={238}
                     y={y + 3.5}
-                    fontSize={11}
+                    fontSize={12}
                     fontWeight={600}
                     fill={c.stroke}
                     style={{ fontFamily: 'ui-monospace, monospace' }}
@@ -417,7 +417,7 @@ export function Mt5RiskManagerCalculator() {
             </option>
           ))}
         </Select>
-        <p className="mt-1 text-[11px] text-muted">{preset.brokerNote}</p>
+        <p className="mt-1 text-xs text-muted">{preset.brokerNote}</p>
       </Field>
 
       <div>
@@ -490,7 +490,7 @@ export function Mt5RiskManagerCalculator() {
                 key={r}
                 type="button"
                 onClick={() => applyTpRatio(r)}
-                className="rounded-control border border-divider-strong px-1.5 py-0.5 text-[11px] font-semibold text-muted hover:bg-surface-2 hover:text-ink"
+                className="rounded-control border border-divider-strong px-1.5 py-0.5 text-xs font-semibold text-muted hover:bg-surface-2 hover:text-ink"
               >
                 {r}R
               </button>
@@ -508,7 +508,7 @@ export function Mt5RiskManagerCalculator() {
             <Input dir="ltr" inputMode="decimal" value={maxDailyLossPct} onChange={(e) => setMaxDailyLossPct(e.target.value)} suffix="%" />
           </Field>
           <div className="flex flex-col justify-end rounded-field border border-divider bg-surface-2/60 px-3 py-2">
-            <span className="text-[11px] text-muted">جمع خودکار امروز</span>
+            <span className="text-xs text-muted">جمع خودکار امروز</span>
             <MoneyValue value={todayRealizedPnlUsd} signed tone="auto" className="text-sm font-bold" />
           </div>
         </div>
@@ -666,7 +666,7 @@ export function Mt5RiskManagerCalculator() {
                     <button
                       type="button"
                       onClick={() => setDailyTrades([])}
-                      className="text-[11px] font-semibold text-negative hover:underline"
+                      className="text-xs font-semibold text-negative hover:underline"
                     >
                       پاک کردن لیست امروز
                     </button>

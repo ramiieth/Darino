@@ -53,7 +53,7 @@ export function CostSummaryPanel({ portfolio, links }: { portfolio: ConnectedPor
         <span className="block text-sm font-semibold text-ink">
           {row.provider === 'perp' ? row.asset.name : tokenName(row.asset.symbol, row.asset.name)}
         </span>
-        <span className="mt-0.5 block text-[11px] text-muted">
+        <span className="mt-0.5 block text-xs text-muted">
           {row.sourceLabel} · {[...row.chains].map((c) => chainIdentity(c).name).join(' · ')}
         </span>
       </div>
@@ -117,8 +117,8 @@ export function CostSummaryPanel({ portfolio, links }: { portfolio: ConnectedPor
       >
         <MoneyValue digits={2} value={value} signed tone="auto" state={row.stale ? 'stale' : 'ready'} className="font-semibold" />
         <PercentValue value={row.basis !== null && row.basis > 0 ? (value / row.basis) * 100 : null} className="text-xs" />
-        {estimate && <span className="text-[10px] text-muted">{row.stale ? 'برآورد ذخیره‌شده' : 'برآورد موجودی فعلی'}</span>}
-        {row.valuation.unknown !== '0' && <span className="text-[10px] text-muted">فقط بخش دارای بهای خرید</span>}
+        {estimate && <span className="text-2xs text-muted">{row.stale ? 'برآورد ذخیره‌شده' : 'برآورد موجودی فعلی'}</span>}
+        {row.valuation.unknown !== '0' && <span className="text-2xs text-muted">فقط بخش دارای بهای خرید</span>}
       </div>
     );
   };
@@ -134,7 +134,7 @@ export function CostSummaryPanel({ portfolio, links }: { portfolio: ConnectedPor
             <h2 id="dashboard-cost-title" className="text-base font-bold text-ink">
               بهای خرید و سود و زیان
             </h2>
-            <p className="text-[11px] text-muted">کیف پول · پرپچوال · بوروس</p>
+            <p className="text-xs text-muted">کیف پول · پرپچوال · بوروس</p>
           </div>
         </div>
         <Button
@@ -193,7 +193,7 @@ export function CostSummaryPanel({ portfolio, links }: { portfolio: ConnectedPor
                     </td>
                     <td>
                       <MoneyValue digits={2} value={row.price} />
-                      {row.provider === 'arcus' && <span className="block text-[10px] text-muted">واحد حساب</span>}
+                      {row.provider === 'arcus' && <span className="block text-2xs text-muted">واحد حساب</span>}
                     </td>
                     <td>
                       <MoneyValue digits={2} value={row.avgCost} />
@@ -201,7 +201,7 @@ export function CostSummaryPanel({ portfolio, links }: { portfolio: ConnectedPor
                     <td>
                       <MoneyValue digits={2} value={row.basis} />
                       {row.valuation.unknown !== '0' && row.basis !== null && (
-                        <span className="block text-[10px] text-muted">بخش مشخص</span>
+                        <span className="block text-2xs text-muted">بخش مشخص</span>
                       )}
                     </td>
                     <td>
@@ -251,11 +251,11 @@ export function CostSummaryPanel({ portfolio, links }: { portfolio: ConnectedPor
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-xl border border-divider/70 bg-surface-2/45 p-3">
-                    <p className="mb-1 text-[11px] text-muted">ارزش روز</p>
+                    <p className="mb-1 text-xs text-muted">ارزش روز</p>
                     <AssetValue moneyDigits={2} stale={row.stale} value={row.priced ? row.value.toNumber() : null} primaryClassName="text-base font-bold" />
                   </div>
                   <div className="rounded-xl border border-divider/70 bg-surface-2/45 p-3 text-end">
-                    <p className="mb-1 text-[11px] text-muted">سود و زیان باز</p>
+                    <p className="mb-1 text-xs text-muted">سود و زیان باز</p>
                     {gain(row)}
                   </div>
                 </div>
@@ -279,7 +279,7 @@ export function CostSummaryPanel({ portfolio, links }: { portfolio: ConnectedPor
                       }
                     ].map((item) => (
                       <div key={item.label} className="min-w-0">
-                        <dt className="mb-1 text-[11px] text-muted">{item.label}</dt>
+                        <dt className="mb-1 text-xs text-muted">{item.label}</dt>
                         <dd className="break-words font-medium">{item.value}</dd>
                       </div>
                     ))}

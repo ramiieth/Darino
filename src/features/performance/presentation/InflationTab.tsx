@@ -24,7 +24,7 @@ import { Pct, SourceLine, Toman, Usd } from './parts';
 function Answer({ n, q, children }: { n: string; q: string; children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-3 py-3.5">
-      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-[11px] font-black text-accent">
+      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-xs font-black text-accent">
         {n}
       </span>
       <div className="min-w-0 flex-1">
@@ -97,7 +97,7 @@ export function InflationTab({
           )}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold text-muted">رشد واقعی دلاری (پس از تورم آمریکا)</span>
+            <span className="text-xs font-semibold text-muted">رشد واقعی دلاری (پس از تورم آمریکا)</span>
             {inf.realUsd !== null &&
               (inf.realUsd >= 0 ? (
                 <ShieldCheck className="h-4 w-4 text-positive" />
@@ -108,7 +108,7 @@ export function InflationTab({
           <p className="mt-1.5 text-2xl font-black text-ink">
             {inf.realUsd !== null ? <Pct v={inf.realUsd} /> : <span className="text-sm text-subtle">داده کافی نیست</span>}
           </p>
-          <p className="mt-1 text-[11px] text-muted">
+          <p className="mt-1 text-xs text-muted">
             اسمی دلاری: <Pct v={inf.nominalUsd} />
           </p>
         </Surface>
@@ -124,23 +124,23 @@ export function InflationTab({
           )}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold text-muted">رشد واقعی تومانی (پس از تورم ایران)</span>
+            <span className="text-xs font-semibold text-muted">رشد واقعی تومانی (پس از تورم ایران)</span>
             <Percent className="h-4 w-4 text-accent" />
           </div>
           <p className="mt-1.5 text-2xl font-black text-ink">
             {inf.realToman !== null ? <Pct v={inf.realToman} /> : <span className="text-sm text-subtle">نیاز به شاخص CPI</span>}
           </p>
-          <p className="mt-1 text-[11px] text-muted">
+          <p className="mt-1 text-xs text-muted">
             اسمی تومانی: <Pct v={inf.nominalToman} />
           </p>
         </Surface>
 
         <Surface className="border border-indigo-500/25 bg-indigo-500/[0.04] p-4">
-          <span className="text-[11px] font-semibold text-muted">تفکیک اثر نرخ دلار از رشد دارایی</span>
+          <span className="text-xs font-semibold text-muted">تفکیک اثر نرخ دلار از رشد دارایی</span>
           <p className="mt-1.5 text-base font-black text-ink">
             {inf.fx ? <Toman v={inf.fx.fromUsdValue} signed /> : <span className="text-sm text-subtle">—</span>}
           </p>
-          <p className="mt-1 text-[11px] text-muted">
+          <p className="mt-1 text-xs text-muted">
             {inf.fx ? (
               <>
                 اثر تغییر نرخ دلار: <Toman v={inf.fx.fromRate} signed /> (<Pct v={inf.fx.rateChange} />)
@@ -215,7 +215,7 @@ export function InflationTab({
                     </>
                   )}
                   {analysis.returns && !analysis.returns.qualified && (
-                    <span className="mt-0.5 block text-[11px] text-subtle">
+                    <span className="mt-0.5 block text-xs text-subtle">
                       این اعداد بر پایهٔ «تغییر ارزش» است و اثر واریز/برداشت خارجی را جدا نمی‌کند.
                     </span>
                   )}
@@ -295,7 +295,7 @@ export function InflationTab({
                 <Pct v={inf.nominalToman} />
               </li>
             </ul>
-            <p className="mt-2 text-[11px] leading-5 text-subtle">
+            <p className="mt-2 text-xs leading-5 text-subtle">
               رشد دلار آزاد و طلا نشانهٔ افت ارزش ریال است اما جایگزین تورم رسمی نیست.
             </p>
           </div>

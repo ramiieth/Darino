@@ -245,14 +245,11 @@ export function SnappPayCalculator() {
   return (
     <div className="space-y-4">
       {/* نوار معرفی و تنظیمات سراسری */}
-      <Surface className="space-y-4 border-divider/85 p-3.5 sm:p-4">
+      <Surface className="space-y-4 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-3.5 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
               قیمت‌گذاری اسنپ‌پی (با حساب کارمزد، ماندن در انبار و تأخیر واریز)
-            </p>
-            <p className="mt-0.5 text-xs leading-5 text-muted">
-              قیمت پیشنهادی اسنپ‌پی را طوری حساب می‌کند که هم کارمزد صنفی اسنپ‌پی، هم خواب کالا در انبار و هم تاخیر واریز وجه پوشش داده شود.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -469,7 +466,7 @@ export function SnappPayCalculator() {
       {/* جدول کالاها */}
       <Surface className="space-y-3 p-4 md:p-5">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+          <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
             <CreditCard className="h-4 w-4 text-accent" aria-hidden />
             جدول قیمت‌گذاری کالاها ({toFaDigits(filteredRows.length)})
           </h3>
@@ -498,7 +495,7 @@ export function SnappPayCalculator() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-sm font-bold text-ink">{row.name}</p>
-                      <p className="mt-0.5 text-[11px] text-muted">
+                      <p className="mt-0.5 text-xs text-muted">
                         خرید: {tomanExact(row.buyPrice)} · سود {faPct(row.appliedProfitPercent, 0)} · کارمزد{' '}
                         {faPct(row.appliedFeePercent, 0)} · خواب {toFaDigits(row.averageHoldingDays.toFixed(1))} روز
                       </p>
@@ -511,7 +508,7 @@ export function SnappPayCalculator() {
                   {!row.isValid ? (
                     <Notice tone="error">{row.errorReason}</Notice>
                   ) : (
-                    <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-[11px]">
+                    <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-xs">
                       <div>
                         <p className="text-muted">قیمت نقد معمولی</p>
                         <p className="font-bold text-ink">{tomanExact(row.ordinaryCashPrice)}</p>
@@ -550,7 +547,7 @@ export function SnappPayCalculator() {
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
+                  <tr className="border-b border-divider text-right text-xs font-bold text-muted">
                     <th className="py-2 pe-3">کالا و مشخصات</th>
                     <th className="py-2 pe-3">قیمت نقد معمولی</th>
                     <th className="py-2 pe-3">نقد (با تورم انبار)</th>
@@ -566,7 +563,7 @@ export function SnappPayCalculator() {
                     <tr key={row.id} className="hover:bg-surface-2/30">
                       <td className="py-2.5 pe-3">
                         <p className="font-bold text-ink">{row.name}</p>
-                        <p className="mt-0.5 text-[11px] text-muted">
+                        <p className="mt-0.5 text-xs text-muted">
                           خرید: {tomanExact(row.buyPrice)} · سود {faPct(row.appliedProfitPercent, 0)} · کارمزد{' '}
                           {faPct(row.appliedFeePercent, 0)} · خواب {toFaDigits(row.averageHoldingDays.toFixed(1))} روز
                         </p>

@@ -22,9 +22,9 @@ const signTone = (v: number) => (v > FLAT_EV ? 'text-positive' : v < -FLAT_EV ? 
 function Stat({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: string }) {
   return (
     <div>
-      <p className="text-[11px] text-muted">{label}</p>
+      <p className="text-xs text-muted">{label}</p>
       <p className={cn('num-ltr text-base font-bold', tone ?? 'text-ink')}><AmountText text={value} /></p>
-      {sub && <p className="text-[11px] text-subtle">{sub}</p>}
+      {sub && <p className="text-xs text-subtle">{sub}</p>}
     </div>
   );
 }
@@ -98,7 +98,7 @@ export function BaseRatePanel({ symbol, direction, entry, stop, target }: {
           {r.stopVsHourRange !== null && r.stopVsHourRange < 1 && (
             <Notice tone="warn">استاپ شما {fa(r.stopVsHourRange, 2)} برابر دامنهٔ معمول یک ساعتِ این بازار است — داخل نوسان عادی؛ احتمالاً بدون اشتباه بودن ایده استاپ می‌خورید.</Notice>
           )}
-          <p className="text-[11px] leading-5 text-subtle">
+          <p className="text-xs leading-5 text-subtle">
             {coin} · کندل {h.interval} از {faDate(r.from)} تا {faDate(r.to)} · {fa(r.trials)} شروع، نمونهٔ مؤثر {fa(r.effective)} (شروع‌های هم‌پوشان مستقل نیستند؛ زیر {fa(MIN_EFFECTIVE)} فرضیه).
             {' '}فاصله‌ها با نوسان هر لحظه نسبت به امروز مقیاس شده‌اند؛ استاپ و هدف در یک کندل = استاپ؛ لغزش و فاندینگ لحاظ نشده؛ کارمزد تیکر ۰٫۰۴۵٪ هر طرف.
             {' '}این ورود تصادفی است نه پیش‌بینی ستاپ شما، و فقط دورهٔ اخیر را می‌بیند.

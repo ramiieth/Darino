@@ -120,7 +120,7 @@ export default function ConnectedPage() {
                 <Wallet className="h-4 w-4" aria-hidden />
               </span>
               <p className="text-xs font-bold text-muted sm:text-sm">ارزش کل حساب‌های متصل</p>
-              <Badge tone={portfolio.stale ? 'warn' : 'gain'} className="text-[10px]">
+              <Badge tone={portfolio.stale ? 'warn' : 'gain'} className="text-2xs">
                 {portfolio.loading ? 'در حال همگام‌سازی' : portfolio.stale ? 'نیاز به تازه‌سازی' : 'فقط‌خواندنی · امن'}
               </Badge>
             </div>

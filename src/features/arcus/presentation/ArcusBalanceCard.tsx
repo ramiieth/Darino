@@ -16,7 +16,7 @@ export function ArcusBalanceCard({ account, env = 'mainnet' }: { account: ArcusA
           <p className="font-bold text-ink">
             دلار جهانی{env === 'testnet' ? ' · آزمایشی' : ''}
           </p>
-          <p className="mt-0.5 text-[11px] text-muted">موجودی نقدی حساب پرپچوال</p>
+          <p className="mt-0.5 text-xs text-muted">موجودی نقدی حساب پرپچوال</p>
         </div>
         <div className="min-w-0 max-w-[45%] rounded-xl border border-divider/80 bg-surface-2/55 px-3 py-2 text-end">
           <p className="break-words text-lg font-extrabold tabular-nums text-ink">
@@ -33,7 +33,7 @@ export function ArcusBalanceCard({ account, env = 'mainnet' }: { account: ArcusA
           {n.name}
         </span>
         <div className="text-end">
-          <p className="mb-0.5 text-[11px] font-medium text-muted">ارزش کل حساب</p>
+          <p className="mb-0.5 text-xs font-medium text-muted">ارزش کل حساب</p>
           <AssetValue value={account ? Number(account.equity) : null} primaryClassName="text-lg font-extrabold" />
         </div>
       </div>

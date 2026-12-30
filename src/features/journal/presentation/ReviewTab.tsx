@@ -354,7 +354,7 @@ export function ReviewTab({
               <h3 className="text-sm font-bold text-ink">جمع‌بندی خودکار این هفته</h3>
               {r.aiProvider === 'gemini' && <Badge tone="info">تحلیل هوشمند</Badge>}
               {r.aiProvider === 'fallback' && <Badge tone="neutral">تحلیل خودکار از اعداد</Badge>}
-              {r.aiAt && <span className="text-[11px] text-subtle">· {faDateTime(r.aiAt)}</span>}
+              {r.aiAt && <span className="text-xs text-subtle">· {faDateTime(r.aiAt)}</span>}
               <Button
                 size="sm"
                 variant="outline"
@@ -579,7 +579,7 @@ function StatTile({ label, value, tone = 'neutral' }: { label: string; value: st
     tone === 'gain' ? 'text-positive' : tone === 'loss' ? 'text-negative' : tone === 'warn' ? 'text-warn' : 'text-ink';
   return (
     <div className={cn('rounded-xl border p-3.5', bg)}>
-      <p className="text-[11px] font-medium text-muted">{label}</p>
+      <p className="text-xs font-medium text-muted">{label}</p>
       <p className={cn('num-ltr mt-1 text-xl font-extrabold', text)}>
         <AmountText text={value} />
       </p>

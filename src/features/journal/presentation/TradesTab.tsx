@@ -101,7 +101,7 @@ function TradeCard({
             <AmountText text={t.open ? 'باز' : usd(t.netPnl, true)} />
           </span>
           {(t.fees !== null || t.funding !== null) && (
-            <span className="mt-0.5 block text-[11px] text-subtle">
+            <span className="mt-0.5 block text-xs text-subtle">
               {t.fees !== null ? `کارمزد ${usd(t.fees)}` : ''}
               {t.fees !== null && t.funding !== null ? ' · ' : ''}
               {t.funding !== null ? `فاندینگ ${usd(t.funding, true)}` : ''}
@@ -117,7 +117,7 @@ function TradeCard({
           <span className="font-semibold text-ink">چرا وارد شدم؟</span>
           {whyTags.length > 0 ? (
             whyTags.map((tag) => (
-              <span key={tag} className="rounded-full bg-card px-2 py-0.5 text-[11px] font-medium text-ink ring-1 ring-divider/80">
+              <span key={tag} className="rounded-full bg-card px-2 py-0.5 text-xs font-medium text-ink ring-1 ring-divider/80">
                 {tag}
               </span>
             ))
@@ -131,7 +131,7 @@ function TradeCard({
           )}
         </div>
         {note?.note && !open && <p className="mt-1.5 leading-6 text-muted">{note.note}</p>}
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-divider/60 pt-2 text-[11px] text-subtle">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-divider/60 pt-2 text-xs text-subtle">
           <span>
             {t.entryPx ? `ورود ${fa(t.entryPx, 4)}` : ''}
             {t.exitPx && !t.open ? ` ← خروج ${fa(t.exitPx, 4)}` : ''}

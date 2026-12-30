@@ -72,7 +72,7 @@ function PairCard({ p }: { p: OpenPair }) {
 function Side({ tone, label, value }: { tone: 'long' | 'short'; label: string; value: string }) {
   return (
     <div className="bg-card px-2 py-2">
-      <p className={cn('text-[11px] font-semibold', tone === 'long' ? 'text-positive' : 'text-negative')}>{tone === 'long' ? 'لانگ' : 'شورت'} · {label}</p>
+      <p className={cn('text-xs font-semibold', tone === 'long' ? 'text-positive' : 'text-negative')}>{tone === 'long' ? 'لانگ' : 'شورت'} · {label}</p>
       <p className="num-ltr mt-0.5 text-sm font-bold text-ink"><AmountText text={value} /></p>
     </div>
   );
@@ -117,7 +117,7 @@ function NewPair({ quotes, status }: { quotes: ReturnType<typeof useHedge>['quot
         <ArrowLeftRight className="h-4 w-4 text-accent" />
         <h3 className="text-sm font-bold text-ink">باز کردن جفت تازه</h3>
         {fromCalc && <Badge tone="info">از ماشین‌حساب دلتا نوترال</Badge>}
-        <span className="ms-auto text-[11px] text-subtle">فقط راهنما؛ سفارش را خودتان در صرافی تأیید می‌کنید</span>
+        <span className="ms-auto text-xs text-subtle">فقط راهنما؛ سفارش را خودتان در صرافی تأیید می‌کنید</span>
       </div>
       {handoff && !fromCalc && !loading && <Notice tone="warn">بازار {handoff.base} از ماشین‌حساب در فهرست مشترک این دو صرافی پیدا نشد؛ یکی را از فهرست انتخاب کنید.</Notice>}
 
@@ -134,7 +134,7 @@ function NewPair({ quotes, status }: { quotes: ReturnType<typeof useHedge>['quot
             {(all ? markets : markets.slice(0, 8)).map((m) => (
               <Chip key={m.base} on={chosen?.base === m.base} onClick={() => { setBase(m.base); setFlip(false); setLongPref(null); }} className="h-auto py-1.5">
                 <span dir="ltr" className="block leading-4">{m.base}</span>
-                <span className="block text-[10px] font-normal opacity-70">{m.aprPct === null ? '—' : `${pct(m.aprPct, 1)} سالانه`}</span>
+                <span className="block text-2xs font-normal opacity-70">{m.aprPct === null ? '—' : `${pct(m.aprPct, 1)} سالانه`}</span>
               </Chip>
             ))}
             {markets.length > 8 && <Chip on={all} onClick={() => setAll((x) => !x)}>{all ? 'کمتر' : `همه (${fa(markets.length)})`}</Chip>}
@@ -160,7 +160,7 @@ function NewPair({ quotes, status }: { quotes: ReturnType<typeof useHedge>['quot
           </div>
           {plan.warnings.map((w, i) => <Notice key={i} tone="warn">{w}</Notice>)}
           <FastExecution plan={plan} />
-          <p className="text-[11px] leading-5 text-subtle">قیمت‌ها مارک لحظه‌ای‌اند و فاندینگ هر ساعت عوض می‌شود. هر دو پا را پشت سر هم باز کنید؛ اندازه‌ها دقیقاً یکی است تا جفت متعادل بماند.</p>
+          <p className="text-xs leading-5 text-subtle">قیمت‌ها مارک لحظه‌ای‌اند و فاندینگ هر ساعت عوض می‌شود. هر دو پا را پشت سر هم باز کنید؛ اندازه‌ها دقیقاً یکی است تا جفت متعادل بماند.</p>
         </>
       )}
     </Surface>
@@ -177,7 +177,7 @@ function FastExecution({ plan }: { plan: HedgePlan }) {
   const sideFa = (s: 'long' | 'short') => (s === 'long' ? 'لانگ (خرید)' : 'شورت (فروش)');
   const step = (n: number, l: typeof first, how: string) => (
     <li className="flex flex-wrap items-center gap-2 text-xs leading-6">
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[10px] font-bold text-accent">{fa(n)}</span>
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-2xs font-bold text-accent">{fa(n)}</span>
       <span className="text-ink"><b className={l.side === 'long' ? 'text-positive' : 'text-negative'}>{sideFa(l.side)}</b> <b className="num-ltr">{units(l.units)}</b> {plan.base} در {HEDGE_VENUE_FA[l.venue]} — {how} <b className="num-ltr">{px(guardPrice(l, tol))}</b> {l.side === 'long' ? '(سقف)' : '(کف)'}</span>
       <CopyButton value={String(Number(guardPrice(l, tol).toPrecision(8)))} />
     </li>
@@ -193,7 +193,7 @@ function FastExecution({ plan }: { plan: HedgePlan }) {
       </div>
       <ol className="space-y-1.5">
         <li className="flex flex-wrap items-center gap-2 text-xs leading-6">
-          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[10px] font-bold text-accent">{fa(1)}</span>
+          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-2xs font-bold text-accent">{fa(1)}</span>
           <span className="text-ink">هر دو صفحه را از قبل باز و اندازه را وارد کنید (هنوز تأیید نکنید):</span>
           <OpenLink url={first.url} venue={first.venue} />
           <OpenLink url={second.url} venue={second.venue} />
@@ -201,7 +201,7 @@ function FastExecution({ plan }: { plan: HedgePlan }) {
         {step(2, first, 'سفارش محدود با قیمت')}
         {step(3, second, 'بلافاصله بعد از پر شدن پای اول، سفارش محدود/بازار تا')}
       </ol>
-      <p className="text-[11px] leading-5 text-muted">
+      <p className="text-xs leading-5 text-muted">
         بدترین لغزش در این تحمل حدود <b><AmountText text={usd(worstSlippageUsd(plan, tol))} /></b>
         {plan.dailyUsd !== null && plan.dailyUsd > 0 ? <> (معادل {fa(worstSlippageUsd(plan, tol) / plan.dailyUsd, 1)} روز درآمد فاندینگ)</> : null}.
         پای اول ({HEDGE_VENUE_FA[first.venue]}) کارمزد تیکر بیشتری دارد؛ سفارش محدود (میکر) هم کارمزد را کم می‌کند و هم از لغزش جلوگیری می‌کند.
@@ -224,8 +224,8 @@ function LegCard({ l, base }: { l: HedgeLeg; base: string }) {
         <p className="num-ltr text-2xl font-black text-ink" dir="ltr">{units(l.units)} <span className="text-sm font-semibold text-muted">{base}</span></p>
         <CopyButton value={String(l.units)} />
       </div>
-      <p className="text-[11px] text-muted"><span dir="ltr">{l.display}</span> · قیمت حدود <span className="num-ltr">{fa(l.price, l.price < 10 ? 4 : 2)}</span> · ارزش {usd(l.notional)}{l.feeUsd !== null ? ` · کارمزد ${usd(l.feeUsd)}` : ''}</p>
-      {l.belowMin && <p className="text-[11px] text-negative">کمتر از حداقل سفارش این صرافی</p>}
+      <p className="text-xs text-muted"><span dir="ltr">{l.display}</span> · قیمت حدود <span className="num-ltr">{fa(l.price, l.price < 10 ? 4 : 2)}</span> · ارزش {usd(l.notional)}{l.feeUsd !== null ? ` · کارمزد ${usd(l.feeUsd)}` : ''}</p>
+      {l.belowMin && <p className="text-xs text-negative">کمتر از حداقل سفارش این صرافی</p>}
       <OpenLink url={l.url} venue={l.venue} full />
     </div>
   );
@@ -234,7 +234,7 @@ function LegCard({ l, base }: { l: HedgeLeg; base: string }) {
 function Stat({ label, value, tone }: { label: string; value: string; tone?: string }) {
   return (
     <div className="bg-card p-3">
-      <p className="text-[11px] text-muted">{label}</p>
+      <p className="text-xs text-muted">{label}</p>
       <p className={cn('num-ltr mt-1 text-lg font-extrabold', tone ?? 'text-ink')}><AmountText text={value} /></p>
     </div>
   );
@@ -247,7 +247,7 @@ function CopyButton({ value }: { value: string }) {
       type="button"
       aria-label="کپی اندازه"
       onClick={() => { try { void navigator.clipboard?.writeText(value).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); }); } catch { /* کلیپ‌بورد در دسترس نیست */ } }}
-      className="inline-flex h-7 items-center gap-1 rounded-control border border-divider bg-card px-2 text-[11px] font-semibold text-muted hover:text-ink"
+      className="inline-flex h-7 items-center gap-1 rounded-control border border-divider bg-card px-2 text-xs font-semibold text-muted hover:text-ink"
     >
       {done ? <Check className="h-3.5 w-3.5 text-positive" /> : <Copy className="h-3.5 w-3.5" />}{done ? 'کپی شد' : 'کپی'}
     </button>

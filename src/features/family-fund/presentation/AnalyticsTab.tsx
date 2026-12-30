@@ -67,7 +67,7 @@ export function AnalyticsTab({
   return (
     <div className="space-y-3" dir="rtl">
       {/* نرخ زنده تتر */}
-      <div className={cn(hairlineCardClass, 'flex items-center justify-between gap-2 px-3 py-2 text-[11px]')}>
+      <div className={cn(hairlineCardClass, 'flex items-center justify-between gap-2 px-3 py-2 text-xs')}>
         <div className="flex items-center gap-1.5">
           <TetherLogo size={16} />
           <span className="font-semibold text-ink">نرخ امروز تتر</span>
@@ -129,7 +129,7 @@ export function AnalyticsTab({
               <Activity className="h-4 w-4 text-teal-600 dark:text-teal-300" />
               <h2 className="text-xs font-bold text-ink">وضعیت فروش تتر</h2>
             </div>
-            <Badge tone="neutral" className="text-[10px]">
+            <Badge tone="neutral" className="text-2xs">
               {toFaDigits(analytics.soldRatioPct)}٪ فروخته‌شده
             </Badge>
           </div>
@@ -145,7 +145,7 @@ export function AnalyticsTab({
                 style={{ width: `${analytics.soldRatioPct}%` }}
               />
             </div>
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-muted">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-2xs text-muted">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-teal-500" aria-hidden />
                 باقی‌مانده: <strong className="tabular-nums text-ink">{fmtUsdt(analytics.remainingUsdt)}</strong>
@@ -157,21 +157,21 @@ export function AnalyticsTab({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-2 rounded-xl border border-white/80 bg-surface-2/50 p-2.5 text-[11px] ring-1 ring-slate-900/[0.03] dark:border-white/10 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 rounded-xl border border-white/80 bg-surface-2/50 p-2.5 text-xs ring-1 ring-slate-900/[0.03] dark:border-white/10 sm:grid-cols-3">
             <div>
-              <span className="block text-[10px] text-muted">دریافتی فروش</span>
+              <span className="block text-2xs text-muted">دریافتی فروش</span>
               <span className="mt-0.5 block whitespace-nowrap font-bold tabular-nums text-ink">
                 {fmtTomanAmount(summary.totalSalesNetToman)}
               </span>
             </div>
             <div>
-              <span className="block text-[10px] text-muted">بازخرید همین مقدار</span>
+              <span className="block text-2xs text-muted">بازخرید همین مقدار</span>
               <span className="mt-0.5 block whitespace-nowrap font-bold tabular-nums text-teal-700 dark:text-teal-300">
                 {analytics.replacementCostToman !== null ? fmtTomanAmount(analytics.replacementCostToman) : '—'}
               </span>
             </div>
             <div>
-              <span className="block text-[10px] text-muted">اختلاف بازخرید</span>
+              <span className="block text-2xs text-muted">اختلاف بازخرید</span>
               <span
                 className={cn(
                   'mt-0.5 block whitespace-nowrap font-bold tabular-nums',
@@ -202,7 +202,7 @@ export function AnalyticsTab({
                   type="button"
                   onClick={() => setSelectedMonths(m)}
                   className={cn(
-                    'rounded-lg px-2 py-1 text-[10.5px] font-semibold transition-all',
+                    'rounded-lg px-2 py-1 text-2xs font-semibold transition-all',
                     selectedMonths === m
                       ? 'bg-card text-ink shadow-sm'
                       : 'text-muted hover:text-ink'
@@ -215,23 +215,23 @@ export function AnalyticsTab({
           </div>
 
           {analytics.soldUsdt <= 0 ? (
-            <p className="py-4 text-center text-[11px] text-muted">فروشی ثبت نشده است.</p>
+            <p className="py-4 text-center text-xs text-muted">فروشی ثبت نشده است.</p>
           ) : (
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-xl border border-white/80 bg-teal-500/7 p-2.5 dark:border-white/10 dark:bg-teal-400/10">
-                <span className="block text-[10px] text-muted">خرید ماهانه</span>
+                <span className="block text-2xs text-muted">خرید ماهانه</span>
                 <span className="mt-0.5 block whitespace-nowrap text-xs font-bold tabular-nums text-teal-700 dark:text-teal-300">
                   {fmtUsdt(activePlan.monthlyUsdt)}
                 </span>
               </div>
               <div className="rounded-xl border border-white/80 bg-sky-500/7 p-2.5 dark:border-white/10 dark:bg-sky-400/10">
-                <span className="block text-[10px] text-muted">معادل تومانی</span>
+                <span className="block text-2xs text-muted">معادل تومانی</span>
                 <span className="mt-0.5 block whitespace-nowrap text-xs font-bold tabular-nums text-sky-700 dark:text-sky-300">
                   {activePlan.monthlyToman !== null ? fmtTomanAmount(activePlan.monthlyToman) : '—'}
                 </span>
               </div>
               <div className="col-span-2 rounded-xl border border-white/80 bg-surface-2/60 p-2.5 dark:border-white/10">
-                <span className="block text-[10px] text-muted">رشد لازم روی مانده</span>
+                <span className="block text-2xs text-muted">رشد لازم روی مانده</span>
                 <span className="mt-0.5 block whitespace-nowrap text-xs font-bold tabular-nums text-ink">
                   {analytics.requiredReturnOnRemainingPct !== null
                     ? fmtPctSigned(analytics.requiredReturnOnRemainingPct)
@@ -247,7 +247,7 @@ export function AnalyticsTab({
       <div className={cn(whiteFrameCardClass, 'space-y-2.5 p-3.5')}>
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-xs font-bold text-ink">گزینه‌های جبران</h2>
-          <Badge tone="neutral" className="text-[10px]">بدون تضمین سود</Badge>
+          <Badge tone="neutral" className="text-2xs">بدون تضمین سود</Badge>
         </div>
 
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
@@ -311,10 +311,10 @@ function GrowthFrameCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           {logo}
-          <span className="text-[11.5px] font-bold text-ink sm:text-xs">{title}</span>
+          <span className="text-xs font-bold text-ink sm:text-xs">{title}</span>
         </div>
         {pctText && (
-          <Badge tone={tone} className="text-[10px]">
+          <Badge tone={tone} className="text-2xs">
             <span dir="ltr" className="tabular-nums">
               {pctText}
             </span>
@@ -337,7 +337,7 @@ function GrowthFrameCard({
         <span>{valueText}</span>
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2 border-t border-divider/60 pt-2.5 text-[10.5px]">
+      <div className="mt-3 grid grid-cols-2 gap-2 border-t border-divider/60 pt-2.5 text-2xs">
         <div>
           <span className="block text-subtle">{leftLabel}</span>
           <span className="mt-0.5 block whitespace-nowrap font-semibold tabular-nums text-ink">
@@ -372,10 +372,10 @@ function OptionCard({
     <div className="rounded-xl border border-white/90 bg-surface-2/45 p-2.5 ring-1 ring-slate-900/[0.03] dark:border-white/10">
       <div className="flex items-center gap-1.5">
         {icon}
-        <span className="truncate text-[11px] font-bold text-ink">{title}</span>
+        <span className="truncate text-xs font-bold text-ink">{title}</span>
       </div>
-      <div className="mt-2 flex items-center justify-between gap-1 text-[10px]">
-        <Badge tone={riskTone} className="text-[9.5px]">
+      <div className="mt-2 flex items-center justify-between gap-1 text-2xs">
+        <Badge tone={riskTone} className="text-2xs">
           ریسک {risk}
         </Badge>
         <span className="text-subtle">{horizon}</span>

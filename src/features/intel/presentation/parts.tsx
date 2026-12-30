@@ -96,7 +96,7 @@ export function SignedBars({ values, labels, height = 'h-24', className, ariaLab
         })}
       </svg>
       {labels && (
-        <div dir="ltr" className="mt-1 flex text-[10px] text-subtle">
+        <div dir="ltr" className="mt-1 flex text-2xs text-subtle">
           {labels.map((l, i) => (
             <span key={i} className="flex-1 whitespace-nowrap text-center">{l}</span>
           ))}
@@ -129,7 +129,7 @@ export function LiqLadder({ levels, range = 25 }: { levels: { distancePct: numbe
           );
         })}
       </div>
-      <div dir="ltr" className="mt-1 flex justify-between text-[10px] text-subtle">
+      <div dir="ltr" className="mt-1 flex justify-between text-2xs text-subtle">
         <span>{toFaDigits(-range)}٪</span>
         <span>قیمت فعلی</span>
         <span>+{toFaDigits(range)}٪</span>

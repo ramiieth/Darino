@@ -91,14 +91,14 @@ function HeroTile({
           : 'border-divider/80 bg-surface-2/50';
   return (
     <div className={cn('min-w-0 overflow-hidden rounded-xl border p-3 sm:p-3.5', bg)}>
-      <p className="flex items-center gap-1.5 truncate text-[11px] font-semibold text-muted sm:text-xs">
+      <p className="flex items-center gap-1.5 truncate text-xs font-semibold text-muted sm:text-xs">
         <span className={cn('h-2 w-2 shrink-0 rounded-full', dot)} aria-hidden />
         <span className="truncate">{label}</span>
       </p>
       <p className="num-ltr mt-1.5 text-base font-extrabold leading-tight text-ink sm:text-xl md:text-2xl">
         <AmountText text={value} className="max-w-full flex-wrap" />
       </p>
-      <p className="mt-0.5 truncate text-[11px] text-muted">{sub}</p>
+      <p className="mt-0.5 truncate text-xs text-muted">{sub}</p>
     </div>
   );
 }
@@ -343,7 +343,7 @@ export function AuditTab({
                 ['معاملات تقریباً سربه‌سر', `${fa(m.scratches)} (${pct(m.scratchPct)})`, undefined]
               ].map(([label, value, r]) => (
                 <div key={label as string} className="min-w-0 rounded-xl border border-divider/70 bg-surface-2/40 p-2.5">
-                  <p className="text-[11px] text-muted">{label as string}</p>
+                  <p className="text-xs text-muted">{label as string}</p>
                   <p className="num-ltr mt-0.5 text-sm font-bold text-ink">{value as string}</p>
                   {r && (
                     <div className="mt-1 flex flex-wrap gap-1">
@@ -416,7 +416,7 @@ export function AuditTab({
               </span>
               <div>
                 <p className="text-sm font-bold text-ink">تحلیل خودکار و برنامهٔ هفتهٔ بعد</p>
-                <p className="text-[11px] text-muted">کاملاً خودکار از معاملات واقعی استخراج شده</p>
+                <p className="text-xs text-muted">کاملاً خودکار از معاملات واقعی استخراج شده</p>
               </div>
             </div>
             <Badge tone="info">{critique.confidenceLabel}</Badge>
@@ -690,7 +690,7 @@ function SpotAutoAuditPanel({ b, tz, reviews }: { b: SpotBook; tz: string; revie
           <p className="text-xs text-muted">
             {fa(t.swaps)} تبدیل · {fa(b.open.length)} دارایی فعال
           </p>
-          <p className="mt-0.5 text-[11px] text-subtle">
+          <p className="mt-0.5 text-xs text-subtle">
             فقط دارایی‌های موجود در کیف‌پول (۳ دلار به بالا، بدون اسپم · استثنای YT، PT و ETH رابین‌هود و هایپرلیکویید)
           </p>
         </div>

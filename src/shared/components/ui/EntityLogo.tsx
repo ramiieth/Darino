@@ -95,7 +95,7 @@ export function TokenLogo({
           <LogoImage src={networkLogo} label={networkName} size={badge} square />
         </span>
       )}</span>
-      {yieldIdentity&&<span dir="ltr" data-yield-logo-badge={yieldIdentity.kind} className={`ms-1 self-center rounded-md px-1.5 py-1 text-[10px] font-bold leading-none ${receiptTone}`}>{yieldIdentity.kind}</span>}
+      {yieldIdentity&&<span dir="ltr" data-yield-logo-badge={yieldIdentity.kind} className={`ms-1 self-center rounded-md px-1.5 py-1 text-2xs font-bold leading-none ${receiptTone}`}>{yieldIdentity.kind}</span>}
     </span>
   );
 }

@@ -56,8 +56,8 @@ function Price({ item }: { item: RankedItem }) {
   return (
     <span className="flex flex-col">
       <span className="font-bold text-ink">{item.priceToman === 0 ? 'رایگان' : fmtPrice(item.priceToman)}</span>
-      {item.priceBeforeToman && <span className="text-[11px] text-subtle line-through">{fmtPrice(item.priceBeforeToman)}</span>}
-      {negotiable && <span className="text-[11px] text-muted">{negotiable.value}</span>}
+      {item.priceBeforeToman && <span className="text-xs text-subtle line-through">{fmtPrice(item.priceBeforeToman)}</span>}
+      {negotiable && <span className="text-xs text-muted">{negotiable.value}</span>}
     </span>
   );
 }
@@ -140,7 +140,7 @@ export function ResultsTable({ items, topIds }: { items: RankedItem[]; topIds: s
               <div className="flex gap-3">
                 <div className="relative">
                   <Thumb src={i.image} className="h-20 w-20" />
-                  <span className="absolute -top-1.5 start-1 rounded-full bg-ink px-1.5 text-[10px] font-bold text-card">{toFaDigits(i.rank)}</span>
+                  <span className="absolute -top-1.5 start-1 rounded-full bg-ink px-1.5 text-2xs font-bold text-card">{toFaDigits(i.rank)}</span>
                 </div>
                 <div className="min-w-0 flex-1 space-y-1">
                   <a href={i.url} target="_blank" rel="noopener noreferrer" className="line-clamp-2 text-sm font-semibold leading-6 text-ink">{i.title}</a>

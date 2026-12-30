@@ -114,7 +114,7 @@ export default function CarryLabPage() {
                 </span>
                 <span className="min-w-0">
                   <span className={cn('block text-xs font-bold', active ? 'text-accent' : 'text-ink')}>{label}</span>
-                  <span className="mt-0.5 block line-clamp-1 text-[11px] text-muted">{desc}</span>
+                  <span className="mt-0.5 block line-clamp-1 text-xs text-muted">{desc}</span>
                 </span>
               </button>
             );

@@ -42,8 +42,8 @@ export function TradeFlow({ current, className }: { current: FlowStep; className
               on ? 'border-accent bg-accent-soft' : 'border-divider bg-card hover:border-accent/50'
             )}
           >
-            <span className={cn('text-[11px] font-bold', on ? 'text-accent' : 'text-ink')}>{(i + 1).toLocaleString('fa-IR')}. {s.label}</span>
-            <span className="text-[10px] text-subtle">{s.when}</span>
+            <span className={cn('text-xs font-bold', on ? 'text-accent' : 'text-ink')}>{(i + 1).toLocaleString('fa-IR')}. {s.label}</span>
+            <span className="text-2xs text-subtle">{s.when}</span>
           </Link>
         );
       })}

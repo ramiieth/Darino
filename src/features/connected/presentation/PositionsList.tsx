@@ -22,7 +22,7 @@ export function PositionsList({ data, groupByToken = false }: { data: WalletSnap
       {!positions.length && data.complete && <p className="py-6 text-sm text-muted">دارایی قابل نمایش یافت نشد.</p>}
       {!!positions.length && (
         <div
-          className="positions-table-header mb-1 hidden grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)] gap-4 rounded-xl bg-surface-2/60 px-3 py-2.5 text-[11px] font-semibold text-muted"
+          className="positions-table-header mb-1 hidden grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)] gap-4 rounded-xl bg-surface-2/60 px-3 py-2.5 text-xs font-semibold text-muted"
           aria-hidden
         >
           <span>دارایی</span>
@@ -110,7 +110,7 @@ export function PositionsList({ data, groupByToken = false }: { data: WalletSnap
                       <span className="h-1 w-10 overflow-hidden rounded-full bg-surface-2" dir="ltr">
                         <span className="block h-full rounded-full bg-accent/70" style={{ width: `${Math.min(100, sharePct)}%` }} />
                       </span>
-                      <span className="text-[10px] font-semibold text-subtle tabular-nums">
+                      <span className="text-2xs font-semibold text-subtle tabular-nums">
                         {toFaDigits(sharePct < 10 ? sharePct.toFixed(1) : Math.round(sharePct))}٪
                       </span>
                     </div>
@@ -118,7 +118,7 @@ export function PositionsList({ data, groupByToken = false }: { data: WalletSnap
                 </div>
               </div>
               <details className="group mt-2 text-xs text-muted">
-                <summary className="ms-auto flex w-fit cursor-pointer list-none items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-muted transition-colors hover:bg-surface-2 hover:text-ink">
+                <summary className="ms-auto flex w-fit cursor-pointer list-none items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-ink">
                   <span>{multi ? 'تفکیک شبکه‌ها' : 'جزئیات'}</span>
                   <ChevronDown className="h-3 w-3 transition-transform group-open:rotate-180" aria-hidden />
                 </summary>
@@ -147,7 +147,7 @@ export function PositionsList({ data, groupByToken = false }: { data: WalletSnap
                           </p>
                         )}
                         {leg.contract && (
-                          <bdi dir="ltr" className="mt-1.5 block break-all font-latin text-[11px] text-subtle">
+                          <bdi dir="ltr" className="mt-1.5 block break-all font-latin text-xs text-subtle">
                             {leg.contract}
                           </bdi>
                         )}

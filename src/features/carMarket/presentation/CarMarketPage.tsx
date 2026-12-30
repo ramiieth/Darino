@@ -256,7 +256,7 @@ export function CarMarketPage() {
                 >
                   <CarBrandLogo brand={b.brand} label={b.fa} size={44} className={cn('shadow-card', brand === b.brand && 'ring-2 ring-accent')} />
                   <span className="w-full truncate px-1 text-center">{b.fa}</span>
-                  <span className="absolute end-1.5 top-1 rounded-full border border-divider/70 bg-card px-1.5 text-[10px] font-bold leading-4 text-subtle shadow-2xs">{toFaDigits(b.n)}</span>
+                  <span className="absolute end-1.5 top-1 rounded-full border border-divider/70 bg-card px-1.5 text-2xs font-bold leading-4 text-subtle shadow-2xs">{toFaDigits(b.n)}</span>
                 </button>
               ))}
             </div>

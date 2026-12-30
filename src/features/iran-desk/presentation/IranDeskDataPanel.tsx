@@ -190,7 +190,7 @@ export function IranDeskDataPanel({
                 </Button>
               </div>
               {preview.warnings.length > 0 && (
-                <ul className="list-disc space-y-0.5 ps-4 text-[11px] text-muted">
+                <ul className="list-disc space-y-0.5 ps-4 text-xs text-muted">
                   {preview.warnings.map((w, i) => (
                     <li key={i}>{w}</li>
                   ))}
@@ -251,7 +251,7 @@ export function IranDeskDataPanel({
             </Button>
           </div>
 
-          {docWarning && <p className="text-[11px] text-amber-600 dark:text-amber-300">{docWarning}</p>}
+          {docWarning && <p className="text-xs text-amber-600 dark:text-amber-300">{docWarning}</p>}
 
           <textarea
             rows={3}
@@ -314,7 +314,7 @@ export function IranDeskDataPanel({
                 <div>
                   <span className="font-bold text-ink">{ds.symbol}</span>{' '}
                   <Badge tone="neutral">{ASSET_TYPE_LABELS[ds.assetType]}</Badge>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-xs text-muted">
                     {ds.fileName} · {toFaDigits(ds.bars.length)} روز · آخرین تاریخ: {ds.lastBarDate}
                   </p>
                 </div>
@@ -330,7 +330,7 @@ export function IranDeskDataPanel({
                 <IranInstrumentLogo item={{ symbol: doc.symbol }} size="sm" />
                 <div>
                   <span className="font-bold text-ink">{doc.symbol} — {doc.title}</span>
-                  <p className="text-[11px] text-muted">{doc.fileName} · تاریخ: {doc.reportDate}</p>
+                  <p className="text-xs text-muted">{doc.fileName} · تاریخ: {doc.reportDate}</p>
                 </div>
               </div>
               <IconButton size="sm" aria-label={`حذف ${doc.title}`} onClick={() => onDeleteDocument(doc.id)}>

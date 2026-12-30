@@ -55,7 +55,7 @@ export function CompareSheet({ open, cards, onClose, onOpenProduct }: {
                       <ProductImage src={p.image} className="h-20 w-20" />
                       <span className="line-clamp-3 font-semibold text-ink hover:text-accent">{p.title}</span>
                     </button>
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-1 text-[11px] font-semibold text-accent hover:bg-accent hover:text-on-accent">
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-1 text-xs font-semibold text-accent hover:bg-accent hover:text-on-accent">
                       دیجی‌کالا <ExternalLink aria-hidden className="h-3 w-3" />
                     </a>
                   </th>
@@ -73,7 +73,7 @@ export function CompareSheet({ open, cards, onClose, onOpenProduct }: {
               ))}
             </tbody>
           </table>
-          <p className="mt-3 text-[11px] text-subtle">سبز = بهترین مقدار در آن ردیف. «امتیاز وزنی» امتیاز خریداران را با تعداد رأی تعدیل می‌کند.</p>
+          <p className="mt-3 text-xs text-subtle">سبز = بهترین مقدار در آن ردیف. «امتیاز وزنی» امتیاز خریداران را با تعداد رأی تعدیل می‌کند.</p>
         </div>
       )}
     </Sheet>

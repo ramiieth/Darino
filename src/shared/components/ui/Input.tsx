@@ -58,8 +58,8 @@ export function Field({
   return (
     <FieldContext.Provider value={{ id, describedBy, invalid: !!error }}>
       <div className={cn('min-w-0', className)}>
-        <div className="mb-1.5 flex items-center justify-between gap-2">
-          <label htmlFor={id} className="text-xs font-semibold text-muted">
+        <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <label htmlFor={id} className="min-w-0 break-words text-xs font-semibold leading-snug text-muted">
             {label}
           </label>
           {labelAside}

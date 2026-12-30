@@ -393,7 +393,7 @@ export function IranSmartDesk() {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-base font-extrabold text-ink">میز تحلیل هوشمند</h2>
-                <span className="rounded-full bg-accent/12 px-2 py-0.5 text-[11px] font-bold text-accent">
+                <span className="rounded-full bg-accent/12 px-2 py-0.5 text-xs font-bold text-accent">
                   {activeMeta.symbol}
                 </span>
                 <Badge tone="neutral">تیم ۶ نفره</Badge>
@@ -441,7 +441,7 @@ export function IranSmartDesk() {
 
         {fetchNotice && <p className="text-xs font-semibold text-accent">{fetchNotice}</p>}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-divider/60 pt-2.5 text-[11px] text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-divider/60 pt-2.5 text-xs text-muted">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={activeDataset || activeLiveItem ? 'gain' : 'neutral'}>
               {activeDataset
@@ -496,7 +496,7 @@ export function IranSmartDesk() {
                     <h3 className="text-sm font-extrabold text-ink">
                       گزارش نهایی یکپارچه — {latestReport.symbol} ({latestReport.nameFa})
                     </h3>
-                    <p className="text-[11px] text-muted">
+                    <p className="text-xs text-muted">
                       کفایت داده: {latestReport.dataSufficiencyFa} · منابع: {latestReport.dataSources.join('، ') || 'ثبت نشده'}
                     </p>
                   </div>
@@ -518,7 +518,7 @@ export function IranSmartDesk() {
                     </p>
                     <p className="text-ink">{latestReport.bull.summaryFa}</p>
                     <Disclosure summary="مشاهده جزئیات">
-                      <pre className="whitespace-pre-wrap pt-2 font-sans text-[11px] leading-6 text-muted">
+                      <pre className="whitespace-pre-wrap pt-2 font-sans text-xs leading-6 text-muted">
                         {latestReport.bull.detailsMarkdownFa}
                       </pre>
                     </Disclosure>
@@ -532,7 +532,7 @@ export function IranSmartDesk() {
                     </p>
                     <p className="text-ink">{latestReport.bear.summaryFa}</p>
                     <Disclosure summary="مشاهده جزئیات">
-                      <pre className="whitespace-pre-wrap pt-2 font-sans text-[11px] leading-6 text-muted">
+                      <pre className="whitespace-pre-wrap pt-2 font-sans text-xs leading-6 text-muted">
                         {latestReport.bear.detailsMarkdownFa}
                       </pre>
                     </Disclosure>
@@ -552,13 +552,13 @@ export function IranSmartDesk() {
                     نسبت ریسک به ریوارد: ۱ به {toFaDigits(latestReport.risk.riskRewardRatio)} · سهم از سبد: {toFaDigits(latestReport.risk.portfolioWeightPct)}٪
                   </p>
                   {latestReport.risk.warnings.map((w, i) => (
-                    <p key={i} className="text-[11px] text-amber-700 dark:text-amber-300">⚠️ {w}</p>
+                    <p key={i} className="text-xs text-amber-700 dark:text-amber-300">⚠️ {w}</p>
                   ))}
                 </div>
               )}
 
               {latestReport.uncertainties.length > 0 && (
-                <div className="text-[11px] text-muted">
+                <div className="text-xs text-muted">
                   <strong className="text-ink">نقاط ابهام و داده‌های ناقص:</strong> {latestReport.uncertainties.join(' · ')}
                 </div>
               )}
@@ -644,13 +644,13 @@ export function IranSmartDesk() {
                   )}
                   <span>{manualRiskResult.verdictTitleFa}</span>
                 </div>
-                <ul className="list-disc space-y-0.5 ps-4 text-[11px] text-muted">
+                <ul className="list-disc space-y-0.5 ps-4 text-xs text-muted">
                   {manualRiskResult.formulasFa.map((f, i) => (
                     <li key={i}>{f}</li>
                   ))}
                 </ul>
                 {manualRiskResult.warnings.map((w, i) => (
-                  <p key={i} className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">⚠️ {w}</p>
+                  <p key={i} className="text-xs font-semibold text-amber-700 dark:text-amber-300">⚠️ {w}</p>
                 ))}
               </div>
             )}
@@ -672,7 +672,7 @@ export function IranSmartDesk() {
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span
                             className={cn(
-                              'inline-flex h-6 w-6 items-center justify-center rounded-lg text-[11px] font-black ring-1',
+                              'inline-flex h-6 w-6 items-center justify-center rounded-lg text-xs font-black ring-1',
                               vis.badgeBg,
                               vis.badgeText
                             )}
@@ -686,7 +686,7 @@ export function IranSmartDesk() {
                             </Badge>
                           )}
                         </div>
-                        <p className="mt-1 text-[11px] leading-5 text-muted">{agent.descriptionFa}</p>
+                        <p className="mt-1 text-xs leading-5 text-muted">{agent.descriptionFa}</p>
                       </div>
                       <Button
                         size="sm"
@@ -703,7 +703,7 @@ export function IranSmartDesk() {
                       <div className="space-y-1.5 rounded-field border border-divider/60 bg-surface-2/55 p-3 text-xs">
                         <p className="font-semibold leading-6 text-ink">{out.summaryFa}</p>
                         <Disclosure summary="مشاهده جزئیات">
-                          <pre className="whitespace-pre-wrap pt-2 font-sans text-[11px] leading-6 text-muted">
+                          <pre className="whitespace-pre-wrap pt-2 font-sans text-xs leading-6 text-muted">
                             {out.detailsMarkdownFa}
                           </pre>
                         </Disclosure>

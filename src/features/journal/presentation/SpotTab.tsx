@@ -65,7 +65,7 @@ export function SpotTab({ from }: { from: number }) {
               { value: 'swaps', label: 'سواپ‌ها', badge: b.totals.swaps }
             ]} />
             {b.totals.protocols.length > 0 && (
-              <p className="ms-auto text-[11px] text-muted">بیشترین: {b.totals.protocols.slice(0, 3).map((p) => `${p.name} (${fa(p.n)})`).join('، ')}</p>
+              <p className="ms-auto text-xs text-muted">بیشترین: {b.totals.protocols.slice(0, 3).map((p) => `${p.name} (${fa(p.n)})`).join('، ')}</p>
             )}
           </div>
           {view === 'assets' || view === 'closed' ? (
@@ -130,9 +130,9 @@ function SpotHero({ b }: { b: NonNullable<ReturnType<typeof useSpot>['book']> })
 function Tile({ icon, label, value, sub, tone }: { icon: React.ReactNode; label: string; value: string; sub?: string; tone?: string }) {
   return (
     <div className="min-w-0 border-b border-divider p-4 sm:border-b-0 sm:border-e sm:last:border-e-0 [&:nth-child(odd)]:border-e">
-      <div className="flex items-center gap-1.5 text-muted [&_svg]:h-3.5 [&_svg]:w-3.5">{icon}<p className="truncate text-[11px] font-semibold">{label}</p></div>
+      <div className="flex items-center gap-1.5 text-muted [&_svg]:h-3.5 [&_svg]:w-3.5">{icon}<p className="truncate text-xs font-semibold">{label}</p></div>
       <p className={cn('num-ltr mt-2 text-2xl font-extrabold', tone ?? 'text-ink')}><AmountText text={value} /></p>
-      {sub && <p className="mt-0.5 truncate text-[11px] text-subtle">{sub}</p>}
+      {sub && <p className="mt-0.5 truncate text-xs text-subtle">{sub}</p>}
     </div>
   );
 }
@@ -142,7 +142,7 @@ function TokenIcon({ symbol, icon, size = 32 }: { symbol: string; icon: string |
   return icon && !bad ? (
     <img src={icon} alt="" width={size} height={size} loading="lazy" referrerPolicy="no-referrer" onError={() => setBad(true)} className="shrink-0 rounded-full bg-surface-2 object-cover" style={{ width: size, height: size }} />
   ) : (
-    <span className="flex shrink-0 items-center justify-center rounded-full bg-accent-soft text-[10px] font-bold text-accent" style={{ width: size, height: size }}>{symbol.slice(0, 3)}</span>
+    <span className="flex shrink-0 items-center justify-center rounded-full bg-accent-soft text-2xs font-bold text-accent" style={{ width: size, height: size }}>{symbol.slice(0, 3)}</span>
   );
 }
 
@@ -153,13 +153,13 @@ function AssetCard({ a }: { a: SpotAsset }) {
         <TokenIcon symbol={a.symbol} icon={a.icon} />
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-ink" dir="ltr">{a.symbol}</p>
-          <p className="text-[11px] text-muted">{fa(a.buysAll)} خرید · {fa(a.sellsAll)} فروش</p>
+          <p className="text-xs text-muted">{fa(a.buysAll)} خرید · {fa(a.sellsAll)} فروش</p>
         </div>
         <div className="ms-auto text-end">
           <p className="num-ltr text-base font-extrabold text-ink">
             <AmountText text={a.value !== null ? usd(a.value) : a.sellsAll > 0 ? usd(a.realized, true) : usd(a.boughtUsd)} />
           </p>
-          <p className="text-[10px] text-subtle">{a.value !== null ? 'ارزش فعلی' : a.sellsAll > 0 ? 'سود محقق' : 'حجم خرید'}</p>
+          <p className="text-2xs text-subtle">{a.value !== null ? 'ارزش فعلی' : a.sellsAll > 0 ? 'سود محقق' : 'حجم خرید'}</p>
         </div>
       </div>
       <div className="grid grid-cols-3 gap-px overflow-hidden rounded-control border border-divider bg-divider text-center">
@@ -174,7 +174,7 @@ function AssetCard({ a }: { a: SpotAsset }) {
 function Cell({ label, value, tone }: { label: string; value: string; tone?: string }) {
   return (
     <div className="bg-card px-2 py-1.5">
-      <p className="text-[10px] text-subtle">{label}</p>
+      <p className="text-2xs text-subtle">{label}</p>
       <p className={cn('num-ltr truncate text-xs font-bold', tone ?? 'text-ink')}><AmountText text={value} /></p>
     </div>
   );
@@ -198,7 +198,7 @@ function SwapRow({ s }: { s: SpotSwap }) {
           <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-subtle" />
           <span className="num-ltr truncate font-semibold" dir="ltr">{legText(s.bought)}</span>
         </p>
-        <p className="mt-0.5 truncate text-[11px] text-muted">{faDateTime(s.time)}{s.protocol ? ` · ${s.protocol}` : ''}{s.chain ? ` · ${s.chain}` : ''}{s.gas !== null ? ` · گاز ${usd(s.gas)}` : ''}{s.cost !== null && s.cost > 0 && s.usd ? ` · لغزش ${pct((s.cost / s.usd) * 100, 2)}` : ''}</p>
+        <p className="mt-0.5 truncate text-xs text-muted">{faDateTime(s.time)}{s.protocol ? ` · ${s.protocol}` : ''}{s.chain ? ` · ${s.chain}` : ''}{s.gas !== null ? ` · گاز ${usd(s.gas)}` : ''}{s.cost !== null && s.cost > 0 && s.usd ? ` · لغزش ${pct((s.cost / s.usd) * 100, 2)}` : ''}</p>
       </div>
       <div className="shrink-0 text-end">
         <p className="num-ltr text-sm font-bold text-ink"><AmountText text={usd(s.usd)} /></p>

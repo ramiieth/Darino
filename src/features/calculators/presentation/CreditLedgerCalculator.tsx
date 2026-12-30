@@ -295,13 +295,10 @@ export function CreditLedgerCalculator({
   return (
     <div className="space-y-4">
       {/* نوار معرفی و تنظیمات سراسری */}
-      <Surface className="space-y-3 border-divider/85 p-3.5 sm:p-4">
+      <Surface className="space-y-3 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-3.5 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">دفتر نسیه، چک و ضرر خواب پول</p>
-            <p className="mt-0.5 text-xs leading-5 text-muted">
-              پیگیری سررسید نسیه‌ها و چک‌ها، فهرست تماس‌های امروز و حساب کردن افت ارزش پول طلب‌ها بر اثر تورم.
-            </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -563,7 +560,7 @@ export function CreditLedgerCalculator({
                   type="button"
                   onClick={() => setStatusFilter(key)}
                   className={cn(
-                    'rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition',
+                    'rounded-lg border px-2.5 py-1 text-xs font-semibold transition',
                     statusFilter === key
                       ? 'border-accent bg-accent/15 text-accent'
                       : 'border-divider/70 bg-surface-2/40 text-muted hover:text-ink'
@@ -589,7 +586,7 @@ export function CreditLedgerCalculator({
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="font-bold text-ink">{row.customerName}</p>
-                        <p className="mt-0.5 text-[11px] text-muted">
+                        <p className="mt-0.5 text-xs text-muted">
                           {row.description || 'بدون شرح'} · {PAYMENT_LABEL[row.paymentMethod]}
                           {row.checkNumber ? ` (${toFaDigits(row.checkNumber)} ${row.bankName ?? ''})` : ''}
                         </p>
@@ -597,7 +594,7 @@ export function CreditLedgerCalculator({
                       {statusBadge(row)}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 border-y border-divider/50 py-2 text-[11px]">
+                    <div className="grid grid-cols-2 gap-2 border-y border-divider/50 py-2 text-xs">
                       <div>
                         <span className="text-muted">مانده طلب: </span>
                         <span className="font-bold text-ink">{tomanExact(row.remainingAmount)}</span>
@@ -620,7 +617,7 @@ export function CreditLedgerCalculator({
                       {row.phone ? (
                         <a
                           href={`tel:${toEnDigits(row.phone)}`}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-accent"
                         >
                           <Phone className="h-3 w-3" aria-hidden />
                           {toFaDigits(row.phone)}
@@ -652,7 +649,7 @@ export function CreditLedgerCalculator({
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
+                    <tr className="border-b border-divider text-right text-xs font-bold text-muted">
                       <th className="py-2 pe-3">مشتری / تماس</th>
                       <th className="py-2 pe-3">شرح و نوع</th>
                       <th className="py-2 pe-3">فاکتور / پرداخت</th>
@@ -668,11 +665,11 @@ export function CreditLedgerCalculator({
                       <tr key={row.id} className="hover:bg-surface-2/30">
                         <td className="py-2.5 pe-3">
                           <p className="font-bold text-ink">{row.customerName}</p>
-                          {row.phone && <p className="mt-0.5 text-[11px] text-muted">{toFaDigits(row.phone)}</p>}
+                          {row.phone && <p className="mt-0.5 text-xs text-muted">{toFaDigits(row.phone)}</p>}
                         </td>
                         <td className="py-2.5 pe-3">
                           <p className="text-ink">{row.description || '—'}</p>
-                          <p className="mt-0.5 text-[11px] text-muted">
+                          <p className="mt-0.5 text-xs text-muted">
                             {PAYMENT_LABEL[row.paymentMethod]}
                             {row.checkNumber ? ` · ش ${toFaDigits(row.checkNumber)}` : ''}
                             {row.bankName ? ` (${row.bankName})` : ''}
@@ -686,7 +683,7 @@ export function CreditLedgerCalculator({
                                 dir="ltr"
                                 inputMode="numeric"
                                 value={editingPaidValue}
-                                className="h-7 w-28 text-[11px]"
+                                className="h-7 w-28 text-xs"
                                 onChange={(e) => setEditingPaidValue(groupFaDigits(e.target.value))}
                               />
                               <Button type="button" variant="primary" size="sm" onClick={() => handleSavePaidEdit(row.id)}>
@@ -700,14 +697,14 @@ export function CreditLedgerCalculator({
                                 setEditingPaidId(row.id);
                                 setEditingPaidValue(toFaDigits(row.paidAmount.toLocaleString('en-US')));
                               }}
-                              className="mt-0.5 text-[11px] text-accent hover:underline"
+                              className="mt-0.5 text-xs text-accent hover:underline"
                             >
                               پرداخت: {tomanExact(row.paidAmount)} (ویرایش)
                             </button>
                           )}
                         </td>
                         <td className="py-2.5 pe-3 font-bold text-ink">{tomanExact(row.remainingAmount)}</td>
-                        <td className="py-2.5 pe-3 text-[11px] text-muted">
+                        <td className="py-2.5 pe-3 text-xs text-muted">
                           <p>فروش: {toFaDigits(row.saleDate)}</p>
                           <p>پیگیری: {toFaDigits(row.followUpDate)}</p>
                         </td>
@@ -717,7 +714,7 @@ export function CreditLedgerCalculator({
                             {tomanExact(row.inflationLossSoFar)}
                           </p>
                           {row.projectedTotalInflationLoss > row.inflationLossSoFar && (
-                            <p className="mt-0.5 text-[10px] text-muted">
+                            <p className="mt-0.5 text-2xs text-muted">
                               تا سررسید: {fmtTomanAmount(row.projectedTotalInflationLoss)}
                             </p>
                           )}
@@ -774,7 +771,7 @@ export function CreditLedgerCalculator({
       {viewTab === 'queue' && (
         <Surface className="space-y-3 p-4 md:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+            <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
               <TrendingDown className="h-4 w-4 text-negative" aria-hidden />
               صف پیگیری امروز (به ترتیب اولویت و بیشترین تأخیر)
             </h3>
@@ -794,12 +791,12 @@ export function CreditLedgerCalculator({
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-accent/15 text-[11px] font-bold text-accent">
+                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-accent/15 text-xs font-bold text-accent">
                         {toFaDigits(idx + 1)}
                       </span>
                       <span className="text-sm font-bold text-ink">{row.customerName}</span>
                       {statusBadge(row)}
-                      <span className="text-[11px] text-muted">
+                      <span className="text-xs text-muted">
                         {PAYMENT_LABEL[row.paymentMethod]}
                         {row.checkNumber ? ` · ش ${toFaDigits(row.checkNumber)}` : ''}
                       </span>
@@ -839,7 +836,7 @@ export function CreditLedgerCalculator({
       {viewTab === 'customers' && (
         <Surface className="space-y-3 p-4 md:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+            <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
               <Users className="h-4 w-4 text-accent" aria-hidden />
               خلاصه حساب هر مشتری (مرتب‌شده بر اساس بیشترین بدهی)
             </h3>
@@ -858,13 +855,13 @@ export function CreditLedgerCalculator({
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-sm font-bold text-ink">{c.customerName}</p>
-                    <p className="mt-0.5 text-[11px] text-muted">
+                    <p className="mt-0.5 text-xs text-muted">
                       {c.phones.length > 0 ? c.phones.map((p) => toFaDigits(p)).join(' · ') : 'شماره ثبت نشده'}
                     </p>
                   </div>
                   <div className="text-end">
                     <p className="text-sm font-extrabold text-accent">{tomanExact(c.totalRemainingAmount)}</p>
-                    <p className="text-[10px] text-muted">مانده طلب</p>
+                    <p className="text-2xs text-muted">مانده طلب</p>
                   </div>
                 </div>
 
@@ -874,7 +871,7 @@ export function CreditLedgerCalculator({
                   </Notice>
                 )}
 
-                <div className="grid grid-cols-3 gap-2 border-t border-divider/50 pt-2 text-[11px]">
+                <div className="grid grid-cols-3 gap-2 border-t border-divider/50 pt-2 text-xs">
                   <div>
                     <span className="text-muted">فاکتورها: </span>
                     <span className="font-bold text-ink">

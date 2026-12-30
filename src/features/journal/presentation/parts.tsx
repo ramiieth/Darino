@@ -83,7 +83,7 @@ const CLASS_STYLE: Record<MetricClass, string> = {
   context: 'border-dashed border-divider-strong text-subtle'
 };
 export function ClassBadge({ c }: { c: MetricClass }) {
-  return <span className={cn('inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold', CLASS_STYLE[c])}>{CLASS_FA[c]}</span>;
+  return <span className={cn('inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold', CLASS_STYLE[c])}>{CLASS_FA[c]}</span>;
 }
 
 /** نوار گلوله‌ای: محدودهٔ حرفه‌ای سایه‌دار + نشانگر جای شما */

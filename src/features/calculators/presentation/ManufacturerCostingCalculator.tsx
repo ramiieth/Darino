@@ -322,14 +322,11 @@ export function ManufacturerCostingCalculator() {
   return (
     <div className="space-y-4">
       {/* نوار معرفی و کنترل‌ها */}
-      <Surface className="space-y-3.5 border-divider/85 p-3.5 sm:p-4">
+      <Surface className="space-y-3.5 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-3.5 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-ink sm:text-sm">
               بهای تمام‌شده تولیدکننده (مواد اولیه + دستمزد + هزینه‌های ثابت کارگاه)
-            </p>
-            <p className="mt-0.5 text-xs leading-5 text-muted">
-              مواد لازم برای ساخت هر محصول (BOM) و هزینه‌های ثابت ماهانه کارگاه را وارد کنید تا هزینه واقعی هر عدد و قیمت فروش پیشنهادی حساب شود.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -355,7 +352,7 @@ export function ManufacturerCostingCalculator() {
         {/* روش تقسیم سربار */}
         <div className="flex flex-col gap-3 border-t border-divider/60 pt-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-1.5">
-            <p className="text-[11px] font-bold text-muted">هزینه‌های ثابت ماهانه (سربار) چطور بین محصولات تقسیم شود؟</p>
+            <p className="text-xs font-bold text-muted">هزینه‌های ثابت ماهانه (سربار) چطور بین محصولات تقسیم شود؟</p>
             <SegmentedControl<OverheadAllocationMode>
               label="روش تقسیم هزینه‌های ثابت"
               size="sm"
@@ -447,7 +444,7 @@ export function ManufacturerCostingCalculator() {
       {/* بخش ۱ و ۲: بانک مواد اولیه و هزینه‌های ثابت ماهانه (باز/بسته‌شونده) */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* بانک مواد اولیه */}
-        <Surface className="space-y-3 border-divider/85 p-4">
+        <Surface className="space-y-3 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4">
           <button
             type="button"
             onClick={() => setShowMaterialsSection((v) => !v)}
@@ -548,7 +545,7 @@ export function ManufacturerCostingCalculator() {
         </Surface>
 
         {/* هزینه‌های ثابت ماهانه (سربار) */}
-        <Surface className="space-y-3 border-divider/85 p-4">
+        <Surface className="space-y-3 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4">
           <button
             type="button"
             onClick={() => setShowOverheadSection((v) => !v)}
@@ -638,9 +635,9 @@ export function ManufacturerCostingCalculator() {
       </div>
 
       {/* بخش ۳: محصولات و فرمول ساخت (BOM) */}
-      <Surface className="space-y-4 border-divider/85 p-4 md:p-5">
+      <Surface className="space-y-4 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4 md:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+          <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
             <Factory className="h-4 w-4 text-accent" aria-hidden />
             محصولات و فرمول ساخت ({toFaDigits(products.length)} محصول)
           </h3>
@@ -683,7 +680,7 @@ export function ManufacturerCostingCalculator() {
                     </span>
                     <div className="min-w-0">
                       <p className="text-sm font-extrabold text-ink">{prod.name || 'محصول بدون نام'}</p>
-                      <p className="mt-0.5 text-[11px] text-muted">
+                      <p className="mt-0.5 text-xs text-muted">
                         تیراژ: {toFaDigits(prod.monthlyQty.toLocaleString('en-US'))} عدد · بهای تمام‌شده واحد:{' '}
                         <span className="font-bold text-ink">{tomanExact(resProd?.roundedTotalUnitCost ?? 0)}</span>
                       </p>
@@ -897,8 +894,8 @@ export function ManufacturerCostingCalculator() {
 
       {/* بخش ۴: جدول خلاصه مقایسه همه محصولات */}
       {result.products.length > 0 && (
-        <Surface className="space-y-3 border-divider/85 p-4 md:p-5">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
+        <Surface className="space-y-3 rounded-2xl border border-white/85 bg-card/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card/80 p-4 md:p-5">
+          <h3 className="flex min-w-0 items-center gap-2 text-sm font-extrabold leading-snug text-ink [&_svg]:shrink-0">
             <Package className="h-4 w-4 text-accent" aria-hidden />
             خلاصه بهای تمام‌شده و سودآوری محصولات ({toFaDigits(result.products.length)})
           </h3>
@@ -911,7 +908,7 @@ export function ManufacturerCostingCalculator() {
                   <span className="font-bold text-ink">{p.name}</span>
                   <Badge tone="neutral">{toFaDigits(p.monthlyQty.toLocaleString('en-US'))} عدد/ماه</Badge>
                 </div>
-                <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-[11px]">
+                <div className="grid grid-cols-2 gap-2 border-t border-divider/50 pt-2 text-xs">
                   <div>
                     <p className="text-muted">هزینه مستقیم</p>
                     <p className="font-semibold text-ink">{tomanExact(p.directUnitCost)}</p>
@@ -941,7 +938,7 @@ export function ManufacturerCostingCalculator() {
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full border-collapse text-xs">
               <thead>
-                <tr className="border-b border-divider text-right text-[11px] font-bold text-muted">
+                <tr className="border-b border-divider text-right text-xs font-bold text-muted">
                   <th className="py-2 pe-3">محصول</th>
                   <th className="py-2 pe-3">تیراژ ماهانه</th>
                   <th className="py-2 pe-3">هزینه مستقیم</th>
@@ -963,7 +960,7 @@ export function ManufacturerCostingCalculator() {
                     <td className="py-2.5 pe-3 font-extrabold text-accent">{tomanExact(p.sellingPrice)}</td>
                     <td className="py-2.5 pe-3">
                       <span className="num-ltr font-bold text-positive"><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.unitProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.unitProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>
-                      <span className="ms-1 text-[11px] text-muted">({faPct(p.grossMarginPercent, 1)})</span>
+                      <span className="ms-1 text-xs text-muted">({faPct(p.grossMarginPercent, 1)})</span>
                     </td>
                     <td className="py-2.5">
                       <span className={cn('num-ltr font-extrabold', p.monthlyProfit >= 0 ? 'text-positive' : 'text-negative')}><span dir="rtl" className="persian-amount inline-flex items-baseline gap-1 whitespace-nowrap"><bdi dir="ltr" className="num-ltr">{tomanSigned(p.monthlyProfit).replace(/ تومان$/, '')}</bdi>{tomanSigned(p.monthlyProfit).endsWith(' تومان') && <span className="text-[0.76em] font-medium opacity-80">تومان</span>}</span></span>

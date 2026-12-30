@@ -207,7 +207,7 @@ function JournalView() {
                     {badge !== null && (
                       <span
                         className={cn(
-                          'rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums',
+                          'rounded-full px-1.5 py-0.5 text-2xs font-semibold tabular-nums',
                           active ? 'bg-accent/15 text-accent' : 'bg-surface-2 text-muted'
                         )}
                       >
@@ -215,7 +215,7 @@ function JournalView() {
                       </span>
                     )}
                   </span>
-                  <span className="mt-0.5 block line-clamp-1 text-[11px] text-muted">{desc}</span>
+                  <span className="mt-0.5 block line-clamp-1 text-xs text-muted">{desc}</span>
                 </span>
               </button>
             );
@@ -333,14 +333,14 @@ function Sources({ histories }: { histories: ReturnType<typeof useJournal>['hist
   if (!histories.length) return null;
   return (
     <div className="no-scrollbar -mx-1 mb-3 flex items-center gap-2 overflow-x-auto px-1 pb-1">
-      <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-semibold text-accent">
+      <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent">
         <Zap className="h-3.5 w-3.5" aria-hidden />
         دریافت خودکار از
       </span>
       {histories.map((h) => (
         <span
           key={h.account.key}
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-divider/80 bg-card px-2.5 py-1 text-[11px] shadow-xs"
+          className="flex shrink-0 items-center gap-1.5 rounded-full border border-divider/80 bg-card px-2.5 py-1 text-xs shadow-xs"
         >
           <span
             className={cn(

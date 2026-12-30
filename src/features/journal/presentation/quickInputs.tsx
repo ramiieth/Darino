@@ -64,7 +64,7 @@ export function SymbolPicker({ value, onChange, options }: {
             {ALL_SYMBOLS.map((s) => (
               <button key={s} type="button" onClick={() => pick(s)} className={cn('rounded-control border px-2 py-1.5 text-start', v === s ? 'border-ink bg-ink text-card' : 'border-divider hover:border-accent')}>
                 <span className="block text-sm font-bold" dir="ltr">{s}</span>
-                {SYMBOL_FA[s] && <span className={cn('block truncate text-[10px]', v === s ? 'text-card/70' : 'text-subtle')}>{SYMBOL_FA[s]}</span>}
+                {SYMBOL_FA[s] && <span className={cn('block truncate text-2xs', v === s ? 'text-card/70' : 'text-subtle')}>{SYMBOL_FA[s]}</span>}
               </button>
             ))}
           </div>

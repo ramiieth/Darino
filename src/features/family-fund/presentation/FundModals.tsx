@@ -118,7 +118,7 @@ export function SaleSheet({
             <button
               type="button"
               onClick={() => setUsdtStr(String(maxAllowed))}
-              className="text-[11px] font-semibold text-teal-700 hover:underline dark:text-teal-300"
+              className="text-xs font-semibold text-teal-700 hover:underline dark:text-teal-300"
             >
               کل موجودی ({fmtUsdt(maxAllowed)})
             </button>
@@ -298,7 +298,7 @@ export function TransferSheet({
             <button
               type="button"
               onClick={() => setWithdrawnStr(String(maxAllowed))}
-              className="text-[11px] font-semibold text-emerald-700 hover:underline dark:text-emerald-300"
+              className="text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-300"
             >
               آزاد ({fmtTomanAmount(maxAllowed)})
             </button>
@@ -350,7 +350,7 @@ export function TransferSheet({
               {fmtTomanAmount(deposited)}
             </span>
           </div>
-          <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">
+          <p className="mt-1.5 text-2xs leading-relaxed text-muted">
             {status === 'completed'
               ? 'از موجودی ریالی صرافی کسر و به مجموع واریز به بانک صندوق اضافه می‌شود.'
               : status === 'pending'
@@ -497,13 +497,13 @@ export function AddLotSheet({
 
         <div className={cn(previewPanelClass, 'grid grid-cols-2 gap-2 text-xs')}>
           <div>
-            <span className="block text-[10px] text-muted">خالص اضافه‌شده</span>
+            <span className="block text-2xs text-muted">خالص اضافه‌شده</span>
             <span className="mt-0.5 block whitespace-nowrap font-bold tabular-nums text-teal-700 dark:text-teal-300">
               {fmtUsdt(net)}
             </span>
           </div>
           <div>
-            <span className="block text-[10px] text-muted">ارزش مرجع تومانی</span>
+            <span className="block text-2xs text-muted">ارزش مرجع تومانی</span>
             <span className="mt-0.5 block whitespace-nowrap font-bold tabular-nums text-ink">
               {refToman !== null ? fmtTomanAmount(refToman) : 'نامشخص'}
             </span>

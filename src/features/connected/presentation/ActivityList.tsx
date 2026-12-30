@@ -148,7 +148,7 @@ export function ActivityList({
               <YieldTokenMaturity symbol={main.symbol} name={main.name} />
             </span>
           )}
-          <span className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-subtle md:hidden">
+          <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-subtle md:hidden">
             <span className="inline-flex items-center gap-1">
               <Clock className="h-3 w-3" aria-hidden />
               {timeLabel}
@@ -167,18 +167,18 @@ export function ActivityList({
           <span className="hidden w-48 shrink-0 flex-col items-start gap-1 text-xs text-muted md:flex">
             <span className="flex flex-wrap items-center gap-1.5">
               {chain && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-divider/80 bg-card px-2 py-0.5 text-[11px] font-medium text-ink">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-divider/80 bg-card px-2 py-0.5 text-xs font-medium text-ink">
                   <LogoImage src={chain.logo} label={chain.name} size={14} />
                   {chain.name}
                 </span>
               )}
               {tx?.protocol && <ProtocolBadge name={tx.protocol} logo={tx.protocolIcon} />}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-subtle">
+            <span className="inline-flex items-center gap-1.5 text-xs text-subtle">
               <Clock className="h-3 w-3" aria-hidden />
               <span className="tabular-nums">{timeLabel}</span>
               {!confirmed && (
-                <span className="rounded-full bg-warn/10 px-1.5 py-0.5 text-[10px] font-semibold text-warn">
+                <span className="rounded-full bg-warn/10 px-1.5 py-0.5 text-2xs font-semibold text-warn">
                   {['pending', 'PENDING'].includes(row.status) ? 'در انتظار' : 'ناموفق'}
                 </span>
               )}
@@ -224,7 +224,7 @@ export function ActivityList({
                   <AssetValue
                     value={main.value}
                     className="text-end"
-                    primaryClassName="text-[11px] font-semibold text-ink/85 sm:text-xs"
+                    primaryClassName="text-xs font-semibold text-ink/85 sm:text-xs"
                   />
                 )}
               </>
@@ -266,7 +266,7 @@ export function ActivityList({
             return (
               <li key={row.key} className="border-b border-divider/60 pb-0.5 last:border-b-0">
                 {link && (
-                  <p className="px-3 pt-2 text-[11px] font-semibold text-accent">
+                  <p className="px-3 pt-2 text-xs font-semibold text-accent">
                     {labels[link.kind]} · {link.proof ? 'تطبیق خودکار' : 'تأییدشده'}
                   </p>
                 )}
@@ -285,7 +285,7 @@ export function ActivityList({
                   <CalendarDays className="h-3.5 w-3.5 text-accent" aria-hidden />
                   {day}
                 </h3>
-                <span className="rounded-full bg-card px-2 py-0.5 text-[11px] font-semibold text-muted ring-1 ring-divider/70 tabular-nums">
+                <span className="rounded-full bg-card px-2 py-0.5 text-xs font-semibold text-muted ring-1 ring-divider/70 tabular-nums">
                   {new Intl.NumberFormat('fa-IR').format(items.length)} تراکنش
                 </span>
               </div>
@@ -295,7 +295,7 @@ export function ActivityList({
                   return (
                     <li key={row.key}>
                       {link && (
-                        <p className="px-3 pt-2 text-[11px] font-semibold text-accent">
+                        <p className="px-3 pt-2 text-xs font-semibold text-accent">
                           {labels[link.kind]} · {link.proof ? 'تطبیق خودکار' : 'تأییدشده'}
                         </p>
                       )}
