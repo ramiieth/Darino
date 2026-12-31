@@ -700,8 +700,41 @@ export function normalizeFaSearch(raw: string): string {
     .toLowerCase()
     .replace(/ي/g, 'ی')
     .replace(/ك/g, 'ک')
+    .replace(/ى/g, 'ی')
     .replace(/\u200c/g, ' ')
     .replace(/\s+/g, ' ');
+}
+
+/** کلید یکتا برای جلوگیری از ثبت نمادهای تکراری (ی/ي، ک/ك، فاصله، پرانتز و نیم‌فاصله یکسان می‌شوند) */
+export function normalizeSymbolKey(raw: string): string {
+  return normalizeFaSearch(raw)
+    .replace(/\(.*?\)/g, '')
+    .replace(/[()[\]\-_./،,:*«»<>]/g, '')
+    .replace(/\s+/g, '');
+}
+
+/** نام‌های کوتاه‌شدهٔ صندوق‌های رجیستری برای تطبیق بدون تکرار با کاتالوگ دارینو */
+function normalizeFundNameKey(raw: string): string {
+  return normalizeFaSearch(raw)
+    .replace(/^>+/, '')
+    .replace(/صندوق\s+سرمایه\s*گذاری/g, '')
+    .replace(/بازنشستگی\s+تکمیلی/g, '')
+    .replace(/سهامی|کالایی|درآمد\s*ثابت|اهرمی|بخشی|شاخصی/g, '')
+    .replace(/[()[\]\-_./،,:*«»<>]/g, '')
+    .replace(/\s+/g, '');
+}
+
+const searchHaystackCache = new WeakMap<IranMarketInstrument, string>();
+
+function getSearchHaystack(item: IranMarketInstrument): string {
+  let cached = searchHaystackCache.get(item);
+  if (cached === undefined) {
+    cached = normalizeFaSearch(
+      `${item.symbol} ${item.nameFa} ${item.sectorFa} ${item.managerFa ?? ''} ${item.noteFa}`
+    );
+    searchHaystackCache.set(item, cached);
+  }
+  return cached;
 }
 
 export function filterIranMarketInstruments(params: {
@@ -727,11 +760,94 @@ export function filterIranMarketInstruments(params: {
       return false;
     }
     if (!q) return true;
-    const haystack = normalizeFaSearch(
-      `${item.symbol} ${item.nameFa} ${item.sectorFa} ${item.managerFa ?? ''} ${item.noteFa}`
-    );
-    return haystack.includes(q);
+    return getSearchHaystack(item).includes(q);
   });
+}
+
+/**
+ * ادغام بدون تکرار نمادهای زنده (TSETMC / پل مک / BrsApi) با کاتالوگ موجود دارینو:
+ *  • اگر نمادی از قبل در کاتالوگ دارینو باشد، «دوباره اضافه نمی‌شود»؛ همان رکورد موجود با قیمت زنده،
+ *    بازده‌ها، حجم و لینک رسمی به‌روزرسانی می‌شود (و id ثابت برای دیده‌بان حفظ می‌گردد).
+ *  • تمام نمادهای جدید بازار (سهام، فرابورس، بورس کالا، صندوق‌های ETF و صندوق‌های صدور و ابطالی/آتیه)
+ *    بدون تکرار اضافه می‌شوند.
+ */
+export function mergeIranMarketItems(
+  liveItems: readonly IranMarketInstrument[],
+  catalog: readonly IranMarketInstrument[] = IRAN_MARKET_CATALOG
+): IranMarketInstrument[] {
+  const catalogBySym = new Map<string, IranMarketInstrument>();
+  const catalogByFundName = new Map<string, IranMarketInstrument>();
+
+  for (const c of catalog) {
+    const sk = normalizeSymbolKey(c.symbol);
+    if (sk) catalogBySym.set(sk, c);
+    if (c.segment === 'pension' || c.segment === 'funds') {
+      const fk = normalizeFundNameKey(c.nameFa);
+      if (fk.length >= 4) catalogByFundName.set(fk, c);
+      const sfk = normalizeFundNameKey(c.symbol);
+      if (sfk.length >= 4) catalogByFundName.set(sfk, c);
+    }
+  }
+
+  const matchedCatalogIds = new Set<string>();
+  const seenKeys = new Set<string>();
+  const merged: IranMarketInstrument[] = [];
+
+  for (const raw of liveItems) {
+    const sk = normalizeSymbolKey(raw.symbol);
+    if (!sk) continue;
+
+    let base = catalogBySym.get(sk);
+    if (!base && (raw.segment === 'pension' || raw.segment === 'funds')) {
+      const fn = normalizeFundNameKey(raw.nameFa);
+      const fs = normalizeFundNameKey(raw.symbol);
+      base = catalogByFundName.get(fs) ?? catalogByFundName.get(fn);
+      if (!base) {
+        for (const [ck, cItem] of catalogByFundName) {
+          if (ck.length >= 5 && (fn.includes(ck) || ck.includes(fs))) {
+            base = cItem;
+            break;
+          }
+        }
+      }
+    }
+
+    const dedupKey = base ? `cat:${base.id}` : `${raw.segment}:${sk}`;
+    if (seenKeys.has(dedupKey)) continue;
+    seenKeys.add(dedupKey);
+
+    if (base) {
+      matchedCatalogIds.add(base.id);
+      merged.push({
+        ...base,
+        ...raw,
+        id: base.id, // حفظ id ثابت دارینو برای دیده‌بان (Watchlist)
+        symbol: base.symbol,
+        segment: base.segment === 'pension' ? 'pension' : raw.segment,
+        fundSubtype: raw.fundSubtype ?? base.fundSubtype,
+        managerFa: raw.managerFa || base.managerFa,
+        noteFa: raw.noteFa && raw.noteFa !== raw.sectorFa ? raw.noteFa : base.noteFa,
+        officialUrl:
+          raw.officialUrl && raw.officialUrl !== 'https://www.tsetmc.com/'
+            ? raw.officialUrl
+            : base.officialUrl,
+        live: true
+      });
+    } else {
+      merged.push({ ...raw, live: true });
+    }
+  }
+
+  // نمادهای کاتالوگ که هنوز در خوراک زنده نیامده‌اند (مثلاً گواهی‌های مرجع یا صندوق‌های جدید) بدون تکرار اضافه می‌شوند
+  for (const c of catalog) {
+    if (matchedCatalogIds.has(c.id)) continue;
+    const sk = normalizeSymbolKey(c.symbol);
+    if (seenKeys.has(`${c.segment}:${sk}`)) continue;
+    seenKeys.add(`${c.segment}:${sk}`);
+    merged.push(c);
+  }
+
+  return merged;
 }
 
 export interface IranMarketLivePayload {
@@ -740,31 +856,51 @@ export interface IranMarketLivePayload {
   updatedAt: number | null;
 }
 
+const CLIENT_CACHE_TTL_MS = 60_000;
+let clientCache: { at: number; data: IranMarketLivePayload } | null = null;
+let inFlightFetch: Promise<IranMarketLivePayload> | null = null;
+
 /**
- * واکشی اختیاری دادهٔ زنده از `/api/integrations?op=iran-market`
- * در صورت نبود سرویس زنده، کاتالوگ کامل مرجع (شامل بورس، فرابورس، بورس کالا، صندوق‌ها و صندوق‌های آتیه) برگردانده می‌شود.
+ * واکشی سریع و کش‌شدهٔ دادهٔ زنده از `/api/integrations?op=iran-market`
+ * از درخواست‌های تکراری هنگام جابه‌جایی بین تب‌ها جلوگیری می‌کند و در نبود سرویس زنده، کاتالوگ مرجع را برمی‌گرداند.
  */
-export async function fetchIranMarketData(): Promise<IranMarketLivePayload> {
-  try {
-    const res = await fetch('/api/integrations?op=iran-market', {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(8000)
-    });
-    if (!res.ok) {
-      return { items: [...IRAN_MARKET_CATALOG], source: 'catalog', updatedAt: null };
-    }
-    const json = (await res.json()) as { items?: IranMarketInstrument[]; updatedAt?: number };
-    if (!Array.isArray(json?.items) || json.items.length === 0) {
-      return { items: [...IRAN_MARKET_CATALOG], source: 'catalog', updatedAt: null };
-    }
-    // ادغام نمادهای زنده با صندوق‌های بازنشستگی تکمیلی (چون صندوق‌های صدور و ابطالی در TSETMC نیستند)
-    const liveIds = new Set(json.items.map((i) => i.id));
-    const merged = [
-      ...json.items.map((i) => ({ ...i, live: true })),
-      ...IRAN_MARKET_CATALOG.filter((c) => !liveIds.has(c.id))
-    ];
-    return { items: merged, source: 'live', updatedAt: json.updatedAt ?? Date.now() };
-  } catch {
-    return { items: [...IRAN_MARKET_CATALOG], source: 'catalog', updatedAt: null };
+export async function fetchIranMarketData(options?: { force?: boolean }): Promise<IranMarketLivePayload> {
+  const force = Boolean(options?.force);
+  if (!force && clientCache && Date.now() - clientCache.at < CLIENT_CACHE_TTL_MS) {
+    return clientCache.data;
   }
+  if (!force && inFlightFetch) {
+    return inFlightFetch;
+  }
+
+  const run = (async (): Promise<IranMarketLivePayload> => {
+    try {
+      const res = await fetch('/api/integrations?op=iran-market', {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(10_000)
+      });
+      if (!res.ok) {
+        return { items: [...IRAN_MARKET_CATALOG], source: 'catalog', updatedAt: null };
+      }
+      const json = (await res.json()) as { items?: IranMarketInstrument[]; updatedAt?: number };
+      if (!Array.isArray(json?.items) || json.items.length === 0) {
+        return { items: [...IRAN_MARKET_CATALOG], source: 'catalog', updatedAt: null };
+      }
+      const merged = mergeIranMarketItems(json.items, IRAN_MARKET_CATALOG);
+      const data: IranMarketLivePayload = {
+        items: merged,
+        source: 'live',
+        updatedAt: json.updatedAt ?? Date.now()
+      };
+      clientCache = { at: Date.now(), data };
+      return data;
+    } catch {
+      return clientCache?.data ?? { items: [...IRAN_MARKET_CATALOG], source: 'catalog', updatedAt: null };
+    } finally {
+      inFlightFetch = null;
+    }
+  })();
+
+  inFlightFetch = run;
+  return run;
 }

@@ -6,7 +6,7 @@
  *   • داشبورد و تحلیل کامل End-to-End با تیم ۶ نفره
  *   • اسکنر بازار · تیم ۶ نفره (با Google Gemini) · مدیر ریسک · بکتست واقعی · چک‌لیست ۱۱ موردی · ژورنال و مدیریت داده‌ها
  */
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   Bot,
@@ -31,6 +31,7 @@ import { EmptyState } from '@/shared/components/ui/StateViews';
 import {
   IRAN_MARKET_CATALOG,
   fetchIranMarketData,
+  normalizeFaSearch,
   type IranMarketInstrument
 } from '@/features/markets/data/iranMarketCatalog';
 import { IranInstrumentLogo } from '@/features/markets/presentation/IranInstrumentLogo';
@@ -120,6 +121,8 @@ export function IranSmartDesk() {
     () => state.datasets[0]?.symbol ?? IRAN_MARKET_CATALOG[0]?.symbol ?? 'فولاد'
   );
   const [liveItems, setLiveItems] = useState<IranMarketInstrument[]>([]);
+  const [symbolFilter, setSymbolFilter] = useState('');
+  const deferredSymbolFilter = useDeferredValue(symbolFilter);
   const [useGemini, setUseGemini] = useState<boolean>(true);
   const [runningAgent, setRunningAgent] = useState<DeskAgentId | 'full' | null>(null);
   const [fetchingAuto, setFetchingAuto] = useState<boolean>(false);
@@ -136,34 +139,46 @@ export function IranSmartDesk() {
   const [existingExpStr, setExistingExpStr] = useState('0');
   const [manualRiskResult, setManualRiskResult] = useState<RiskManagerResult | null>(null);
 
-  // فهرست یکپارچه نمادها (فایل‌های بارگذاری‌شده + نمادهای زنده + کاتالوگ)
+  // بارگذاری سبک کش‌شدهٔ نمادهای زنده هنگام باز کردن میز تحلیل (بدون درخواست تکراری)
+  useEffect(() => {
+    let alive = true;
+    void fetchIranMarketData().then((res) => {
+      if (alive && res.source === 'live') setLiveItems(res.items);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // فهرست یکپارچه بدون تکرار نمادها (فایل‌های بارگذاری‌شده + نمادهای زنده + کاتالوگ)
   const availableSymbols = useMemo(() => {
     const map = new Map<string, { symbol: string; nameFa: string; assetType: DeskAssetType; hasData: boolean }>();
-    for (const ds of state.datasets) {
-      map.set(ds.symbol, { symbol: ds.symbol, nameFa: ds.nameFa, assetType: ds.assetType, hasData: true });
-    }
-    for (const li of liveItems) {
-      if (!map.has(li.symbol)) {
-        map.set(li.symbol, {
-          symbol: li.symbol,
-          nameFa: li.nameFa,
-          assetType: mapCatalogToAssetType(li.segment, li.fundSubtype),
-          hasData: Boolean(li.live)
-        });
-      }
-    }
-    for (const c of IRAN_MARKET_CATALOG) {
-      if (!map.has(c.symbol)) {
-        map.set(c.symbol, {
-          symbol: c.symbol,
-          nameFa: c.nameFa,
-          assetType: mapCatalogToAssetType(c.segment, c.fundSubtype),
-          hasData: false
-        });
-      }
-    }
+    const add = (symbol: string, nameFa: string, assetType: DeskAssetType, hasData: boolean) => {
+      const k = normalizeFaSearch(symbol);
+      if (!k || map.has(k)) return;
+      map.set(k, { symbol, nameFa, assetType, hasData });
+    };
+    for (const ds of state.datasets) add(ds.symbol, ds.nameFa, ds.assetType, true);
+    for (const li of liveItems) add(li.symbol, li.nameFa, mapCatalogToAssetType(li.segment, li.fundSubtype), Boolean(li.live));
+    for (const c of IRAN_MARKET_CATALOG) add(c.symbol, c.nameFa, mapCatalogToAssetType(c.segment, c.fundSubtype), false);
     return [...map.values()];
   }, [state.datasets, liveItems]);
+
+  // محدودسازی گزینه‌های DOM منوی کشویی به حداکثر ۱۲۰ نماد برای حفظ سرعت در ۴٬۰۰۰+ نماد
+  const dropdownSymbols = useMemo(() => {
+    const q = normalizeFaSearch(deferredSymbolFilter);
+    const list = q
+      ? availableSymbols.filter(
+          (s) => normalizeFaSearch(s.symbol).includes(q) || normalizeFaSearch(s.nameFa).includes(q)
+        )
+      : availableSymbols;
+    const sliced = list.slice(0, 120);
+    if (!sliced.some((s) => s.symbol === selectedSymbol)) {
+      const current = availableSymbols.find((s) => s.symbol === selectedSymbol);
+      if (current) return [current, ...sliced];
+    }
+    return sliced;
+  }, [availableSymbols, deferredSymbolFilter, selectedSymbol]);
 
   const activeMeta = useMemo(
     () =>
@@ -200,9 +215,9 @@ export function IranSmartDesk() {
     setFetchingAuto(true);
     setFetchNotice(null);
     try {
-      const res = await fetchIranMarketData();
+      const res = await fetchIranMarketData({ force: true });
       if (res.source !== 'live') {
-        setFetchNotice('پس از ثبت BRSAPI_KEY در Vercel، اطلاعات زندهٔ تمام نمادها به‌صورت خودکار دریافت می‌شود.');
+        setFetchNotice('پس از راه‌اندازی پل بورس مک (BOURSE_BRIDGE_KEY) یا ثبت BRSAPI_KEY در Vercel، اطلاعات زندهٔ تمام نمادها خودکار دریافت می‌شود.');
         return { docs: activeDocs, liveItem: activeLiveItem };
       }
       setLiveItems(res.items);
@@ -405,13 +420,21 @@ export function IranSmartDesk() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <input
+              type="search"
+              aria-label="فیلتر سریع نماد"
+              value={symbolFilter}
+              onChange={(e) => setSymbolFilter(e.target.value)}
+              placeholder="فیلتر نماد…"
+              className="h-9 w-28 rounded-control border border-divider bg-card px-2.5 text-xs text-ink placeholder:text-subtle"
+            />
             <select
               aria-label="انتخاب نماد یا صندوق"
               value={selectedSymbol}
               onChange={(e) => setSelectedSymbol(e.target.value)}
-              className="h-9 rounded-control border border-divider bg-card px-3 text-xs font-bold text-ink"
+              className="h-9 max-w-[240px] rounded-control border border-divider bg-card px-3 text-xs font-bold text-ink"
             >
-              {availableSymbols.map((s) => (
+              {dropdownSymbols.map((s) => (
                 <option key={s.symbol} value={s.symbol}>
                   {s.symbol} — {s.nameFa} {s.hasData ? '✓' : ''}
                 </option>
