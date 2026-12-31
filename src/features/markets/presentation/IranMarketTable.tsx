@@ -2,7 +2,7 @@
  * بخش «بورس ایران و آتیه» — رابط کاملاً مینیمال و خلوت برای وب و PWA
  * نمایش هر نماد با لوگو، قیمت و بازده‌های ۱، ۷، ۳۰، ۶۰، ۹۰ و ۳۶۵ روزه
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
   ExternalLink,
   RefreshCw,
@@ -108,16 +108,17 @@ export function IranMarketTable() {
   const [segment, setSegment] = useState<IranMarketSegment | 'all'>('all');
   const [fundSubtype, setFundSubtype] = useState<IranFundSubtype | 'all'>('all');
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [onlyWatchlist, setOnlyWatchlist] = useState(false);
   const [sortBy, setSortBy] = useState<SortMode>('value');
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [watchlist, setWatchlist] = useState<Set<string>>(() => loadWatchlist());
 
-  const sync = async () => {
+  const sync = async (force = false) => {
     setLoading(true);
     try {
-      const res = await fetchIranMarketData();
+      const res = await fetchIranMarketData({ force });
       setItems(res.items);
     } finally {
       setLoading(false);
@@ -125,7 +126,7 @@ export function IranMarketTable() {
   };
 
   useEffect(() => {
-    void sync();
+    void sync(false);
   }, []);
 
   const toggleStar = (id: string) => {
@@ -156,7 +157,7 @@ export function IranMarketTable() {
       items,
       segment,
       fundSubtype,
-      query,
+      query: deferredQuery,
       onlyWatchlist,
       watchlistIds: watchlist
     });
@@ -169,7 +170,7 @@ export function IranMarketTable() {
     else if (sortBy === 'name') sorted.sort((a, b) => a.symbol.localeCompare(b.symbol, 'fa'));
     else sorted.sort((a, b) => (b.tradeValueBillionToman ?? -1) - (a.tradeValueBillionToman ?? -1));
     return sorted;
-  }, [items, segment, fundSubtype, query, onlyWatchlist, watchlist, sortBy]);
+  }, [items, segment, fundSubtype, deferredQuery, onlyWatchlist, watchlist, sortBy]);
 
   const visible = filtered.slice(0, limit);
 
@@ -298,7 +299,7 @@ export function IranMarketTable() {
           <button
             type="button"
             aria-label="به‌روزرسانی"
-            onClick={() => void sync()}
+            onClick={() => void sync(true)}
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control border border-divider/70 bg-card text-muted transition hover:text-ink"
           >
             <RefreshCw className={cn('h-3.5 w-3.5', loading && 'animate-spin')} aria-hidden />
