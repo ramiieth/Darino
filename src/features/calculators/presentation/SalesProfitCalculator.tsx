@@ -231,8 +231,8 @@ const faPct = (v: number | null, digits = 1, signed = false) => {
   if (v === null || !Number.isFinite(v)) return '—';
   const rounded = Number(v.toFixed(digits));
   const absFa = toFaDigits(Math.abs(rounded).toLocaleString('en-US', { maximumFractionDigits: digits }));
-  if (signed && rounded > 0) return `+${absFa}٪`;
-  if (rounded < 0) return `-${absFa}٪`;
+  if (signed && rounded > 0) return `\u2066+${absFa}٪\u2069`;
+  if (rounded < 0) return `\u2066-${absFa}٪\u2069`;
   return `${absFa}٪`;
 };
 

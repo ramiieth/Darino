@@ -77,7 +77,7 @@ const faPct = (v: number | null, digits = 1) => {
   if (v === null || !Number.isFinite(v)) return '—';
   const rounded = Number(v.toFixed(digits));
   const absFa = toFaDigits(Math.abs(rounded).toLocaleString('en-US', { maximumFractionDigits: digits }));
-  if (rounded < 0) return `-${absFa}٪`;
+  if (rounded < 0) return `\u2066-${absFa}٪\u2069`;
   return `${absFa}٪`;
 };
 
@@ -533,11 +533,11 @@ export function SellerCostingCalculator({
                       <div className="min-w-0">
                         <p className="text-muted">سهم حمل، هزینه جانبی و تخفیف</p>
                         <p className="font-semibold text-muted">
-                          + {tomanExact(row.shippingCost + row.otherCosts)} <span className="text-2xs">(اضافه به هزینه)</span>
+                          <TomanUnitSpan text={tomanSigned(row.shippingCost + row.otherCosts)} /> <span className="text-2xs">(اضافه به هزینه)</span>
                         </p>
                         {row.purchaseDiscount > 0 && (
                           <p className="text-2xs text-positive">
-                            − {tomanExact(row.purchaseDiscount)} <span className="text-2xs">(کسر از هزینه)</span>
+                            <TomanUnitSpan text={tomanSigned(-row.purchaseDiscount)} /> <span className="text-2xs">(کسر از هزینه)</span>
                           </p>
                         )}
                       </div>
@@ -637,9 +637,9 @@ export function SellerCostingCalculator({
                       </td>
                       <td className="py-2.5 pe-3 text-ink">{tomanExact(row.unitBuyPrice)}</td>
                       <td className="py-2.5 pe-3 text-muted">
-                        <span className="block">+ {tomanExact(row.shippingCost + row.otherCosts)} (اضافه به هزینه)</span>
+                        <span className="block"><TomanUnitSpan text={tomanSigned(row.shippingCost + row.otherCosts)} /> (اضافه به هزینه)</span>
                         {row.purchaseDiscount > 0 && (
-                          <span className="block text-xs text-positive">− {tomanExact(row.purchaseDiscount)} (کسر از هزینه)</span>
+                          <span className="block text-xs text-positive"><TomanUnitSpan text={tomanSigned(-row.purchaseDiscount)} /> (کسر از هزینه)</span>
                         )}
                       </td>
                       {!row.isValid ? (

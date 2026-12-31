@@ -79,7 +79,7 @@ const faPct = (v: number | null, digits = 1) => {
   if (v === null || !Number.isFinite(v)) return '—';
   const rounded = Number(v.toFixed(digits));
   const absFa = toFaDigits(Math.abs(rounded).toLocaleString('en-US', { maximumFractionDigits: digits }));
-  if (rounded < 0) return `-${absFa}٪`;
+  if (rounded < 0) return `\u2066-${absFa}٪\u2069`;
   return `${absFa}٪`;
 };
 
@@ -520,7 +520,7 @@ export function SnappPayCalculator() {
                       <div className="col-span-2 rounded-lg bg-accent/10 p-2">
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-accent">قیمت پیشنهادی اسنپ‌پی</span>
-                          <Badge tone="neutral">+{faPct(row.markupOverOrdinaryCashPercent, 1)} از نقد</Badge>
+                          <Badge tone="neutral"><bdi dir="ltr" className="num-ltr">+{faPct(row.markupOverOrdinaryCashPercent, 1)}</bdi> از نقد</Badge>
                         </div>
                         <p className="mt-1 text-sm font-extrabold text-accent">
                           {tomanExact(row.suggestedSnappPayPrice)}
