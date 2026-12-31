@@ -334,7 +334,7 @@ export function Mt5RiskManagerCalculator() {
         label: 'حد ضرر (SL)',
         price: s,
         tone: 'sl',
-        sub: `-${fmtUSD(result.actualRiskUsd)} (${Math.round(result.slPips)} پیپ)`
+        sub: `\u2066-${fmtUSD(result.actualRiskUsd)}\u2069 (${Math.round(result.slPips)} پیپ)`
       }
     ];
     if (result.breakevenTriggerPrice !== null) {
@@ -353,7 +353,7 @@ export function Mt5RiskManagerCalculator() {
           label: `${p.label} (${p.rMultiple}R)`,
           price: p.targetPrice,
           tone: 'tp',
-          sub: `+${fmtUSD(p.profitUsd)} (${fmtLots(p.lotsToClose)} لات)`
+          sub: `\u2066+${fmtUSD(p.profitUsd)}\u2069 (${fmtLots(p.lotsToClose)} لات)`
         });
       }
     } else if (t > 0 && result.rewardRiskRatio !== null) {
@@ -362,7 +362,7 @@ export function Mt5RiskManagerCalculator() {
         label: `حد سود (${result.rewardRiskRatio.toFixed(1)}R)`,
         price: t,
         tone: 'tp',
-        sub: `+${fmtUSD(result.targetProfitUsd)}`
+        sub: `\u2066+${fmtUSD(result.targetProfitUsd)}\u2069`
       });
     }
     return list;

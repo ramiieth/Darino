@@ -796,9 +796,11 @@ export function StartupCapitalSection({
               <Metric
                 label="سود / زیان خالص واقعی تا امروز"
                 value={
-                  <span className={actualPerf.isGain ? 'text-positive' : 'text-negative'}>
-                    {actualPerf.isGain ? '+' : '−'} {toman(Math.abs(actualPerf.netEconomicGainLoss))}
-                  </span>
+                  <TomanAmount
+                    value={actualPerf.netEconomicGainLoss}
+                    signed
+                    className={actualPerf.isGain ? 'text-positive' : 'text-negative'}
+                  />
                 }
               />
             </MetricGrid>
@@ -877,7 +879,7 @@ export function StartupCapitalSection({
                   className="flex items-center gap-1 rounded-control px-1.5 py-0.5 text-2xs font-semibold text-accent hover:bg-accent-soft"
                 >
                   <Zap aria-hidden className="h-3 w-3" />
-                  اعمال پیش‌بینی بالا (+{toFaDigits(Math.round((catchUpTarget === 'usd' ? forecastUsdGrowthPct : forecastGoldGrowthPct) ?? 0))}٪)
+                  اعمال پیش‌بینی بالا (<bdi dir="ltr" className="num-ltr">+{toFaDigits(Math.round((catchUpTarget === 'usd' ? forecastUsdGrowthPct : forecastGoldGrowthPct) ?? 0))}٪</bdi>)
                 </button>
               ) : undefined
             }

@@ -91,15 +91,21 @@ function TomanInput({
 }
 
 const toman = (v: number | null) => fmtTomanAmount(v === null ? null : Math.round(v));
-const faPct = (v: number, digits = 1) => `${toFaDigits(Number(v.toFixed(digits)).toLocaleString('en-US'))}٪`;
+const faPct = (v: number, digits = 1, signed = false) => {
+  const rounded = Number(v.toFixed(digits));
+  const absFa = toFaDigits(Math.abs(rounded).toLocaleString('en-US', { maximumFractionDigits: digits }));
+  if (signed && rounded > 0) return `\u2066+${absFa}٪\u2069`;
+  if (rounded < 0) return `\u2066-${absFa}٪\u2069`;
+  return `${absFa}٪`;
+};
 const faNum = (v: number, digits = 1) =>
   toFaDigits(Number(v.toFixed(digits)).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }));
 
-function TomanSpan({ value, className }: { value: number | null; className?: string }) {
+function TomanSpan({ value, signed = false, className }: { value: number | null; signed?: boolean; className?: string }) {
   if (value === null || !Number.isFinite(value)) return <span className={className}>—</span>;
   const r = Math.round(value);
   const abs = toFaDigits(Math.abs(r).toLocaleString('en-US'));
-  const sign = r < 0 ? '-' : '';
+  const sign = signed ? (r > 0 ? '+' : r < 0 ? '-' : '') : r < 0 ? '-' : '';
   return (
     <span dir="rtl" className={cn('inline-flex max-w-full flex-wrap items-baseline gap-1 tabular-nums', className)}>
       <bdi dir="ltr" className="num-ltr">{sign}{abs}</bdi>
@@ -528,7 +534,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                           : 'border-divider/80 bg-card text-muted hover:border-accent/40 hover:text-ink'
                       )}
                     >
-                      +{toFaDigits(p)}٪
+                      <bdi dir="ltr" className="num-ltr">+{toFaDigits(p)}٪</bdi>
                     </button>
                   );
                 })}
@@ -573,7 +579,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                           : 'border-divider/80 bg-card text-muted hover:border-gold/50 hover:text-ink'
                       )}
                     >
-                      +{toFaDigits(p)}٪
+                      <bdi dir="ltr" className="num-ltr">+{toFaDigits(p)}٪</bdi>
                     </button>
                   );
                 })}
@@ -720,7 +726,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
             },
             {
               key: 'usd_next_year',
-              badge: `دلار ${effectiveUsdGrowthLabel >= 0 ? `+${faPct(effectiveUsdGrowthLabel, 0)}` : faPct(effectiveUsdGrowthLabel, 0)}`,
+              badge: `دلار ${faPct(effectiveUsdGrowthLabel, 0, true)}`,
               title: 'هم‌پای دلار سال آینده',
               desc: `سربه‌سر اقتصادی + حفظ قدرت خرید کالا و پول پیش با دلار ${toman(nextYearUsdRate)}`,
               monthly: usdNextYearFullMonthly,
@@ -730,7 +736,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
             },
             {
               key: 'gold_next_year',
-              badge: `طلا ${effectiveGoldGrowthLabel >= 0 ? `+${faPct(effectiveGoldGrowthLabel, 0)}` : faPct(effectiveGoldGrowthLabel, 0)}`,
+              badge: `طلا ${faPct(effectiveGoldGrowthLabel, 0, true)}`,
               title: 'هم‌پای طلای ۱۸ عیار سال آینده',
               desc: `سربه‌سر اقتصادی + حفظ ارزش طلایی کل سرمایه با طلای ${toman(nextYearGoldRate)}`,
               monthly: goldNextYearMonthlySales,
@@ -816,14 +822,8 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                                 <span className="text-muted">مبنای مقایسه</span>
                               ) : diff === null ? (
                                 <span className="text-muted">—</span>
-                              ) : met ? (
-                                <span className="text-positive">
-                                  +<TomanSpan value={diff} />
-                                </span>
                               ) : (
-                                <span className="text-negative">
-                                  -<TomanSpan value={Math.abs(diff)} />
-                                </span>
+                                <TomanSpan value={diff} signed className={met ? 'text-positive' : 'text-negative'} />
                               )}
                             </td>
                             <td className="whitespace-nowrap px-3 py-2.5">
@@ -909,8 +909,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                               <p className="text-muted">—</p>
                             ) : (
                               <p className={cn('font-extrabold', met ? 'text-positive' : 'text-negative')}>
-                                {met ? '+' : '-'}
-                                <TomanSpan value={Math.abs(diff)} />
+                                <TomanSpan value={diff} signed />
                               </p>
                             )}
                           </div>
@@ -945,7 +944,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                         سناریوی دلار سال آینده
                       </span>
                       <Badge tone="brand">
-                        {effectiveUsdGrowthLabel >= 0 ? `+${faPct(effectiveUsdGrowthLabel, 0)}` : faPct(effectiveUsdGrowthLabel, 0)}
+                        {faPct(effectiveUsdGrowthLabel, 0, true)}
                       </Badge>
                     </div>
                     <KeyValueList
@@ -976,7 +975,7 @@ export function ShopBreakEvenCalculator({ incoming }: { incoming?: BreakEvenHand
                         سناریوی طلای ۱۸ عیار سال آینده
                       </span>
                       <Badge tone="gold">
-                        {effectiveGoldGrowthLabel >= 0 ? `+${faPct(effectiveGoldGrowthLabel, 0)}` : faPct(effectiveGoldGrowthLabel, 0)}
+                        {faPct(effectiveGoldGrowthLabel, 0, true)}
                       </Badge>
                     </div>
                     <KeyValueList
